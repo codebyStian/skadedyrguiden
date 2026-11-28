@@ -424,7 +424,13 @@
     near("#kalender", () => loadStats().then(calendar));
     if (loc) mapReady().then((ok) => ok && applyLoc(loc, false));   // lagret posisjon: lokal hero med en gang
     else near("#lokalt", mapReady, "600px");
-    afterLoad(() => { startFX(); if (wx) fxFromWeather(wx); else if (!loc) weather(59.9, 10.75).then(fxFromWeather); });
+    // Vær-/årstidseffekten starter ved første bevegelse, scroll, berøring eller tastetrykk. Startet den ved lasting,
+    // ville animasjonen holde siden «i endring» i flere sekunder, og Speed Index i PageSpeed ble 3,8 s på mobil.
+    afterLoad(() => {
+      const evs = ["pointermove", "pointerdown", "touchstart", "scroll", "wheel", "keydown"];
+      const go = () => { evs.forEach((e) => removeEventListener(e, go)); startFX(); if (wx) fxFromWeather(wx); else if (!loc) weather(59.9, 10.75).then(fxFromWeather); };
+      evs.forEach((e) => addEventListener(e, go, { once: true, passive: true }));
+    });
   }
   init();
 })();
