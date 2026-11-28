@@ -145,6 +145,9 @@
   let fxKind = FX[season()];
   function startFX() {
     const cv = $("#fx"); if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Lerretet er skjult (display:none) til effekten starter: ligger det over hero-bildet med mix-blend-mode
+    // fra start, tegnes forsiden opptil 2 s senere på trege mobiler (målt i PageSpeed).
+    cv.classList.add("on");
     const ctx = cv.getContext("2d"); let W, H, parts = [], vis = true, raf;
     const tint = { snow: "rgba(200,220,235,.04)", rain: "rgba(120,150,170,.04)", motes: "rgba(255,210,120,.03)", leaves: "rgba(210,120,40,.03)" };
     function size() { W = cv.width = cv.clientWidth * devicePixelRatio; H = cv.height = cv.clientHeight * devicePixelRatio; }
