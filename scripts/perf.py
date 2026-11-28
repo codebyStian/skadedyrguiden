@@ -111,34 +111,37 @@ def purge_css(css, corpus):
 
 # Skriftlasting («asynkrone skrifter»):
 # - Første besøk: @font-face for webskriftene ligger i <style media="print"> og slås på rett etter første
-#   opptegning. Siden tegnes straks med reserveskriftene, og webskriftene tar over når de er lastet (swap).
+#   opptegning. Siden tegnes straks med reserveskriftene, og webskriftene lastes ned i bakgrunnen. De bruker
+#   font-display:optional, så en skrift som ikke er klar med en gang byttes aldri inn midt i visningen. Med swap
+#   hoppet overskriften på maskiner uten Georgia/Arial (PageSpeed desktop: CLS 0,44).
 #   Preload + optional holdt igjen første opptegning til skriftene var lastet (WebPageTest, 4G: 1,3 s), og
 #   uten preload regnet PageSpeed skriftene som blokkerende (simulert FCP 0,8 → 1,4 s).
 # - Senere sider: skriftene ligger i hurtigbufferen (flagget «wf» i localStorage), så reglene slås på før
-#   første opptegning og siden vises med webskriftene med en gang, uten bytte.
-# Teksten hopper ikke ved byttet (CLS ≈ 0): reserveskriftene er målt til samme størrelse og linjehøyde,
-# og hero-bredder står i em, ikke ch.
+#   første opptegning, med font-display:swap. Fra hurtigbufferen er skriftene klare med en gang, og swap sørger
+#   for at webskriftene alltid brukes (optional bommet av og til når hurtigbufferen svarte litt sent).
+# Reserveskriftene er målt til samme størrelse og linjehøyde som webskriftene (Georgia/Arial og tilsvarende),
+# og hero-bredder står i em, ikke ch, så første side ser nesten lik ut med reserveskriftene.
 # Reserveskriftene er målt mot Instrument Serif/Schibsted Grotesk (Georgia ≈ Gelasio, Arial ≈ Liberation Sans),
 # så linjebrudd og høyder blir nesten like også når reserveskriften vises.
 FALLBACKS = [
-    ("Instrument Serif Fallback", "normal", 'local("Georgia"),local("Gelasio Regular"),local("Gelasio"),local("Times New Roman")', "77.1%", "128.3%", "40.2%"),
-    ("Instrument Serif Fallback", "italic", 'local("Georgia Italic"),local("Georgia-Italic"),local("Gelasio Italic"),local("Times New Roman Italic")', "79.2%", "124.9%", "39.1%"),
+    ("Instrument Serif Fallback", "normal", 'local("Georgia"),local("Gelasio Regular"),local("Gelasio"),local("Times New Roman"),local("Noto Serif")', "77.1%", "128.3%", "40.2%"),
+    ("Instrument Serif Fallback", "italic", 'local("Georgia Italic"),local("Georgia-Italic"),local("Gelasio Italic"),local("Times New Roman Italic"),local("Noto Serif Italic")', "79.2%", "124.9%", "39.1%"),
     ("Schibsted Grotesk Fallback", "normal", 'local("Arial"),local("Liberation Sans"),local("Helvetica"),local("Roboto")', "104%", "93.9%", "24.8%"),
 ]
 
 
 def font_css(base):
-    web = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{w};font-display:swap;'
+    web = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{w};font-display:optional;'
                   f'src:url({base}assets/fonts/{f}.woff2) format("woff2");unicode-range:{RANGES[r]}}}' for fam, st, w, f, r, _ in FONTS)
     fb = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};src:{src};size-adjust:{sa};ascent-override:{a};'
                  f'descent-override:{d};line-gap-override:0%}}' for fam, st, src, sa, a, d in FALLBACKS)
     return web, fb
 
 
-# Slår på webskriftene: med en gang hvis de er lastet før (flagg i localStorage), ellers rett etter første opptegning.
+# Slår på webskriftene: med en gang (og med swap) hvis de er lastet før (flagg i localStorage), ellers rett etter første opptegning.
 FONT_SWITCH = ('<script>(function(){var s=document.getElementById("wf"),on=function(){if(s.media==="all")return;s.media="all";'
                'document.fonts&&document.fonts.ready.then(function(){try{localStorage.setItem("wf","1")}catch(e){}})};'
-               'try{if(localStorage.getItem("wf"))return on()}catch(e){}'
+               'try{if(localStorage.getItem("wf")){s.textContent=s.textContent.replace(/font-display:optional/g,"font-display:swap");return on()}}catch(e){}'
                'addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){setTimeout(on,0)})})})()</script>')
 
 
