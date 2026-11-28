@@ -108,9 +108,30 @@ def purge_css(css, corpus):
     return walk(css)
 
 
+# Skriftene vises med font-display:optional: de er forhåndslastet og brukes når de er klare ved første tegning,
+# ellers beholder siden reserveskriften til neste side. Da hopper aldri teksten når skriften kommer (CLS 0).
+# Reserveskriftene er målt mot Instrument Serif/Schibsted Grotesk (Georgia ≈ Gelasio, Arial ≈ Liberation Sans),
+# så linjebrudd og høyder blir nesten like også når reserveskriften vises.
+FALLBACKS = [
+    ("Instrument Serif Fallback", "normal", 'local("Georgia"),local("Gelasio Regular"),local("Gelasio"),local("Times New Roman")', "77.1%", "128.3%", "40.2%"),
+    ("Instrument Serif Fallback", "italic", 'local("Georgia Italic"),local("Georgia-Italic"),local("Gelasio Italic"),local("Times New Roman Italic")', "79.2%", "124.9%", "39.1%"),
+    ("Schibsted Grotesk Fallback", "normal", 'local("Arial"),local("Liberation Sans"),local("Helvetica"),local("Roboto")', "104%", "93.9%", "24.8%"),
+]
+
+
 def font_css(base):
-    return "".join(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{w};font-display:swap;'
-                   f'src:url({base}assets/fonts/{f}.woff2) format("woff2");unicode-range:{RANGES[r]}}}' for fam, st, w, f, r, _ in FONTS)
+    web = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{w};font-display:optional;'
+                  f'src:url({base}assets/fonts/{f}.woff2) format("woff2");unicode-range:{RANGES[r]}}}' for fam, st, w, f, r, _ in FONTS)
+    fb = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};src:{src};size-adjust:{sa};ascent-override:{a};'
+                 f'descent-override:{d};line-gap-override:0%}}' for fam, st, src, sa, a, d in FALLBACKS)
+    return web + fb
+
+
+def with_fallbacks(s):
+    """Legger den målte reserveskriften rett etter webskriften i alle font-stakker (idempotent)."""
+    for fam in ("Instrument Serif", "Schibsted Grotesk"):
+        s = re.sub(rf'"{fam}",(?!"{fam} Fallback")', f'"{fam}","{fam} Fallback",', s)
+    return s
 
 
 def head_block(base, css):
@@ -170,7 +191,7 @@ def build_variants():
             cw = min(W, round(Ht * HERO_ASPECT)); x = (W - cw) // 2
             c = im.crop((x, 0, x + cw, Ht))
             c.save(VAR / f"{name}-m.webp", "WEBP", quality=HERO_Q, method=6)
-            if avif: c.convert("RGB").save(VAR / f"{name}-m.avif", "AVIF", quality=AQ - 6, speed=4)
+            if avif: c.convert("RGB").save(VAR / f"{name}-m.avif", "AVIF", quality=AQ - 18, speed=4)  # mobilhero ligger under mørk toning: lavere kvalitet synes ikke, og LCP blir raskere
             e["m"] = [cw, Ht]
         e["a"] = avif
         e["q"] = lqip(im)
@@ -328,6 +349,7 @@ def main():
         else:
             h = h.replace("</head>", block + "</head>", 1)
         h = responsive_images(h, base, man)
+        h = with_fallbacks(h)
         p.write_text(h, encoding="utf-8"); n += 1
     print(f"perf: {n} sider, {len(man)} bilder med varianter")
 
