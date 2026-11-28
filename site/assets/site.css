@@ -52,7 +52,7 @@ a:hover .ph img{transform:scale(1.035)}
 a:nth-child(3n+2) .ph[data-ph]{background:radial-gradient(90% 120% at 0% 100%,#3a4f2a 0%,#24361c 50%,#18261a 100%)}
 a:nth-child(3n) .ph[data-ph]{background:radial-gradient(90% 120% at 100% 100%,#4a3524 0%,#2e2118 55%,#1d1612 100%)}
 /* header */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;padding:12px max(5vw,18px);flex-wrap:wrap}
 .logo{display:flex;align-items:baseline;gap:2px;font-weight:800;font-size:21px;letter-spacing:-.03em;text-decoration:none}
 .logo i{width:9px;height:9px;border-radius:50%;background:var(--y);display:inline-block;margin-left:2px}

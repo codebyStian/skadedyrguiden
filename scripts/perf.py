@@ -26,11 +26,11 @@ HERO = re.compile(r"^(hero|by-.+|region-.+)$")
 HERO_ASPECT, HERO_Q = 0.68, 58
 
 FONTS = [  # (familie, stil, vekt, fil, unicode-område, preload)
-    ("Schibsted Grotesk", "normal", "400 800", "schibsted-grotesk", "LATIN", True),
+    ("Schibsted Grotesk", "normal", "400 800", "schibsted-grotesk", "LATIN", False),
     ("Schibsted Grotesk", "normal", "400 800", "schibsted-grotesk-ext", "EXT", False),
-    ("Instrument Serif", "normal", "400", "instrument-serif", "LATIN", True),
+    ("Instrument Serif", "normal", "400", "instrument-serif", "LATIN", False),
     ("Instrument Serif", "normal", "400", "instrument-serif-ext", "EXT", False),
-    ("Instrument Serif", "italic", "400", "instrument-serif-italic", "LATIN", True),
+    ("Instrument Serif", "italic", "400", "instrument-serif-italic", "LATIN", False),
     ("Instrument Serif", "italic", "400", "instrument-serif-italic-ext", "EXT", False),
 ]
 RANGES = {
@@ -59,6 +59,7 @@ SIZES = {
     "sp": (3 / 4, [(600, "45vw"), (980, "45vw")], 300),       # forsiden: leksikonkort
     "lead-art": (16 / 11, [(860, "92vw")], 720),              # forsiden: hovedartikkel
     "feat": (4 / 5, [(860, "92vw")], 560),                    # forsiden: hyttetips (4:3 på mobil)
+    "feat-rev": (4 / 3, [(860, "92vw")], 620),                # forsiden: bedrift (.feat.rev har 4:3-boks også på store skjermer)
     "pod": (4 / 3, [(860, "92vw")], 600),                     # forsiden: podkast
     "kjenn": (1, [], 56),                                     # artikkel: «Kjenn igjen dyret» (små kvadrater)
 }
@@ -108,8 +109,15 @@ def purge_css(css, corpus):
     return walk(css)
 
 
-# Skriftene vises med font-display:optional: de er forhåndslastet og brukes når de er klare ved første tegning,
-# ellers beholder siden reserveskriften til neste side. Da hopper aldri teksten når skriften kommer (CLS 0).
+# Skriftlasting («asynkrone skrifter»):
+# - Første besøk: @font-face for webskriftene ligger i <style media="print"> og slås på rett etter første
+#   opptegning. Siden tegnes straks med reserveskriftene, og webskriftene tar over når de er lastet (swap).
+#   Preload + optional holdt igjen første opptegning til skriftene var lastet (WebPageTest, 4G: 1,3 s), og
+#   uten preload regnet PageSpeed skriftene som blokkerende (simulert FCP 0,8 → 1,4 s).
+# - Senere sider: skriftene ligger i hurtigbufferen (flagget «wf» i localStorage), så reglene slås på før
+#   første opptegning og siden vises med webskriftene med en gang, uten bytte.
+# Teksten hopper ikke ved byttet (CLS ≈ 0): reserveskriftene er målt til samme størrelse og linjehøyde,
+# og hero-bredder står i em, ikke ch.
 # Reserveskriftene er målt mot Instrument Serif/Schibsted Grotesk (Georgia ≈ Gelasio, Arial ≈ Liberation Sans),
 # så linjebrudd og høyder blir nesten like også når reserveskriften vises.
 FALLBACKS = [
@@ -120,11 +128,18 @@ FALLBACKS = [
 
 
 def font_css(base):
-    web = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{w};font-display:optional;'
+    web = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{w};font-display:swap;'
                   f'src:url({base}assets/fonts/{f}.woff2) format("woff2");unicode-range:{RANGES[r]}}}' for fam, st, w, f, r, _ in FONTS)
     fb = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};src:{src};size-adjust:{sa};ascent-override:{a};'
                  f'descent-override:{d};line-gap-override:0%}}' for fam, st, src, sa, a, d in FALLBACKS)
-    return web + fb
+    return web, fb
+
+
+# Slår på webskriftene: med en gang hvis de er lastet før (flagg i localStorage), ellers rett etter første opptegning.
+FONT_SWITCH = ('<script>(function(){var s=document.getElementById("wf"),on=function(){if(s.media==="all")return;s.media="all";'
+               'document.fonts&&document.fonts.ready.then(function(){try{localStorage.setItem("wf","1")}catch(e){}})};'
+               'try{if(localStorage.getItem("wf"))return on()}catch(e){}'
+               'addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){setTimeout(on,0)})})})()</script>')
 
 
 def with_fallbacks(s):
@@ -137,7 +152,9 @@ def with_fallbacks(s):
 def head_block(base, css):
     pre = "".join(f'<link rel="preload" href="{base}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for *_, f, _, p in FONTS if p)
     icons = f'<link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="icon" href="{base}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{base}apple-touch-icon.png">'
-    return f"<!--perf-->\n{pre}{icons}\n<style>{font_css(base)}{css}</style>\n{SPECULATION}\n<!--/perf-->\n"
+    web, fb = font_css(base)
+    return (f"<!--perf-->\n{pre}{icons}\n<style>{fb}{css}</style>\n<style id=\"wf\" media=\"print\">{web}</style>{FONT_SWITCH}"
+            f"<noscript><style>{web}</style></noscript>\n{SPECULATION}\n<!--/perf-->\n")
 
 
 # ---------- bilder ----------
@@ -265,6 +282,7 @@ def responsive_images(h, base, man):
         if not e: continue
         tag = h[start:end]
         ctx = next((c for c in reversed(classes) if c in SIZES), None)
+        if ctx == "feat" and "rev" in classes: ctx = "feat-rev"
         fixed = re.search(r"(?:^|;)\s*width:\s*(\d+)px", a.get("style") or "")  # fast bredde i style: bruk den
         sizes = a.get("sizes") or (f"{fixed.group(1)}px" if fixed else sizes_for(ctx, e))
         add = []
