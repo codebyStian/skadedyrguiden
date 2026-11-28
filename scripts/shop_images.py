@@ -6,7 +6,7 @@ Fordeler: ingen kall mot en annen tjener når siden vises (personvern og hastigh
 og bredde/høyde i HTML-en, så ingenting hopper mens siden lastes.
 Feiler et bilde, brukes originaladressen som før. Uten nettverk eller Pillow gjør skriptet ingenting.
 """
-import hashlib, io, json, pathlib, sys, urllib.request
+import hashlib, io, json, pathlib, sys, urllib.parse, urllib.request
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 RECS = SITE / "data/recs.json"
@@ -35,7 +35,8 @@ def main():
             used.add(name)
             if not f.exists():
                 try:
-                    req = urllib.request.Request(url, headers={"User-Agent": "kryp.as-build (+https://kryp.as/)"})
+                    safe = urllib.parse.quote(url, safe=":/?=&%")  # filnavn med mellomrom og æøå
+                    req = urllib.request.Request(safe, headers={"User-Agent": "kryp.as-build (+https://kryp.as/)"})
                     data = urllib.request.urlopen(req, timeout=20).read()
                     im = Image.open(io.BytesIO(data)); im.load()
                     if im.mode in ("P", "LA") or (im.mode == "RGBA"):
