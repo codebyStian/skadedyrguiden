@@ -24,13 +24,16 @@ ORG = {"@type": "Organization", "name": NAME, "url": BASE + "/",
 AUTHOR_SLUG = "kenneth-ervik"
 PERSON = {"@type": "Person", "name": "Kenneth Ervik", "url": BASE + "/om-kryp.html#" + AUTHOR_SLUG,
           "jobTitle": "Autorisert skadedyrbekjemper",
-          "description": "Autorisert skadedyrbekjemper, sertifisert inneklimaveileder og takstmann med over 25 års erfaring.",
-          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in
-                            ("Autorisert skadedyrbekjemper", "Sertifisert inneklimaveileder", "Takstmann")],
+          "description": "Autorisert skadedyrbekjemper siden 2002, sertifisert inneklimaveileder og takstmann med over 25 års erfaring. Forfatter av «Effektiv bekjempelse av maur».",
+          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "credentialCategory": "certification",
+                             "recognizedBy": {"@type": "Organization", "name": o}} for n, o in
+                            (("Autorisert skadedyrbekjemper", "Folkehelseinstituttet"), ("Sertifisert inneklimaveileder", "Teknologisk Institutt (Kiwa)"),
+                             ("Sertifisert takstmann", "Norges Eiendomsakademi"))],
+          "sameAs": ["https://skadedyrbutikken.no/kundeservice/vaare-ansatte"],
           "knowsAbout": ["Skadedyrbekjempelse", "Inneklima", "Fukt i bygninger", "Bygningstaksering"],
           "worksFor": {"@type": "Organization", "name": NAME, "url": BASE + "/"}}
 if (SITE / f"assets/img/{AUTHOR_SLUG}.webp").exists():
-    PERSON["image"] = f"{BASE}/assets/img/{AUTHOR_SLUG}.webp"
+    PERSON["image"] = f"{BASE}/assets/img/{AUTHOR_SLUG}-400.webp"
 
 
 def url_of(p):

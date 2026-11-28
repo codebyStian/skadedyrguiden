@@ -166,6 +166,15 @@ ABOUT = '''<section class="band"><div class="wrap art">
 <li><b>Podkasten</b> «Kryp &amp; kunnskap».</li></ul>
 <h2 id="kenneth-ervik">Hvem skriver artiklene?</h2>
 {AUTHORBOX}
+<h3>Godkjenninger og erfaring</h3>
+<ul><li><b>Autorisert skadedyrbekjemper</b> (Folkehelseinstituttet) siden 2002</li>
+<li><b>Sertifisert inneklimaveileder</b> (Teknologisk Institutt, Kiwa) siden 2012</li>
+<li><b>Sertifisert takstmann</b> (Norges Eiendomsakademi) siden 2014</li>
+<li>Med på å starte Tønsberg Skadedyrkontroll i 2001, Skadedyrbutikken i 2011 og Nokas Skadedyrkontroll i 2015</li>
+<li>Medlem av ekspertgruppen i Folkehelseinstituttets forskningsprosjekt om skjeggkre</li>
+<li>Forfatter av boka «Effektiv bekjempelse av maur», og av e-bøker om mus, skjeggkre og møll</li>
+<li>Brukt som fagkilde av blant andre TV 2, Dagbladet/DinSide, Bergens Tidende og ViiVilla</li></ul>
+<p class="small mute"><a href="https://skadedyrbutikken.no/kundeservice/vaare-ansatte" rel="noopener">Kenneth hos Skadedyrbutikken →</a></p>
 <h2 id="kilder">Slik skriver vi</h2>
 <ul><li><b>Primærkilder først.</b> Fakta om biologi, helse og bekjempelse bygger på Folkehelseinstituttets skadedyrhåndbok og smittevernhåndbok, Miljødirektoratet, Mattilsynet, kommunene, NIBIO og NINA. Hver artikkel lister kildene den bygger på.</li>
 <li><b>Tall fra FHI.</b> Skadedyrstatistikken er FHIs tall for antall bekjempelser hos skadedyrfirmaer. Den gjelder 11 utvalgte skadeinsekter – mus og rotter er ikke med. Vi bruker de to siste hele årene FHI har publisert.</li>
@@ -188,12 +197,13 @@ COMPANY = "Skadedyrbutikken AS, org.nr. 896 736 302, Rambergveien 1, 3115 Tønsb
 AUTHOR = {"name": "Kenneth Ervik", "slug": "kenneth-ervik",
           "titles": ["Autorisert skadedyrbekjemper", "Sertifisert inneklimaveileder", "Takstmann"],
           "years": "over 25 års erfaring",
-          "bio": "Kenneth har jobbet med skadedyr, fukt og inneklima i boliger, hytter og bedrifter i over 25 år. Han skriver artiklene på Kryp.as og passer på at rådene stemmer med det han ser ute hos folk – og med de offentlige kildene."}
+          "bio": "Kenneth har vært autorisert skadedyrbekjemper siden 2002 og har jobbet med skadedyr, fukt og inneklima i boliger, hytter og bedrifter i over 25 år. Han satt i ekspertgruppen for FHIs forskningsprosjekt om skjeggkre og har skrevet boka «Effektiv bekjempelse av maur».",
+          "profile": "https://skadedyrbutikken.no/kundeservice/vaare-ansatte"}
 
 
 def author_box(base="../"):
     a = AUTHOR
-    pic = (f'<img src="{base}assets/img/{a["slug"]}.webp" alt="Portrett av {a["name"]}" width="96" height="96" loading="lazy" decoding="async">'
+    pic = (f'<img src="{base}assets/img/{a["slug"]}.webp" alt="Portrett av {a["name"]}" width="96" height="96" loading="lazy" decoding="async" srcset="{base}assets/img/{a["slug"]}.webp 192w, {base}assets/img/{a["slug"]}-400.webp 400w" sizes="96px">'
            if (ROOT / f'assets/img/{a["slug"]}.webp').exists() else f'<span class="aav" aria-hidden="true">KE</span>')
     return (f'<aside class="authorbox" aria-label="Om forfatteren">{pic}<div><span class="kicker">Skrevet av</span>'
             f'<b class="aname">{a["name"]}</b><span class="atitles">{" · ".join(a["titles"])}</span>'
