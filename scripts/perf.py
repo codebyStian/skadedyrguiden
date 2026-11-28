@@ -160,6 +160,31 @@ def head_block(base, css):
             f"<noscript><style>{web}</style></noscript>\n{SPECULATION}\n<!--/perf-->\n")
 
 
+# ---------- dyrenavn → leksikon ----------
+# Dyrenavn som står alene i fet skrift eller som tabelloverskrift (sammenligningstabeller, forvekslingsbokser)
+# lenkes til dyrets side i leksikonet. Ikke på dyrets egen side, og ikke inne i en lenke fra før.
+# Gruppenavn som «Veps» og «Maur» lenkes ikke, siden de ikke peker på én bestemt side.
+SPECIES = {"brunrotte": "brunrotte", "husmus": "husmus", "kjempetreveps": "kjempetreveps", "melmøll": "melmoll",
+           "melsmalmott": "melmoll", "melsmalmott (melmøll)": "melmoll", "rød skogsmaur": "rod-skogsmaur",
+           "skjeggkre": "skjeggkre", "skogflått": "skogflatt", "skogmus": "skogmus", "sølvkre": "solvkre",
+           "stikkeveps": "stikkeveps", "stokkmaur": "stokkmaur", "svaletege": "svaletege",
+           "svart jordmaur": "svart-jordmaur", "tysk kakerlakk": "tysk-kakerlakk", "veggedyr": "veggedyr"}
+SPECIES_TAG = re.compile(r"<(b|strong|th)(\s[^>]*)?>([^<>]{3,40})</\1>")
+
+
+def link_species(h, base, rel):
+    own = rel[len("leksikon/"):-len(".html")] if rel.startswith("leksikon/") else None
+    out, last = [], 0
+    for m in SPECIES_TAG.finditer(h):
+        slug = SPECIES.get(m.group(3).strip().lower())
+        if not slug or slug == own: continue
+        before = h[:m.start()]
+        if before.rfind("<a ") > before.rfind("</a>") or before.rfind("<a>") > before.rfind("</a>"): continue  # allerede i en lenke
+        tag, attrs, name = m.group(1), m.group(2) or "", m.group(3)
+        out.append(h[last:m.start()] + f'<{tag}{attrs}><a href="{base}leksikon/{slug}.html">{name}</a></{tag}>'); last = m.end()
+    return "".join(out) + h[last:]
+
+
 # ---------- bilder ----------
 def load_manifest():
     try: return json.loads(MANIFEST.read_text())
@@ -371,6 +396,7 @@ def main():
             h = h.replace("</head>", block + "</head>", 1)
         h = responsive_images(h, base, man)
         h = with_fallbacks(h)
+        h = link_species(h, base, rel)
         p.write_text(h, encoding="utf-8"); n += 1
     print(f"perf: {n} sider, {len(man)} bilder med varianter")
 

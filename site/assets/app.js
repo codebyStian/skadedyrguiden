@@ -48,6 +48,11 @@
       ["Treskadedyr", "Stripet borebille finnes langs kysten helt nord til Troms"]] }};
 
   // FHIs skadedyrstatistikk: 11 utvalgte skadeinsekter, hele landet, publiseres årlig i etterkant. Mus og rotter er ikke med.
+  // Dyrenavn i statistikk og kalender lenker til dyrets side i leksikonet (nøkkel = FHI-navnet).
+  const LEX = { "Skjeggkre": "skjeggkre", "Svart jordmaur": "svart-jordmaur", "Veggedyr": "veggedyr", "Stikkeveps": "stikkeveps",
+    "Stokkmaur": "stokkmaur", "Tysk kakerlakk": "tysk-kakerlakk", "Sølvkre": "solvkre", "Svaletege": "svaletege", "Kjempetreveps": "kjempetreveps",
+    "Rød skogsmaur": "rod-skogsmaur", "Skogflått": "skogflatt", "Husmus": "husmus", "Skogmus": "skogmus", "Brunrotte": "brunrotte" };
+  const lx = (key, label = key) => LEX[key] ? `<a href="leksikon/${LEX[key]}.html">${esc(label)}</a>` : esc(label);
   const SP = [["Skjeggkre", "Skjeggkre"], ["Svart jordmaur", "Svart jordmaur"], ["Veggedyr", "Veggedyr"], ["Stikkeveps", "Stikkeveps"], ["Stokkmaur", "Stokkmaur"]];
   const FHI_NOTE = "FHIs statistikk gjelder 11 utvalgte skadeinsekter og bygger på oppdrag hos skadedyrfirmaer. Mus og rotter er ikke med.";
 
@@ -258,7 +263,7 @@
     const pick = { "Veggedyr": "Veggedyr", "Stikkeveps": "Stikkeveps", "Svart jordmaur": "Svart jordmaur", "Stokkmaur": "Stokkmaur", "Skjeggkre": "Skjeggkre" };
     const rows = Object.keys(pick).filter((k) => stats.fhi.monthly[k]).map((k) => [k, stats.fhi.monthly[k][M]]).sort((a, b) => b[1] - a[1]);
     return `<h3 class="ph3">I ${MONTHS[M]} i hele Norge</h3><p class="small mute" style="margin:0 0 10px">Andel av årets bekjempelser som skjer denne måneden. Snitt per måned er 8,3 %. ${FHI_NOTE}</p>
-      ${rows.map(([k, v]) => `<div class="mrow"><span>${k}</span><span class="mbar"><i style="width:${Math.min(100, v * 4)}%"></i><em style="left:${8.33 * 4}%"></em></span><b>${String(v).replace(".", ",")} %</b></div>`).join("")}
+      ${rows.map(([k, v]) => `<div class="mrow"><span>${lx(k)}</span><span class="mbar"><i style="width:${Math.min(100, v * 4)}%"></i><em style="left:${8.33 * 4}%"></em></span><b>${String(v).replace(".", ",")} %</b></div>`).join("")}
       <p class="src">Kilde: <a href="https://statistikk.fhi.no/skast/" rel="noopener">FHI Statistikk – Skadedyrstatistikk</a>, snitt ${stats.fhi.years || "siste to år"}.</p>`;
   }
   async function panel(f) {
@@ -272,7 +277,7 @@
       <div class="now" id="now"><span class="mute small">Henter vær …</span></div>
       <h3 class="ph3">Bekjempelser i hele Norge, ${y1} og ${y2}</h3>
       <p class="small mute" style="margin:0 0 10px">Antall oppdrag hos skadedyrfirmaer. FHI har ikke tall per fylke. ${FHI_NOTE}</p>
-      ${SP.filter(([k]) => yr[k]).map(([k, n]) => `<div class="mrow"><span>${n}</span><span class="mbar"><i style="width:${Math.round(100 * (yr[k][y2] || 0) / mx)}%"></i></span><b>${fmt(yr[k][y1] || 0)} → ${fmt(yr[k][y2] || 0)}</b></div>`).join("")}
+      ${SP.filter(([k]) => yr[k]).map(([k, n]) => `<div class="mrow"><span>${lx(k, n)}</span><span class="mbar"><i style="width:${Math.round(100 * (yr[k][y2] || 0) / mx)}%"></i></span><b>${fmt(yr[k][y1] || 0)} → ${fmt(yr[k][y2] || 0)}</b></div>`).join("")}
       <p class="src">Kilde: <a href="https://www.fhi.no/sk/skadedyrbekjempelse/statistikk-om-skadedyr/" rel="noopener">FHI – Statistikk om skadedyr</a>. Publiseres årlig, i etterkant.</p>
       ${monthNow()}${articles(f.region)}${recsHTML("reg:" + f.region, "region-" + f.region, 3, "Utstyr folk i " + REGION[f.region].name + " trenger nå")}`;
     const [lat, lon] = here ? [loc.lat, loc.lon] : [f.c[1], f.c[0]];
@@ -322,7 +327,7 @@
     g.innerHTML = `<span></span>${mm.map((m, i) => `<span class="h${i === M ? " cur" : ""}">${m}</span>`).join("")}` +
       rows.filter(([k]) => stats.fhi.monthly[k]).map(([k, n]) => {
         const a = stats.fhi.monthly[k], lo = Math.min(...a), hi = Math.max(...a);
-        return `<span class="p" title="${n}">${n}</span>` + a.map((v, i) => `<span class="c${i === M ? " cur" : ""}" style="background:color-mix(in srgb,var(--y) ${Math.round(8 + 92 * (v - lo) / (hi - lo || 1))}%,var(--soft))" title="${n}, ${mm[i]}: ${String(v).replace(".", ",")} % av bekjempelsene"></span>`).join("");
+        return `<span class="p" title="${n}">${lx(k, n)}</span>` + a.map((v, i) => `<span class="c${i === M ? " cur" : ""}" style="background:color-mix(in srgb,var(--y) ${Math.round(8 + 92 * (v - lo) / (hi - lo || 1))}%,var(--soft))" title="${n}, ${mm[i]}: ${String(v).replace(".", ",")} % av bekjempelsene"></span>`).join("");
       }).join("");
     const lg = $("#calLegend"); if (lg) lg.innerHTML = `Mørkest = måneden med flest bekjempelser for hvert skadedyr. Kilde: <a href="https://statistikk.fhi.no/skast/" rel="noopener">FHI Skadedyrstatistikk</a>, snitt ${stats.fhi.years || "siste to år"}. Statistikken gjelder 11 utvalgte skadeinsekter – mus og rotter er ikke med.`;
   }
@@ -358,7 +363,7 @@
       if (!r || r.error) { out.innerHTML = `<div class="aicard"><h3>Det gikk ikke</h3><p class="mute">${esc(r?.error || "Analysen svarte ikke. Prøv igjen om litt.")}</p></div>`; return; }
       if (r.level === "ukjent") { out.innerHTML = `<div class="aicard"><span class="kicker">Ingen sikker match</span><h3>Vi kjente ikke igjen dyret</h3><p class="mute">${esc(r.visible || "")}</p><p>Prøv et skarpere bilde tatt ovenfra, gjerne med en mynt ved siden av for størrelse.</p></div>`; return; }
       const lvl = { sannsynlig: "Sannsynlig", mulig: "Mulig", usikker: "Usikker" }[r.level];
-      out.innerHTML = `<div class="aicard"><span class="kicker">${lvl} · ${r.confidence} % sikkerhet</span><h3>${esc(r.name)} <em>${esc(r.latin)}</em></h3>
+      out.innerHTML = `<div class="aicard"><span class="kicker">${lvl} · ${r.confidence} % sikkerhet</span><h3>${lx(r.name)} <em>${esc(r.latin)}</em></h3>
         <div class="conf"><i style="width:${r.confidence}%"></i></div>
         <p><b>Det vi ser:</b> ${esc(r.visible)}</p>
         ${r.matched?.length ? `<p><b>Kjennetegn som stemmer (FHI):</b></p><ul>${r.matched.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
