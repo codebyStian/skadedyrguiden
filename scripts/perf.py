@@ -364,6 +364,11 @@ def minify_js():
     return done
 
 
+def js_version(name, mini):
+    f = SITE / "assets" / f"{name}{'.min' if mini else ''}.js"
+    import hashlib
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
+
 def main():
     css = minify_css((SITE / "assets/site.css").read_text(encoding="utf-8"))
     man = build_variants()
@@ -386,8 +391,9 @@ def main():
         h = BLOCK.sub(lambda _: f'<link rel="stylesheet" href="{base}assets/site.css">\n', h, count=1)
         h = GOOGLE_FONTS.sub("", h)
         # Sidene bruker de minifiserte skriptene (app.min.js osv.) når de finnes; kildene beholdes urørt.
-        h = re.sub(r'(assets/(\w+))(\.min)?\.js"', lambda m: f'{m.group(1)}{".min" if m.group(2) in minified else ""}.js"', h)
-        scripts = "".join((p.parent / s).read_text(encoding="utf-8") for s in re.findall(r'<script src="([^"]+\.js)"', h)
+        # ?v=<innholdshash>: nettleseren henter skriptet på nytt straks det er endret (GitHub Pages sier ellers «bruk i 10 min»).
+        h = re.sub(r'(assets/(\w+))(\.min)?\.js(\?v=\w+)?"', lambda m: f'{m.group(1)}{".min" if m.group(2) in minified else ""}.js?v={js_version(m.group(2), m.group(2) in minified)}"', h)
+        scripts = "".join((p.parent / s).read_text(encoding="utf-8") for s in re.findall(r'<script src="([^"?]+\.js)(?:\?[^"]*)?"', h)
                           if not s.startswith("http") and (p.parent / s).exists())
         block = head_block(base, purge_css(css, h + scripts))
         if SITE_CSS.search(h):
