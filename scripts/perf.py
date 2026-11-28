@@ -62,6 +62,7 @@ SIZES = {
     "feat-rev": (4 / 3, [(860, "92vw")], 620),                # forsiden: bedrift (.feat.rev har 4:3-boks også på store skjermer)
     "pod": (4 / 3, [(860, "92vw")], 600),                     # forsiden: podkast
     "kjenn": (1, [], 56),                                     # artikkel: «Kjenn igjen dyret» (små kvadrater)
+    "authorbox": (1, [(520, "64px")], 96),                    # artikkel: forfatterbildet nederst
 }
 DEFAULT_SIZES = "(max-width: 860px) 92vw, 50vw"
 HERO_CONTEXTS = ("sx", "ahero")  # bildet her er det største elementet på skjermen (LCP)
@@ -116,9 +117,8 @@ def purge_css(css, corpus):
 #   hoppet overskriften på maskiner uten Georgia/Arial (PageSpeed desktop: CLS 0,44).
 #   Preload + optional holdt igjen første opptegning til skriftene var lastet (WebPageTest, 4G: 1,3 s), og
 #   uten preload regnet PageSpeed skriftene som blokkerende (simulert FCP 0,8 → 1,4 s).
-# - Senere sider: skriftene ligger i hurtigbufferen (flagget «wf» i localStorage), så reglene slås på før
-#   første opptegning, med font-display:swap. Fra hurtigbufferen er skriftene klare med en gang, og swap sørger
-#   for at webskriftene alltid brukes (optional bommet av og til når hurtigbufferen svarte litt sent).
+# - Senere sider: samme vei. (Tidligere satte vi et flagg «wf» i localStorage og brukte swap fra hurtigbufferen;
+#   det er fjernet av personvernhensyn, se FONT_SWITCH.)
 # Reserveskriftene er målt til samme størrelse og linjehøyde som webskriftene (Georgia/Arial og tilsvarende),
 # og hero-bredder står i em, ikke ch, så første side ser nesten lik ut med reserveskriftene.
 # Reserveskriftene er målt mot Instrument Serif/Schibsted Grotesk (Georgia ≈ Gelasio, Arial ≈ Liberation Sans),
@@ -138,10 +138,12 @@ def font_css(base):
     return web, fb
 
 
-# Slår på webskriftene: med en gang (og med swap) hvis de er lastet før (flagg i localStorage), ellers rett etter første opptegning.
-FONT_SWITCH = ('<script>(function(){var s=document.getElementById("wf"),on=function(){if(s.media==="all")return;s.media="all";'
-               'document.fonts&&document.fonts.ready.then(function(){try{localStorage.setItem("wf","1")}catch(e){}})};'
-               'try{if(localStorage.getItem("wf")){s.textContent=s.textContent.replace(/font-display:optional/g,"font-display:swap");return on()}}catch(e){}'
+# Slår på webskriftene rett etter første opptegning.
+# Ingen flagg i localStorage lenger: ekomloven § 3-15 krever samtykke for lagring i brukerens nettleser som ikke er
+# strengt nødvendig, og et ytelsesflagg er ikke det. Senere sider bruker derfor samme vei som første besøk; skriftene
+# ligger da i hurtigbufferen og rekker som regel å bli brukt med font-display:optional.
+FONT_SWITCH = ('<script>(function(){var s=document.getElementById("wf"),on=function(){s.media="all"};'
+               'try{localStorage.removeItem("wf")}catch(e){}'
                'addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){setTimeout(on,0)})})})()</script>')
 
 
@@ -183,6 +185,17 @@ def link_species(h, base, rel):
         tag, attrs, name = m.group(1), m.group(2) or "", m.group(3)
         out.append(h[last:m.start()] + f'<{tag}{attrs}><a href="{base}leksikon/{slug}.html">{name}</a></{tag}>'); last = m.end()
     return "".join(out) + h[last:]
+
+
+# ---------- rene adresser ----------
+# Kanonisk adresse er mappen (https://kryp.as/, /artikler/, /leksikon/), ikke …/index.html. Interne lenker skal peke dit
+# samme som canonical, ellers ser Google to adresser til samme side. Kildene beholder index.html (fungerer lokalt fra fil),
+# og lenkene skrives om her. Idempotent.
+INDEX_HREF = re.compile(r'href="((?:\.\./)*)((?:[a-z0-9-]+/)*)index\.html(#[^"]*)?"')
+
+
+def clean_links(h):
+    return INDEX_HREF.sub(lambda m: f'href="{(m.group(1) + m.group(2)) or "./"}{m.group(3) or ""}"', h)
 
 
 # ---------- bilder ----------
@@ -403,6 +416,7 @@ def main():
         h = responsive_images(h, base, man)
         h = with_fallbacks(h)
         h = link_species(h, base, rel)
+        h = clean_links(h)
         p.write_text(h, encoding="utf-8"); n += 1
     print(f"perf: {n} sider, {len(man)} bilder med varianter")
 

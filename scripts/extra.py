@@ -93,7 +93,7 @@ summary{{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:f
 def newsletter_pages(head, foot):
     """Arkiv for Skadedyrbrevet + landingssider for bekreft/avmeld."""
     N = ROOT / "nyhetsbrev"; N.mkdir(exist_ok=True)
-    form = '''<form class="nlf" data-nl><input type="email" required placeholder="din@epost.no" aria-label="E-postadresse"><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn y" type="submit">Meld meg på</button><p class="small mute" data-nlmsg aria-live="polite"></p></form>'''
+    form = '''<form class="nlf" data-nl><label class="nlab" for="nl-e">E-postadressen din</label><input id="nl-e" type="email" name="email" autocomplete="email" required placeholder="navn@eksempel.no"><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn y" type="submit">Meld meg på</button><p class="small mute" data-nlmsg aria-live="polite">Adressen brukes bare til Skadedyrbrevet, og du kan melde deg av i hver e-post. <a href="../personvern.html#nyhetsbrev" style="color:inherit">Slik behandler vi adressen</a>.</p></form>'''
     css = "<style>.nlf{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.nlf input[type=email]{flex:1;min-width:220px;min-height:50px;border-radius:999px;border:1.5px solid var(--line);padding:0 20px;font:16px 'Schibsted Grotesk',sans-serif}.nlf p{flex-basis:100%;margin:0}.iss{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}.iss b{font-size:20px;display:block}</style>"
     issues = sorted((json.loads(p.read_text()) for p in N.glob("20??-??.json")), key=lambda d: d["slug"], reverse=True)
     for d in issues:

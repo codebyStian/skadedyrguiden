@@ -40,7 +40,7 @@
       const url = ROOT + e.u + (h && !e.u.includes("#") ? "#" + h[1] : "");
       const sub = h ? "Avsnitt: " + h[0] : e.d || "";
       return `<a class="s-hit" role="option" id="s-${i}" aria-selected="${i === 0}" href="${esc(url)}"><span class="s-k">${esc(e.k)}${e.c ? " · " + esc(e.c) : ""}</span><b>${esc(e.t)}</b><span class="s-d">${esc(sub.slice(0, 150))}</span></a>`;
-    }).join("") : `<p class="s-tip">Ingen treff på «${esc(input.value.trim())}». Prøv et annet ord, se <a href="${ROOT}leksikon/index.html">leksikonet</a> eller <a href="${ROOT}sporsmal-og-svar.html">spørsmål og svar</a>.</p>`;
+    }).join("") : `<p class="s-tip">Ingen treff på «${esc(input.value.trim())}». Prøv et annet ord, se <a href="${ROOT}leksikon/">leksikonet</a> eller <a href="${ROOT}sporsmal-og-svar.html">spørsmål og svar</a>.</p>`;
     input.setAttribute("aria-activedescendant", hits.length ? "s-0" : "");
   }
 

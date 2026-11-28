@@ -229,5 +229,25 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "Close-up of the stone foundation wall of a Norwegian house with a basement air vent covered by sturdy galvanised metal mesh, green lawn edge and gravel below, overcast daylight. No animals, no people."
+ },
+ "musevegg": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Close-up of a small gap at the bottom of a white-painted wooden panel wall where it meets a pine floor in a Norwegian attic, a few wood shavings and a tuft of insulation visible, soft daylight from a roof window. No animals."
+ },
+ "musebaesj": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Top-down view of a clean, open kitchen drawer in a light Scandinavian kitchen, a nibbled paper napkin and a few tiny dark grains in one corner, a small torch lying beside the drawer, calm daylight. No animals."
+ },
+ "rengjoring": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Yellow rubber gloves, a spray bottle, a folded face mask and a roll of paper towels on a wooden shelf in a Norwegian cabin storeroom, morning light through a small window."
+ },
+ "flatt": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A hiker in shorts sitting on a smooth coastal rock in Southern Norway checking the lower leg for ticks, summer, tall grass and juniper in the foreground, sea in the background. Face not visible, only legs and hands in frame."
  }
 }

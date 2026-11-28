@@ -21,7 +21,7 @@ def first(p, h, default=""):
 
 def page_entry(rel, h, kind):
     title = first(r"<h1[^>]*>(.*?)</h1>", h) or first(r"<title>(.*?)</title>", h).split(" – ")[0]
-    e = {"t": title, "u": rel, "k": kind, "d": first(r'<meta name="description" content="([^"]*)"', h)}
+    e = {"t": title, "u": re.sub(r"(^|/)index\.html$", r"\1", rel), "k": kind, "d": first(r'<meta name="description" content="([^"]*)"', h)}
     heads = [(text(t), i) for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', h, re.S)]
     heads = [x for x in heads if x[0] and x[0].lower() not in ("kilder", "ofte stilte spørsmål", "les også")]
     if heads: e["h"] = heads

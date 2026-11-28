@@ -13,7 +13,24 @@ NAME = "Kryp.as"
 ORG = {"@type": "Organization", "name": NAME, "url": BASE + "/",
        "description": "Norsk fagside om skadedyr i hus, hage, hytte og bedrift, drevet av folkene bak Skadedyrbutikken.",
        "publishingPrinciples": BASE + "/om-kryp.html", "knowsAbout": ["Skadedyr", "Skadedyrkontroll", "Mus og rotter", "Skadeinsekter", "Forebygging av skadedyr"],
-       "parentOrganization": {"@type": "Organization", "name": "Skadedyrbutikken", "url": "https://skadedyrbutikken.no/"}}
+       "logo": BASE + "/apple-touch-icon.png", "email": "post@skadedyrbutikken.no",
+       "parentOrganization": {"@type": "Organization", "name": "Skadedyrbutikken", "legalName": "Skadedyrbutikken AS", "url": "https://skadedyrbutikken.no/",
+                              "email": "post@skadedyrbutikken.no",
+                              "identifier": {"@type": "PropertyValue", "propertyID": "Organisasjonsnummer", "value": "896736302"},
+                              "address": {"@type": "PostalAddress", "streetAddress": "Rambergveien 1", "postalCode": "3115",
+                                          "addressLocality": "Tønsberg", "addressCountry": "NO"}}}
+
+
+AUTHOR_SLUG = "kenneth-ervik"
+PERSON = {"@type": "Person", "name": "Kenneth Ervik", "url": BASE + "/om-kryp.html#" + AUTHOR_SLUG,
+          "jobTitle": "Autorisert skadedyrbekjemper",
+          "description": "Autorisert skadedyrbekjemper, sertifisert inneklimaveileder og takstmann med over 25 års erfaring.",
+          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in
+                            ("Autorisert skadedyrbekjemper", "Sertifisert inneklimaveileder", "Takstmann")],
+          "knowsAbout": ["Skadedyrbekjempelse", "Inneklima", "Fukt i bygninger", "Bygningstaksering"],
+          "worksFor": {"@type": "Organization", "name": NAME, "url": BASE + "/"}}
+if (SITE / f"assets/img/{AUTHOR_SLUG}.webp").exists():
+    PERSON["image"] = f"{BASE}/assets/img/{AUTHOR_SLUG}.webp"
 
 
 def url_of(p):
@@ -56,6 +73,14 @@ def main():
         if rel == "index.html":
             ld += [{**ORG, "@context": "https://schema.org"}, {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": BASE + "/", "inLanguage": "nb-NO"}]
             otype = "website"
+        elif rel == "artikler/index.html":
+            # Artikkeloversikten er en samleside, ikke en artikkel.
+            ld += [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title.split(" – ")[0], "description": desc, "url": u,
+                    "inLanguage": "nb-NO", "publisher": ORG, "mainEntity": {"@type": "ItemList", "itemListElement": [
+                        {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/artikler/{a['slug']}.html", "name": a["title"]}
+                        for i, a in enumerate(ARTICLES + EXTRA)]}},
+                   {"@context": "https://schema.org", **crumbs([home, ("Råd og løsninger", u)])}]
+            otype = "website"
         elif rel.startswith("artikler/"):
             slug = rel[9:-5]; a = arts.get(slug, {})
             if a.get("img") and (SITE / f"assets/img/{a['img']}.webp").exists():
@@ -64,7 +89,7 @@ def main():
             art = {"@context": "https://schema.org", "@type": "Article", "headline": a.get("title", title)[:110], "description": desc,
                    "image": {"@type": "ImageObject", "url": img, "caption": a.get("alt", "")} if a.get("alt") else img,
                    "datePublished": a.get("published", "2026-11-18"), "dateModified": a.get("updated", TODAY), "inLanguage": "nb-NO",
-                   "articleSection": a.get("cat", ""), "author": ORG, "publisher": ORG, "mainEntityOfPage": u,
+                   "articleSection": a.get("cat", ""), "author": PERSON, "publisher": ORG, "mainEntityOfPage": u,
                    "citation": [x[1] for x in a.get("sources", [])]}
             if a.get("words"): art["wordCount"] = a["words"]
             if a.get("kort"): art["abstract"] = " ".join(a["kort"])

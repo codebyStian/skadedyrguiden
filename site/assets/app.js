@@ -148,8 +148,16 @@
   }
   const FX = { winter: "snow", spring: "rain", summer: "motes", autumn: "leaves" };
   let fxKind = FX[season()];
-  function startFX() {
+  function startFX(force) {
     const cv = $("#fx"); if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // WCAG 2.2.2: bevegelse som varer mer enn 5 sekunder, skal kunne stoppes. Knappen husker valget (bare når du trykker).
+    const off = store.get("sg-fx") === "off";
+    let btn = $("#fxbtn");
+    if (!btn) { btn = document.createElement("button"); btn.id = "fxbtn"; btn.type = "button"; btn.className = "fxbtn"; cv.after(btn); }
+    const label = (on) => { btn.textContent = on ? "Stopp animasjonen" : "Vis animasjonen"; btn.setAttribute("aria-pressed", on ? "false" : "true"); };
+    btn.onclick = () => { const on = cv.classList.contains("on"); if (on) { cv.classList.remove("on"); startFX.stop?.(); store.set("sg-fx", "off"); label(false); } else { store.del("sg-fx"); cv.classList.add("on"); startFX.go?.(); label(true); } };
+    label(!off);
+    if (off && !force) { startFX.go = () => startFX(true); return; }
     // Lerretet er skjult (display:none) til effekten starter: ligger det over hero-bildet med mix-blend-mode
     // fra start, tegnes forsiden opptil 2 s senere på trege mobiler (målt i PageSpeed).
     cv.classList.add("on");
@@ -174,7 +182,10 @@
     }
     size(); make(); step();
     addEventListener("resize", () => { size(); make(); });
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { cancelAnimationFrame(raf); step(); } }).observe(cv);
+    let stopped = false;
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting && !stopped; if (vis) { cancelAnimationFrame(raf); step(); } }).observe(cv);
+    startFX.stop = () => { stopped = true; vis = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); };
+    startFX.go = () => { stopped = false; vis = true; cancelAnimationFrame(raf); step(); };
     startFX.set = (k) => { if (k !== fxKind) { fxKind = k; make(); } };
   }
   function fxFromWeather(w) {
@@ -188,7 +199,7 @@
   function renderMap() {
     const box = $("#map"); if (!box) return;
     vb = geo.viewBox.slice();
-    box.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="Kart over Norge med fylker">
+    box.innerHTML = `<svg viewBox="${vb.join(" ")}" role="group" aria-label="Kart over Norge med fylker. Velg fylket ditt.">
       <g id="fy">${geo.fylker.map((f) => `<path d="${f.d}" data-id="${f.id}" data-r="${f.region}" tabindex="0" role="button" aria-label="${esc(f.name)}"><title>${esc(f.name)}</title></path>`).join("")}</g>
       <g id="me"></g></svg>`;
     svg = box.querySelector("svg");
@@ -239,8 +250,8 @@
   function recsHTML(key, camp, n = 3, title = "Riktig utstyr") {
     const list = (RECS && RECS[key] || []).slice(0, n); if (!list.length) return "";
     const u = (x) => x + (x.includes("?") ? "&" : "?") + "utm_source=kryp.as&utm_medium=referral&utm_campaign=" + camp;
-    return `<div class="recs cmp"><div class="rch"><h3 class="ph3" style="margin:0">${esc(title)}</h3></div><div class="rcg">${list.map((r) =>
-      `<a class="rc" href="${esc(u(r.url))}" rel="sponsored noopener"><div class="rci">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div><div class="rcb"><span class="rcr">${esc(r.role || "")}</span><b>${esc(r.name)}</b><span class="rcw">${esc(r.why || "")}</span><span class="rcp">${price(r.price)}<i>Se produktet →</i></span></div></a>`).join("")}</div></div>`;
+    return `<div class="recs cmp"><div class="rch"><h3 class="ph3" style="margin:0">${esc(title)}</h3><span class="small mute ad">Reklame · produkter fra Skadedyrbutikken, som driver Kryp.as</span></div><div class="rcg">${list.map((r) =>
+      `<a class="rc" href="${esc(u(r.url))}" rel="sponsored noopener"><div class="rci">${r.img ? `<img src="/${esc(r.img)}" alt="" loading="lazy" decoding="async" width="${+r.w || 400}" height="${+r.h || 400}">` : r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" decoding="async" width="400" height="400" onerror="this.remove()">` : ""}</div><div class="rcb"><span class="rcr">${esc(r.role || "")}</span><b>${esc(r.name)}</b><span class="rcw">${esc(r.why || "")}</span><span class="rcp">${price(r.price)}<i>Se produktet →</i></span></div></a>`).join("")}</div></div>`;
   }
   window.SG_recs = recsHTML;
   window.addEventListener("sg-recs", () => { try { monthTip(); } catch {} });
@@ -363,7 +374,7 @@
       if (!r || r.error) { out.innerHTML = `<div class="aicard"><h3>Det gikk ikke</h3><p class="mute">${esc(r?.error || "Analysen svarte ikke. Prøv igjen om litt.")}</p></div>`; return; }
       if (r.level === "ukjent") { out.innerHTML = `<div class="aicard"><span class="kicker">Ingen sikker match</span><h3>Vi kjente ikke igjen dyret</h3><p class="mute">${esc(r.visible || "")}</p><p>Prøv et skarpere bilde tatt ovenfra, gjerne med en mynt ved siden av for størrelse.</p></div>`; return; }
       const lvl = { sannsynlig: "Sannsynlig", mulig: "Mulig", usikker: "Usikker" }[r.level];
-      out.innerHTML = `<div class="aicard"><span class="kicker">${lvl} · ${r.confidence} % sikkerhet</span><h3>${lx(r.name)} <em>${esc(r.latin)}</em></h3>
+      out.innerHTML = `<div class="aicard"><span class="kicker">KI-forslag · ${lvl} · ${r.confidence} % sikkerhet</span><h3>${lx(r.name)} <em>${esc(r.latin)}</em></h3>
         <div class="conf"><i style="width:${r.confidence}%"></i></div>
         <p><b>Det vi ser:</b> ${esc(r.visible)}</p>
         ${r.matched?.length ? `<p><b>Kjennetegn som stemmer (FHI):</b></p><ul>${r.matched.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
@@ -374,7 +385,7 @@
           ${LXS[r.id] ? `<a class="btn arrow" href="leksikon/${LXS[r.id]}.html#forveksling">Se forskjellen side om side </a>` : ""}</div>` : ""}
         ${r.alternatives?.filter((a) => a.id !== r.twin?.id).length ? `<p class="mute small">Andre muligheter: ${r.alternatives.filter((a) => a.id !== r.twin?.id).map((a) => `${esc(a.name)} (${a.confidence} %)`).join(", ")}</p>` : ""}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${r.pest ? `<button class="btn y arrow" type="button" data-k="${esc(r.id)}">Hva gjør jeg nå? </button>` : `<span class="btn" style="pointer-events:none">Ikke et skadedyr</span>`}<a class="btn arrow" href="${esc(r.source.url)}" rel="noopener">${esc(r.source.title)} </a></div>
-        <p class="small mute" style="margin:14px 0 0">Dette er en automatisk vurdering, ikke en fagdiagnose. Usikker? Send bildet til FHI på skadedyr@fhi.no eller kontakt en skadedyrtekniker. Bildet lagres ikke.</p></div>`;
+        <p class="small mute" style="margin:14px 0 0">Forslaget er laget av kunstig intelligens (KI) og er ikke en fagdiagnose. Usikker? Send bildet til FHI på skadedyr@fhi.no eller kontakt en skadedyrtekniker. Bildet lagres ikke.</p></div>`;
     }
   }
 
@@ -436,7 +447,7 @@
     // ville animasjonen holde siden «i endring» i flere sekunder, og Speed Index i PageSpeed ble 3,8 s på mobil.
     afterLoad(() => {
       const evs = ["pointermove", "pointerdown", "touchstart", "scroll", "wheel", "keydown"];
-      const go = () => { evs.forEach((e) => removeEventListener(e, go)); startFX(); if (wx) fxFromWeather(wx); else if (!loc) weather(59.9, 10.75).then(fxFromWeather); };
+      const go = () => { evs.forEach((e) => removeEventListener(e, go)); startFX(); if (wx) fxFromWeather(wx); };
       evs.forEach((e) => addEventListener(e, go, { once: true, passive: true }));
     });
   }

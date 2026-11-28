@@ -81,7 +81,7 @@ ARTICLES = [
  "sources": [("FHI: Brunrotte", f"{FHI}/gnagere/brunrotte"), ("Asker kommune: Spørsmål om skadedyr", "https://www.asker.kommune.no/helse-og-omsorg/miljorettet-helsevern/sporsmal-om-skadedyr/"),
              ("FHI: Skadedyr – håndbok for helsepersonell", "https://fhi.no/sm/smittevernhandboka/temakapitler/skadedyr")]},
 {
- "slug": "flatt-langs-kysten", "regions": ["ost", "sor"], "cat": "Flått", "min": 4, "img": "region-sor",
+ "slug": "flatt-langs-kysten", "regions": ["ost", "sor"], "cat": "Flått", "min": 4, "img": "flatt",
  "title": "Flått langs kysten: sjekk deg selv etter turen",
  "lead": "Skogflåtten trives i kystnære strøk med løvskog og kratt. På Sørlandet og rundt Oslofjorden finnes også skogflåttencefalitt (TBE). Slik beskytter du deg.",
  "body": """
@@ -131,7 +131,7 @@ ARTICLES = [
              ("FHI: Svart jordmaur", "https://www.fhi.no/nettpub/skadedyrveilederen/maur/svart-jordmaur/"), ("FHI: Statistikk om skadedyr", "https://fhi.no/tema/skadedyr/statistikk")]},
 {
  "slug": "husbukk", "regions": ["sor"], "cat": "Treskadedyr", "min": 4, "img": "husbukk",
- "title": "Husbukk langs kysten av Telemark og Agder: tegn du ser etter",
+ "title": "Husbukk i huset: tegn du ser etter langs kysten av Telemark og Agder",
  "lead": "Husbukken er en stor bille som spiser tørt treverk i bygninger. Den har en flekkvis utbredelse i Sør-Norge, og angrepene utvikler seg sakte over mange år.",
  "body": """
 <h2>Hva er husbukk?</h2>
@@ -152,7 +152,7 @@ ARTICLES = [
  "sources": [("FHI: Husbukk", f"{FHI}/biller/husbukk"), ("FHI: Blåbukk", f"{FHI}/biller/blabukk"), ("FHI: Statistikk om skadedyr", "https://fhi.no/tema/skadedyr/statistikk")]},
 {
  "slug": "vepsebol", "regions": ["sor", "midt"], "cat": "Veps", "min": 4, "img": "veps",
- "title": "Vepsesesongen: derfor er bolet lite i mai og stort i august",
+ "title": "Vepsebol: derfor er det lite i mai og stort i august – og når du bør fjerne det",
  "lead": "Hvert vepsebol lever bare ett år. Når du vet hvordan sesongen går, skjønner du hvorfor det lønner seg å oppdage bolet tidlig – og når det kan få være i fred.",
  "body": """
 <h2>Ett år, ett bol</h2>
@@ -493,7 +493,7 @@ ARTICLES += [
 
 ARTICLES += [
 {
- "slug": "mus-i-veggen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 7, "img": "mus",
+ "slug": "mus-i-veggen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 7, "img": "musevegg",
  "title": "Lyder i veggen, taket eller på loftet? Slik finner du ut om det er mus – og hvor de kommer inn",
  "lead": "Krafsing i veggen om kvelden er som regel mus som har funnet veien inn om høsten. Først finner du ut hvilket dyr det er og hvor det holder til, så tetter du inngangen og setter feller der dyret faktisk går.",
  "body": """
@@ -536,7 +536,7 @@ ARTICLES += [
  "sources": [("FHI Skadedyrhåndboka: Husmus", f"{FHI}/gnagere/husmus"), ("FHI Skadedyrhåndboka: Småskogmus", f"{FHI}/gnagere/smaskogmus"),
              ("FHI Skadedyrhåndboka: Brunrotte", f"{FHI}/gnagere/brunrotte")]},
 {
- "slug": "musebaesj", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Gnagere", "min": 4, "img": "mus",
+ "slug": "musebaesj", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Gnagere", "min": 4, "img": "musebaesj",
  "title": "Musebæsj, rottelort eller flaggermus? Slik skiller du dem",
  "lead": "Små, mørke korn i skapet eller på loftet forteller mye: hvilket dyr det er, hvor mange og hvor lenge de har vært der. Størrelsen og formen avgjør.",
  "body": """
@@ -566,7 +566,7 @@ ARTICLES += [
  "sources": [("FHI Skadedyrhåndboka: Husmus", f"{FHI}/gnagere/husmus"), ("FHI Skadedyrhåndboka: Småskogmus", f"{FHI}/gnagere/smaskogmus"),
              ("FHI Skadedyrhåndboka: Klatremus", f"{FHI}/gnagere/klatremus"), ("FHI Skadedyrhåndboka: Brunrotte", f"{FHI}/gnagere/brunrotte")]},
 {
- "slug": "rengjoring-etter-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 9, 10, 11], "cat": "Gnagere", "min": 4, "img": "mus",
+ "slug": "rengjoring-etter-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 9, 10, 11], "cat": "Gnagere", "min": 4, "img": "rengjoring",
  "title": "Rengjøring etter mus: slik gjør du det uten å virvle opp smitte",
  "lead": "Museekskrementer og urin kan overføre sykdom, også musepest. Det viktigste rådet er enkelt: våt klut, ikke kost eller støvsuger.",
  "body": """
@@ -686,5 +686,14 @@ def _load(a):
 
 for _a in ARTICLES:
     _load(_a)
+
+# Nye bilder lages av images.yml etter push. Til bildet finnes, brukes det gamle (og alt-teksten som hørte til det),
+# så ingen side står uten bilde i mellomtiden.
+_IMG = _pl.Path(__file__).resolve().parent.parent / "site" / "assets" / "img"
+_WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"), "musebaesj": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"),
+         "rengjoring": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"), "flatt": ("region-sor", "Hvite hus på svaberg ved sjøen på Sørlandet")}
+for _a in ARTICLES:
+    if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
+        _a["img"], _a["alt"] = _WAIT[_a["img"]]
 
 REGION_ARTICLES = {r: [a for a in ARTICLES if r in a["regions"]] for r in ["ost", "sor", "vest", "midt", "nord"]}

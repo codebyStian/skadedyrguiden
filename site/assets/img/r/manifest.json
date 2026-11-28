@@ -1,9 +1,48 @@
 {
+"ansvar": {
+"a": true,
+"h": 900,
+"q": "UklGRt4AAABXRUJQVlA4INIAAACwBQCdASogABgAPu1ur1KppiQiqAgBMB2JQBTisZfHmoS3pXpcqVIgezZoF6f3sfInQMjccnIA/vRf9+TG47Y94ovmcLXmioT+xj4Xc/Xp1eIDZm9yaEp9uqBpkO8MandVrMswCP6ybWUiCQaeXqXvhHzPEVmJC7z+42VueMz1gIvvtDkmKvEuYRkWqC0M/MSbBCUR39uDgUPUXEE6niXuM6mSJMLiOQUl5fcSv/hnexgykJJVQbrMJ5xQbrv1L9wk15ia/cPA/XpJk1YhqvqAAAA=",
+"sha": "419b854e23fe",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
+"barn": {
+"a": true,
+"h": 900,
+"q": "UklGRtQAAABXRUJQVlA4IMgAAACwBQCdASogABgAPu1wrVIppiQiqAqpMB2JZQDLR1/AhjoROh11o/FEhA+yzQx3hYukI/bMZEAA/uXsiNTciTjDJVtJv2jJrD/5Ja02rvH01YABqxKYrrfapQWjtgdZA/g03S+mZWu/U2fT86oRCKzcp40ylZRiQCIqZ9P6YvivIRISMljFjak5xu71Qq2xZpCfKNW5hpXlNWqPmxqIl8ZPh62Wf6engWY+n/nQbtBcvjCVAvapL6BiNSdisKSWW6MzqgGntGAAAA==",
+"sha": "4c4a681c7046",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
 "bedrift": {
 "a": true,
 "h": 900,
 "q": "UklGRsgAAABXRUJQVlA4ILwAAADQBQCdASogABgAPu1urlKppiQiqAgBMB2JQBfnCj0XQCRIkmCXA8NqxLun9lAeTg51kBs/AR5AAP759aAWRIsAxWVn8mWc1Qrm3vb+nSY0+Ua89v7qKRAtVE/1AQjOZBqS5q0105jQHLG6zJXu99tyGuPtdwqNOsh/h0mGv8xR2YAvrx+vZzy2j2IW3DtToYQVcNG+kfK1eT+w3bq31QcNGELOiuBT79c+DRkw8NpsslJglOeqHuhZAgAAAA==",
 "sha": "1cb60451533a",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
+"boligkjop": {
+"a": true,
+"h": 900,
+"q": "UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASogABgAPu1ipk4ppSMiMBgMATAdiWcAwNw0b6eqqs8pq2rUlV+iNgGREEgAAP72khAp6n0TpantAYmRDNKVR4XCAOeJYMPBqJlVhqcHUUiqfRkV0zb1BcQ1rl9IozxFU7SesBhhL7nyGeBE/TUvom9AsAqm5gAl6giBsAAA",
+"sha": "b6f6a72b7a51",
 "v": [
 240,
 480,
@@ -168,6 +207,45 @@
 1200
 ],
 "w": 1365
+},
+"desember": {
+"a": true,
+"h": 900,
+"q": "UklGRgABAABXRUJQVlA4IPQAAADQBQCdASogABgAPuVio02pJaMiMAwBIByJQBOgMZyWjIvAFyA0bdJ5dOmFuMqNhyvHz5DlTwHAAP53FvRo9hLBLWqfeSeeFv4ZESYUxDf3rYfKUwG8/wlrn710McrSNYDmBji9ayF7LTViMbRH5PPfybkvPb3AVeuboPom/PdVeV7rinST3PvSrUwO+X/+wT+GpgD0OLdmctcyM/rv1WDiyt3laBUFMRcV29MQ6JA892XPfAvI3574p1sThn3XbnGIUbhP1iBP+9onaQb1xF3J48wwMrEcu5rbROFF51skAU6VqgnFYYwOy8ufwduJgNAMAAAA",
+"sha": "e69bc05c4aae",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
+"edderkopp": {
+"a": true,
+"h": 900,
+"q": "UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASogABgAPu1orVCppaQiqAqpMB2JYgC1G1XBf+c4y/0Mrj9J+ZBKQQk81GaASCBfowAA+WbBcM6y4J4kQ5/pY+o3ZEBEM12/UWAUknVymPe4bqmeJZFJfPSMrjOrKf5210kNLPeqW5eAGE6B6dHxVCrKAfcMHIld7Pqo2oMk9EJVXI6DKV1msGeRH/MfjU/ZEb33XducUTTCwW8W95qq4xsKqOX1QN17ld8U+IQqiIfisRGfEC2LFgfZCYHAAAAA",
+"sha": "5d3323d1fc25",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
+"firma": {
+"a": true,
+"h": 900,
+"q": "UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASogABgAPu1krE4ppaSiKA1RMB2JZQDBzBBWXCG5LzIj98F/VNPG4lw7OaQKpQAA/tS0MoElkwvV0eLrbHtmmLcJD8QeawSolxRbsx+EHoX14er89YYefBP+Z/n2h28kNf6o6rVMyOoj4czdNgGF1fyAKVwt00Dy3RWjCAQDo1/mbg/kdOntP11/nDUDUcUqFOgrSo3PfSamwZDYYAA=",
+"sha": "e5a2d5b30f9e",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
 },
 "flaggermus": {
 "a": true,
@@ -471,6 +549,32 @@
 ],
 "w": 1200
 },
+"kjeller": {
+"a": true,
+"h": 900,
+"q": "UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASogABgAPu1qr1CppaQiqAqpMB2JZQDMHGtcLgGxsjd4eYO6ExxifZkGlgs8UAAA/uryNAugT+yrbeNUaNYHo/tzuOy6TqVXTkJL0suHRw+T0Y1E5mPq8Hw7CtC92OnOHDmz5AdfSDoVF1FDc7DOBRxVOPYGK4bJvt0OxWPYmpbFpqm/Ja5Lgt2mnzeO3mIm6cV6u6pHERvHpX8mAAA=",
+"sha": "d19e8949f60f",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
+"kjellerventil": {
+"a": true,
+"h": 900,
+"q": "UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASogABgAPu1qqk8ppiOiMBgIATAdiWMAzjg0MWO44MuRNcPTgKpkLJJk7HgAAP71nXBuqINkLP+3ebw5MITkvLU9un7oc1/QQ1w7eOLNp1Q+/f87oRRIdMoZ2WOFz9K4YdweHYv/EVS5YHV8+OR6WkZcjXcqt2ak7XlkMvxWeQA2qLsrrHKTX4bdJH8QRwNlJ2WrjDvYarOfGgh+fUYtU7fTLp8twjMhqcdzYz12a8mDqU6zRHSAAA==",
+"sha": "bbfef5840b0e",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
 "klesmoll": {
 "a": true,
 "h": 896,
@@ -483,6 +587,19 @@
 800
 ],
 "w": 1195
+},
+"komfyr": {
+"a": true,
+"h": 900,
+"q": "UklGRowAAABXRUJQVlA4IIAAAAAwBQCdASogABgAPu1uq1GppiOiqAqpMB2JZQC90DTw2voJrpYB/6kFB7+az09IjcV+AAD++FGVptbNzeGiVUaltHm9qtHo24msUyoOr0lRovnFhx94TbUqsFR8igiBs2Fn+6O/Phyy61bEh74ljH1eEZzIKNUoZV74rmVfwOAAAA==",
+"sha": "de6b6692b1e3",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
 },
 "loftsfluer": {
 "a": true,
@@ -710,6 +827,19 @@
 "h": 900,
 "q": "UklGRs4AAABXRUJQVlA4IMIAAADQBQCdASogABgAPu1qrlCppaQiqAqpMB2JZQCpJ6HFKr6FVVXfdFn6fllXYzG/0yl85dgDP6zgAP6109qhspXh6a39S4+jeXmDT5gILz1NeXgQ0qpb/FhWHUKebMzptR09lddw4bg5/u9ZNImJph9+C0ytxJV6kMQzxpCJOIiLxWfXc+T8SuPjRXQW96vG031wcutOUMwqe5K/Se/oOndbKQt6qqT6kLm39Onb3Gee3BMYzkNVde08hm5pP27tZEAAAA==",
 "sha": "453b753dadd2",
+"v": [
+240,
+480,
+640,
+800
+],
+"w": 1200
+},
+"veggedyr-seng": {
+"a": true,
+"h": 900,
+"q": "UklGRpIAAABXRUJQVlA4IIYAAACQBQCdASogABgAPuVgpk2pJaOiMAwBIByJZQC06CHcP+zEAB3xFsMf22umssEO1DR5oGYfIAD+8qBdGe+M3MsbzE9Xo91IbVN9UUhjD7FZW6Gd3QWGmnX9DLKVlkyGbUd00XRT7ai3wc7bXtchxUnMLeETn2HaFR1+DIwgcTX7XGje/kAAAA==",
+"sha": "aac60a4cc54f",
 "v": [
 240,
 480,

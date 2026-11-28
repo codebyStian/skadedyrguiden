@@ -6,7 +6,7 @@ SHOP = "https://skadedyrbutikken.no/produkter/{}?utm_source=kryp.as&utm_medium=r
 
 def head(title, desc, base):
     return f'''<!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -19,13 +19,14 @@ def head(title, desc, base):
 <link rel="stylesheet" href="{base}assets/site.css">
 </head>
 <body>
+<a class="skip" href="#innhold">Hopp til innholdet</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="{base}index.html">Kryp.as<i></i></a>
   <nav class="nav" aria-label="Hovedmeny"><a href="{base}leksikon/index.html">Kjenn igjen</a><a href="{base}artikler/index.html">Råd og løsninger</a><a href="{base}index.html#hvadet">Hva er det?</a><a href="{base}podkast.html">Podkast</a><a href="{base}sporsmal-og-svar.html">Spørsmål og svar</a></nav>
   <button class="sbtn" type="button" data-search aria-label="Søk i Kryp.as" title="Søk (/)"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <a class="btn y arrow" href="https://skadedyrbutikken.no/?utm_source=kryp.as&utm_medium=referral&utm_campaign=header">Butikken </a>
 </div></header>
-<main>
+<main id="innhold" tabindex="-1">
 '''
 
 def foot(base):
@@ -37,7 +38,7 @@ def foot(base):
     <div><h2>Verktøy</h2><ul><li><a href="{base}index.html#hvadet">Hva er det?</a></li><li><a href="{base}index.html#kalender">Sesongkalender</a></li><li><a href="{base}om-kryp.html">Om Kryp.as</a></li></ul></div>
     <div><h2>Handle</h2><ul><li><a href="{SHOP.format('gnagere','footer')}">Gnagere</a></li><li><a href="{SHOP.format('insekter','footer')}">Insekter</a></li><li><a href="https://skadedyrbutikken.no/kundeservice/frakt-og-levering?utm_source=kryp.as&utm_medium=referral&utm_campaign=footer">Frakt og levering</a></li></ul></div>
   </div>
-  <div class="base">Illustrasjonsbildene er AI-genererte. Artsfoto er ekte fotografier med fri lisens. <a href="{base}kilder-og-lisenser.html" style="color:inherit">Kilder, foto og lisenser</a></div>
+  <div class="base">Illustrasjonsbildene er AI-genererte. Artsfoto er ekte fotografier med fri lisens. <a href="{base}kilder-og-lisenser.html" style="color:inherit">Kilder, foto og lisenser</a><p class="legal">Kryp.as drives av Skadedyrbutikken AS · org.nr. 896 736 302 · Rambergveien 1, 3115 Tønsberg · <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a> · <a href="{base}personvern.html">Personvern</a> · <a href="{base}tilgjengelighet.html">Tilgjengelighet</a></p></div>
 </div></footer>
 <script src="{base}assets/nl.js" defer></script>
 <script src="{base}assets/search.js" defer></script>
@@ -88,21 +89,72 @@ def price(p):
     except Exception: return ""
 
 
-def recs(key, camp, title="Riktig utstyr", compact=False):
+AD_LABEL = "Reklame · produkter fra Skadedyrbutikken, som driver Kryp.as"
+
+
+def rimg(r, base="../"):
+    """Produktbilde: lokal kopi med faste mål (scripts/shop_images.py) når den finnes, ellers originalen.
+    alt er tom med vilje: produktnavnet står som tekst i samme lenke, så skjermlesere skal ikke lese det to ganger."""
+    if r.get("img") and (ROOT / r["img"]).exists():
+        return f'<img src="{base}{H.escape(r["img"])}" alt="" loading="lazy" decoding="async" width="{r["w"]}" height="{r["h"]}">'
+    if r.get("image"):
+        return f'<img src="{H.escape(r["image"])}" alt="" loading="lazy" decoding="async" width="400" height="400" onerror="this.remove()">'
+    return ""
+
+
+def recs(key, camp, title="Riktig utstyr", compact=False, base="../"):
     """Produktkort valgt av produktagenten (scripts/products_match.py). Tom streng hvis ingen tips finnes."""
     items = recs_for(key)
     if not items: return ""
     cards = "".join(f'''<a class="rc" href="{H.escape(utm(r["url"], camp))}" rel="sponsored noopener">
-<div class="rci">{f'<img src="{H.escape(r["image"])}" alt="" loading="lazy" onerror="this.remove()">' if r.get("image") else ""}</div>
+<div class="rci">{rimg(r, base)}</div>
 <div class="rcb"><span class="rcr">{H.escape(r.get("role", ""))}</span><b>{H.escape(r["name"])}</b><span class="rcw">{H.escape(r.get("why", ""))}</span>
 <span class="rcp">{price(r.get("price"))}<i>Se produktet →</i></span></div></a>''' for r in items)
-    return f'''<section class="recs{" cmp" if compact else ""}"><div class="rch"><h2>{title}</h2><span class="small mute">Valgt for denne siden · kjøp hos Skadedyrbutikken</span></div><div class="rcg">{cards}</div></section>'''
+    return f'''<section class="recs{" cmp" if compact else ""}"><div class="rch"><h2>{title}</h2><span class="small mute ad">{AD_LABEL}</span></div><div class="rcg">{cards}</div></section>'''
 
 
 def prod(title, text, cat, camp):
     return f'''<div class="prod"><div><b>{title}</b><span>{text}</span></div><a class="btn y arrow" href="{SHOP.format(cat,camp)}">Se utvalget </a></div>'''
 
 ARTICLES = {}  # alle artikler bygges nå fra scripts/articles.py + content/artikler/
+
+# «Les også»: håndplukket etter tema, så hver artikkel får lenker fra artikler som faktisk handler om noe beslektet
+# (og ingen artikkel blir stående med bare én eller to lenker inn). Resten fylles fra samme kategori og region.
+RELATED = {
+    "husbukk": ["stripet-borebille", "stokkmaur-eller-skogsmaur", "fukt-solvkre-skjeggkre"],
+    "stripet-borebille": ["husbukk", "fukt-solvkre-skjeggkre", "klesmoll-og-pelsbille"],
+    "stokkmaur-eller-skogsmaur": ["maur-pa-kjokkenet", "husbukk", "vepsebol"],
+    "klesmoll-og-pelsbille": ["melmoll-i-kjokkenskapet", "fukt-solvkre-skjeggkre", "stripet-borebille"],
+    "fukt-solvkre-skjeggkre": ["tusenbein-og-skrukketroll", "klesmoll-og-pelsbille", "stripet-borebille"],
+    "veggedyr-pa-reise": ["veggedyr-hjemme", "klesmoll-og-pelsbille", "fukt-solvkre-skjeggkre"],
+    "fluer-om-hosten": ["humler-og-bier-i-veggen", "klesmoll-og-pelsbille", "fukt-solvkre-skjeggkre"],
+    "humler-og-bier-i-veggen": ["vepsebol", "flaggermus-pa-loftet", "fluer-om-hosten"],
+    "vepsebol": ["humler-og-bier-i-veggen", "stokkmaur-eller-skogsmaur", "hoggorm"],
+    "brunskogsnegl": ["grevling-pa-tomta", "hoggorm", "maker-pa-taket"],
+    "grevling-pa-tomta": ["hoggorm", "brunskogsnegl", "rotter-i-byen"],
+    "hoggorm": ["flatt-langs-kysten", "grevling-pa-tomta", "brunskogsnegl"],
+    "flatt-langs-kysten": ["hoggorm", "brunskogsnegl", "grevling-pa-tomta"],
+    "maker-pa-taket": ["flaggermus-pa-loftet", "brunskogsnegl", "hytta-ved-sjoen"],
+    "flaggermus-pa-loftet": ["musebaesj", "maker-pa-taket", "humler-og-bier-i-veggen"],
+    "musebaesj": ["rengjoring-etter-mus", "flaggermus-pa-loftet", "mus-i-veggen"],
+    "rengjoring-etter-mus": ["musebaesj", "hytta-ved-sjoen", "mus-om-hosten"],
+    "mus-i-veggen": ["mus-om-hosten", "husbukk", "flaggermus-pa-loftet"],
+    "mus-om-hosten": ["mus-i-veggen", "rengjoring-etter-mus", "hytta-ved-sjoen"],
+    "mus-pa-garden": ["smagnagerar", "rotter-i-byen", "mus-om-hosten"],
+    "smagnagerar": ["mus-pa-garden", "fjellhytta", "rengjoring-etter-mus"],
+    "rotter-i-byen": ["rotter-i-huset", "mus-pa-garden", "musebaesj"],
+    "hytta-ved-sjoen": ["fjellhytta", "rengjoring-etter-mus", "maker-pa-taket"],
+    "fjellhytta": ["hytta-ved-sjoen", "smagnagerar", "rengjoring-etter-mus"],
+    # nyere artikler
+    "rotter-i-huset": ["rotter-i-byen", "musebaesj", "rengjoring-etter-mus"],
+    "veggedyr-hjemme": ["veggedyr-pa-reise", "for-du-ringer-skadedyrfirma", "klesmoll-og-pelsbille"],
+    "maur-pa-kjokkenet": ["stokkmaur-eller-skogsmaur", "melmoll-i-kjokkenskapet", "kakerlakk"],
+    "melmoll-i-kjokkenskapet": ["maur-pa-kjokkenet", "klesmoll-og-pelsbille", "kakerlakk"],
+    "kakerlakk": ["for-du-ringer-skadedyrfirma", "melmoll-i-kjokkenskapet", "veggedyr-hjemme"],
+    "edderkopper-i-huset": ["tusenbein-og-skrukketroll", "fluer-om-hosten", "fukt-solvkre-skjeggkre"],
+    "tusenbein-og-skrukketroll": ["edderkopper-i-huset", "fukt-solvkre-skjeggkre", "stripet-borebille"],
+    "skadedyr-ved-boligkjop": ["husbukk", "stripet-borebille", "rotter-i-huset"],
+}
 
 ABOUT = '''<section class="band"><div class="wrap art">
 <span class="kicker">Om oss</span><h1>Om Kryp.as</h1>
@@ -112,6 +164,8 @@ ABOUT = '''<section class="band"><div class="wrap art">
 <li><b>Kjenn igjen:</b> skadedyrleksikonet med kjennetegn, bilder og forvekslingsarter – én side per dyr.</li>
 <li><b>Verktøy</b>: bildeanalyse som foreslår art, fellekalkulator og sjekklisten «Tett huset».</li>
 <li><b>Podkasten</b> «Kryp &amp; kunnskap».</li></ul>
+<h2 id="kenneth-ervik">Hvem skriver artiklene?</h2>
+{AUTHORBOX}
 <h2 id="kilder">Slik skriver vi</h2>
 <ul><li><b>Primærkilder først.</b> Fakta om biologi, helse og bekjempelse bygger på Folkehelseinstituttets skadedyrhåndbok og smittevernhåndbok, Miljødirektoratet, Mattilsynet, kommunene, NIBIO og NINA. Hver artikkel lister kildene den bygger på.</li>
 <li><b>Tall fra FHI.</b> Skadedyrstatistikken er FHIs tall for antall bekjempelser hos skadedyrfirmaer. Den gjelder 11 utvalgte skadeinsekter – mus og rotter er ikke med. Vi bruker de to siste hele årene FHI har publisert.</li>
@@ -121,10 +175,78 @@ ABOUT = '''<section class="band"><div class="wrap art">
 <h2 id="produkter">Produkter og lenker</h2>
 <p>All handel skjer hos Skadedyrbutikken. Produktene som vises i artiklene, er valgt fordi de passer til problemet artikkelen handler om, og er merket «kjøp hos Skadedyrbutikken». Vi anbefaler ikke ultralydapparater mot gnagere, og vi viser ikke musegift, som etter juni 2026 ikke kan selges til privatpersoner.</p>
 <h2 id="feil">Har du funnet en feil?</h2>
-<p>Si fra til oss via <a href="https://skadedyrbutikken.no/?utm_source=kryp.as&utm_medium=referral&utm_campaign=om">Skadedyrbutikken</a>, så retter vi det.</p>
-<p class="small mute"><a href="kilder-og-lisenser.html">Kilder, foto og lisenser</a></p>
+<p>Skriv til <a href="mailto:post@skadedyrbutikken.no?subject=Feil%20p%C3%A5%20Kryp.as">post@skadedyrbutikken.no</a>, så retter vi det.</p>
+<h2 id="kontakt">Kontakt og utgiver</h2>
+<p>Kryp.as utgis av Skadedyrbutikken AS<br>Org.nr. 896 736 302<br>Rambergveien 1, 3115 Tønsberg<br>E-post: <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a></p>
+<p class="small mute"><a href="kilder-og-lisenser.html">Kilder, foto og lisenser</a> · <a href="personvern.html">Personvern</a> · <a href="tilgjengelighet.html">Tilgjengelighet</a></p>
 </div></section>
 '''
+
+COMPANY = "Skadedyrbutikken AS, org.nr. 896 736 302, Rambergveien 1, 3115 Tønsberg"
+
+# Fagforfatteren bak artiklene. Bildet legges i site/assets/img/kenneth-ervik.webp; til det finnes, vises initialene.
+AUTHOR = {"name": "Kenneth Ervik", "slug": "kenneth-ervik",
+          "titles": ["Autorisert skadedyrbekjemper", "Sertifisert inneklimaveileder", "Takstmann"],
+          "years": "over 25 års erfaring",
+          "bio": "Kenneth har jobbet med skadedyr, fukt og inneklima i boliger, hytter og bedrifter i over 25 år. Han skriver artiklene på Kryp.as og passer på at rådene stemmer med det han ser ute hos folk – og med de offentlige kildene."}
+
+
+def author_box(base="../"):
+    a = AUTHOR
+    pic = (f'<img src="{base}assets/img/{a["slug"]}.webp" alt="Portrett av {a["name"]}" width="96" height="96" loading="lazy" decoding="async">'
+           if (ROOT / f'assets/img/{a["slug"]}.webp').exists() else f'<span class="aav" aria-hidden="true">KE</span>')
+    return (f'<aside class="authorbox" aria-label="Om forfatteren">{pic}<div><span class="kicker">Skrevet av</span>'
+            f'<b class="aname">{a["name"]}</b><span class="atitles">{" · ".join(a["titles"])}</span>'
+            f'<p>{a["bio"]}</p><a class="small" href="{base}om-kryp.html#{a["slug"]}">Mer om fagansvarlig →</a></div></aside>')
+
+PRIVACY = '''<section class="band"><div class="wrap art">
+<span class="kicker">Personvern</span><h1>Personvernerklæring</h1>
+<p class="lead">Kryp.as samler inn så lite som mulig. Vi har ingen analyseverktøy, ingen annonser og ingen sporing, og vi setter ingen informasjonskapsler (cookies). Her står det hva som skjer når du bruker sidene og verktøyene.</p>
+<p class="small mute">Sist oppdatert 28. november 2026</p>
+<h2 id="ansvarlig">Hvem er ansvarlig?</h2>
+<p>Behandlingsansvarlig er {COMPANY}. Spørsmål om personvern sender du til <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a>.</p>
+<h2 id="lese">Når du leser sidene</h2>
+<p>Kryp.as ligger på GitHub Pages (GitHub Inc., USA). Som alle nettjenester mottar GitHub IP-adressen din for å kunne sende deg siden, og kan lagre den i logger for drift og sikkerhet. Vi har ikke tilgang til disse loggene og bruker dem ikke. GitHub opplyser at overføringer til USA skjer etter EU–US Data Privacy Framework. Se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubs personvernerklæring</a>.</p>
+<p>Skrifter, bilder, lyd og skript hentes fra kryp.as selv. Siden henter ikke noe fra Google eller andre tredjeparter når du leser.</p>
+<h2 id="nettleseren">Det som lagres i nettleseren din</h2>
+<p>Vi bruker ikke informasjonskapsler. Noen verktøy lagrer et valg i nettleserens lokale lagring (localStorage), men bare når du selv gjør valget. Det sendes ikke til oss.</p>
+<ul><li><b>sg-loc</b> og <b>sg-hero</b>: stedet du har valgt med «Vis det som gjelder der jeg bor», og bildet som hører til. Slettes med knappen «Glem» ved siden av stedet.</li>
+<li><b>sg-fx</b>: at du har stoppet animasjonen øverst på forsiden.</li></ul>
+<p>Du kan også slette alt i nettleserens innstillinger for nettstedsdata.</p>
+<h2 id="sted">«Vis det som gjelder der jeg bor»</h2>
+<p>Når du trykker på knappen, spør nettleseren om lov til å bruke posisjonen din. Posisjonen brukes i nettleseren til å finne fylket ditt. For å vise lokalt vær sendes posisjonen, avrundet til omtrent én kilometer, til Meteorologisk institutt (<a href="https://api.met.no/" rel="noopener">MET Norge</a>). Svarer ikke MET, brukes Open-Meteo (Sveits) i stedet. Velger du fylke i kartet, sendes ingen posisjon. Vi lagrer ikke posisjonen.</p>
+<h2 id="bildeanalyse">Bildeanalysen «Finn ut hvilket dyr det er»</h2>
+<p>Bildet du laster opp, sendes til tjenesten vår hos Cloudflare (Cloudflare Inc.), som sender det videre til KI-modeller for analyse: Google Gemini (Google LLC) og, som reserve, Cloudflare Workers AI. Bildet brukes bare til å lage svaret ditt. Vi lagrer det ikke, og det knyttes ikke til deg. Begge leverandørene opplyser at overføringer til USA skjer etter EU–US Data Privacy Framework.</p>
+<p>Ikke last opp bilder der personer, bilskilt eller andre personopplysninger synes.</p>
+<h2 id="nyhetsbrev">Nyhetsbrevet Skadedyrbrevet</h2>
+<p>Melder du deg på, lagrer vi e-postadressen din, datoen du bekreftet og at påmeldingen kom fra Kryp.as. Grunnlaget er samtykket ditt (personvernforordningen artikkel 6 nr. 1 bokstav a). Adressen ligger hos e-posttjenesten Brevo (Sendinblue SAS, Frankrike), som sender brevene for oss. Du må bekrefte adressen før du får brev, og du kan melde deg av med lenken i hver e-post. Da fjernes du fra listen.</p>
+<h2 id="lenker">Lenker til Skadedyrbutikken</h2>
+<p>Lenkene til nettbutikken har en kode (utm_source=kryp.as) som forteller butikken at du kom fra Kryp.as. Når du er i butikken, gjelder <a href="https://skadedyrbutikken.no/kundeservice/personvernregler" rel="noopener">personvernreglene til Skadedyrbutikken</a>.</p>
+<h2 id="rettigheter">Rettighetene dine</h2>
+<p>Du kan be om innsyn i, retting av og sletting av opplysninger om deg, og du kan trekke tilbake samtykket ditt når som helst. Skriv til <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a>. Mener du at vi behandler opplysninger i strid med reglene, kan du klage til <a href="https://www.datatilsynet.no/" rel="noopener">Datatilsynet</a>.</p>
+</div></section>
+'''.replace("{COMPANY}", COMPANY)
+
+A11Y = '''<section class="band"><div class="wrap art">
+<span class="kicker">Tilgjengelighet</span><h1>Tilgjengelighetserklæring</h1>
+<p class="lead">Kryp.as skal kunne brukes av alle, også med skjermleser, tastatur, forstørrelse eller på en liten skjerm. Målet er at sidene oppfyller WCAG 2.1 på nivå AA, slik forskrift om universell utforming av IKT krever, og vi følger også WCAG 2.2 der vi kan.</p>
+<p class="small mute">Sist oppdatert 28. november 2026</p>
+<h2 id="status">Slik har vi testet</h2>
+<ul><li>Alle sidene er testet automatisk med axe-core mot WCAG 2.0, 2.1 og 2.2 på nivå A og AA, både i mobil- og skjermbredde. Testen fant ingen feil.</li>
+<li>Vi har sjekket manuelt at sidene kan brukes med tastatur, at fokus vises tydelig, at innholdet tilpasser seg 320 piksler bredde uten sideveis rulling, og at teksten kan forstørres.</li>
+<li>Animasjonen øverst på forsiden kan stoppes med en knapp, og den vises ikke hvis du har slått av bevegelse i innstillingene på maskinen eller telefonen.</li>
+<li>Alle podkastepisodene har fullstendig tekstversjon («Les hele samtalen»).</li>
+<li>Bildene har tekstalternativ. Bilder som bare pynter, er merket slik at skjermlesere hopper over dem.</li></ul>
+<p>Automatiske tester finner ikke alle feil. Finner du noe som ikke fungerer for deg, vil vi gjerne vite det.</p>
+<h2 id="kjente">Kjente begrensninger</h2>
+<ul><li>Bildeanalysen gir et KI-forslag basert på bildet ditt. Kan du ikke bruke bilde, kan du velge tegnene du har sett i fanen «Velg tegn i stedet».</li>
+<li>Kartet over Norge kan brukes med tastatur (Tab og Enter). Du kan også bruke knappen «Vis det som gjelder der jeg bor».</li></ul>
+<h2 id="tilbakemelding">Gi oss beskjed</h2>
+<p>Skriv til <a href="mailto:post@skadedyrbutikken.no?subject=Tilgjengelighet%20p%C3%A5%20Kryp.as">post@skadedyrbutikken.no</a> og fortell hvilken side det gjelder og hva som ikke fungerte. Vi svarer så raskt vi kan.</p>
+<p>Får du ikke svar, eller er du ikke fornøyd med svaret, kan du kontakte <a href="https://www.uutilsynet.no/" rel="noopener">Tilsynet for universell utforming av ikt</a>.</p>
+<p class="small mute">Kryp.as drives av {COMPANY}.</p>
+</div></section>
+'''.replace("{COMPANY}", COMPANY)
 
 PODCAST_T = '''<section class="band dark"><div class="wrap ahero">
 <div><span class="kicker">Podkast</span><h1>Kryp &amp; kunnskap</h1>
@@ -220,8 +342,10 @@ def regional_pages():
         chk = f'<p style="margin-top:22px"><a class="btn y arrow" href="../index.html#hvadet">{q} Last opp et bilde </a></p>' if q else ""
         box = f'<div class="box"><b>Usikker på hva du har funnet?</b>Last opp et bilde, så får du et forslag til art med kjennetegnene vurderingen bygger på, kontrollert mot Folkehelseinstituttets skadedyrhåndbok. <a href="../index.html#hvadet">Finn ut hvilket dyr det er →</a></div>' if q else ""
         regs = ", ".join(RN[r] for r in a["regions"])
-        same = [b for b in RA if b is not a and b["cat"] == a["cat"]]
-        others = (same + [b for b in RA if b is not a and b not in same and set(b["regions"]) & set(a["regions"])])[:3]
+        bys = {b["slug"]: b for b in RA}
+        pick = [bys[s] for s in RELATED.get(a["slug"], []) if s in bys and s != a["slug"]]
+        same = [b for b in RA if b is not a and b["cat"] == a["cat"] and b not in pick]
+        others = (pick + same + [b for b in RA if b is not a and b not in pick and b not in same and set(b["regions"]) & set(a["regions"])])[:3]
         # Overskrifter får id-er, og lange artikler får en innholdsliste.
         heads = []
         def _h2(m):
@@ -242,7 +366,7 @@ def regional_pages():
         upd = a.get("updated", "2026-11-24"); d = _dt.date.fromisoformat(upd)
         alt = H.escape(a.get("alt", ""))
         body = f'''<section class="band" style="padding-bottom:0"><div class="wrap ahero">
-<div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av redaksjonen i Kryp.as</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span></div>{chk}</div>
+<div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../om-kryp.html#{AUTHOR["slug"]}" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHOR["name"]}</a>, {AUTHOR["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span></div>{chk}</div>
 <div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a["img"]}.webp" alt="{alt}" fetchpriority="high" onerror="this.parentNode.dataset.ph=1;this.remove()"></div>
 </div></section>
 <article class="band"><div class="art">{kort}{pod}{toc}{body}
@@ -252,7 +376,8 @@ def regional_pages():
 {recs("art:" + a["slug"], "art-" + a["slug"]) or (prod(*a["prod"], "art-" + a["slug"]) if a["prod"] else "")}
 {faq}
 <h2 id="kilder">Kilder</h2><ul class="small src">{"".join(f'<li><a href="{u}" rel="noopener">{H.escape(t)}</a></li>' for t, u in a["sources"])}</ul>
-<p class="small mute">Artikkelen er skrevet av redaksjonen i Kryp.as og bygger på kildene over. Den erstatter ikke råd fra lege, veterinær eller fagperson.</p>
+{author_box()}
+<p class="small mute">Artikkelen bygger på kildene over. Den erstatter ikke råd fra lege eller veterinær, eller en befaring der du bor.</p>
 {('<h2>Les også</h2><div class="also">' + "".join(f'<a href="{b["slug"]}.html"><div class="ph" data-label="{H.escape(b["cat"])}"><img src="../assets/img/{b["img"]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()"></div><span class="small mute">{H.escape(b["cat"])}</span><b>{H.escape(b["title"])}</b></a>' for b in others) + '</div>') if others else ""}
 </div></article>'''
         st = a.get("seo_title") or a["title"]
@@ -275,7 +400,9 @@ if __name__ == "__main__":
     for path, (title, desc, body) in ARTICLES.items():
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")
-    (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr, drevet av folkene bak Skadedyrbutikken. Slik velger vi kilder, skriver artikler og velger produkter.", "") + ABOUT + foot(""), encoding="utf-8")
+    (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik, autorisert skadedyrbekjemper med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", author_box("").replace('<a class="small" href="om-kryp.html#kenneth-ervik">Mer om fagansvarlig →</a>', "")) + foot(""), encoding="utf-8")
+    (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
+    (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")
     (ROOT / "data" / "episodes.json").write_text(json.dumps([{"n": e["n"], "title": e["title"], "articles": e["articles"]} for e in reversed(episodes()) if e["audio"]], ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "podkast.html").write_text(head("Podkast om skadedyr: Kryp & kunnskap – Kryp.as", "Podkast om skadedyr i hus, hage og hytte. Marte og Jonas tar ett skadedyr per episode, med råd fra fagartiklene på Kryp.as.", "") + PODCAST_T.replace("{PLAYER}", player()).replace("{EPISODES}", episode_list()) + foot(""), encoding="utf-8")
     print("ok")
