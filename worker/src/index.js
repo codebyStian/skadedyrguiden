@@ -1,4 +1,6 @@
 import { newsletter } from "./newsletter.js";
+import { spend, userKey, usage, limits } from "./budget.js";
+export { Budget } from "./budget.js";
 // Kryp.as – bildeanalyse. Bildet lagres ikke. To trinn:
 // 1) visjonsmodell beskriver hva som faktisk synes og velger blant artene i faktagrunnlaget (kb/species.json, FHI-kilder)
 // 2) en egen kontrollmodell sjekker at begrunnelsen stemmer med faktaarket; i tillegg faste regler i koden.
@@ -13,6 +15,7 @@ async function gemini(env, parts, maxTokens) {
   if (!env.GEMINI_API_KEY) throw new Error("no gemini key");
   let last;
   for (const m of GEMINI) {
+    await spend(env, "gemini");   // hvert kall til Google telles mot taket (kaster når taket er nådd)
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { temperature: 0.1, maxOutputTokens: Math.max(maxTokens, 2048), responseMimeType: "application/json" } }),
@@ -33,6 +36,16 @@ function cors(req, env) {
   const ok = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).includes(o);
   return { "Access-Control-Allow-Origin": ok ? o : "null", "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
+}
+// Svar når et tak er nådd. 429 + Retry-After, så nettleseren vet at den skal vente.
+function limited(req, env, reason) {
+  const L = limits(env).identify;
+  const msg = {
+    ipMinute: "Vent et minutt før du analyserer et nytt bilde.",
+    ipDay: `Du har brukt dagens ${L.ipDay} bildeanalyser. Prøv igjen i morgen, eller bruk «Velg tegn» i mellomtiden.`,
+  }[reason] || "Bildeanalysen har nådd grensen for i dag. Prøv igjen senere, eller bruk «Velg tegn» i mellomtiden.";
+  const wait = reason === "ipMinute" ? 60 : 3600;
+  return json({ error: msg, limit: reason }, 429, { ...cors(req, env), "Retry-After": String(wait) });
 }
 const json = (obj, status, h) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...h } });
 
@@ -80,6 +93,7 @@ ${factSheet()}`;
   } catch (e) { /* faller tilbake til Cloudflare */ }
   let lastErr;
   for (const model of VISION) {
+    await spend(env, "workersai");   // reserven har eget tak; kaster videre når begge er brukt opp
     try {
       const r = await env.AI.run(model, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: 700, temperature: 0.1 });
       const out = parseJSON(r.response ?? r);
@@ -100,6 +114,7 @@ Vurder strengt: Henger beskrivelsen sammen med faktaarket? Er det tegn på at de
 Svar KUN med JSON: {"verdict": "bekreftet|usikker|avvist", "confidence": 0.0-1.0, "reason": "én setning på norsk"}`;
   try { const g = await gemini(env, [{ text: prompt }], 300); if (g.out?.verdict) return g.out; } catch (e) { /* reserve */ }
   try {
+    await spend(env, "workersai");
     const r = await env.AI.run(CHECKER, { messages: [{ role: "user", content: prompt }], max_tokens: 200, temperature: 0 });
     return parseJSON(r.response ?? r) || { verdict: "usikker", confidence: 0.3, reason: "Kontrollen kunne ikke tolkes." };
   } catch { return { verdict: "usikker", confidence: 0.3, reason: "Kontrollen var ikke tilgjengelig." }; }
@@ -109,6 +124,7 @@ export default {
   async fetch(req, env) {
     try { return await handle(req, env); }
     catch (e) {
+      if (e?.code === "budget") return limited(req, env, e.reason);
       const msg = String(e?.message || e);
       const quota = /429|allocation|quota|neurons/i.test(msg);
       return json({ error: quota ? "Bildeanalysen har nådd dagens grense. Prøv igjen i morgen, eller bruk «Velg tegn» i mellomtiden."
@@ -122,7 +138,8 @@ async function handle(req, env) {
     const h = cors(req, env);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     const url = new URL(req.url);
-    if (url.pathname === "/health") return json({ ok: true, species: SPECIES.length, newsletter: !!(env.BREVO_API_KEY && env.NL_SENDER) }, 200, h);
+    if (url.pathname === "/health") return json({ ok: true, species: SPECIES.length, newsletter: !!(env.BREVO_API_KEY && env.NL_SENDER),
+      ai: env.AI_DISABLED === "1" ? "av" : "på", limits: limits(env), usage: await usage(env) }, 200, h);
     if (["/subscribe", "/confirm", "/unsubscribe"].includes(url.pathname)) {
       try { const r = await newsletter(req, env, url, h, json); if (r) return r; }
       catch (e) { console.log(String(e)); return json({ error: "Påmeldingen feilet. Prøv igjen om litt." }, 502, h); }
@@ -134,6 +151,7 @@ async function handle(req, env) {
     const img = String(body.image || "");
     if (!/^data:image\/(jpeg|png|webp);base64,/.test(img)) return json({ error: "bildet må være jpeg, png eller webp" }, 400, h);
     if (img.length * 0.75 > MAX_BYTES) return json({ error: "bildet er for stort" }, 413, h);
+    await spend(env, "identify", await userKey(req));   // per bruker og totalt, før noe koster penger
 
     const { model, out: v } = await vision(env, img, body.hint);
     const cands = (v.candidates || []).filter((c) => BY_ID[c.id]).map((c) => {

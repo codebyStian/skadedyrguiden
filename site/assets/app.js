@@ -367,10 +367,26 @@
       const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.85);
     }
+    // Grenser i nettleseren (taket som faktisk beskytter mot kostnader, ligger i tjenesten – se worker/src/budget.js):
+    // ett kall om gangen, minst 15 sekunder mellom hver analyse, maks 8 per sidevisning, og samme bilde analyseres ikke to ganger.
+    const GAP = 15000, MAX_RUNS = 8, done = new Map(); let busy = false, runs = 0, last = 0, okRun = false;
+    const note = (t) => { out.innerHTML = `<div class="aicard"><h3>Vent litt</h3><p class="mute">${esc(t)}</p></div>`; };
     async function run() {
+      if (busy || !data) return;
+      const key = data.length + "|" + data.slice(-96) + "|" + $("#hint").value;
+      if (done.has(key)) { out.innerHTML = done.get(key); return; }
+      if (runs >= MAX_RUNS) return note("Du har analysert mange bilder nå. Prøv igjen senere, eller bruk «Velg tegn i stedet».");
+      const wait = Math.ceil((last + GAP - Date.now()) / 1000);
+      if (wait > 0) return note(`Vent ${wait} sekunder før neste analyse.`);
+      busy = true; runs++; last = Date.now(); okRun = false; if (btn) btn.disabled = true;
+      try { await analyze(); if (okRun) done.set(key, out.innerHTML); }
+      finally { busy = false; setTimeout(() => { if (btn && data) btn.disabled = false; }, Math.max(0, last + GAP - Date.now())); }
+    }
+    async function analyze() {
       if (!AI_URL) { out.innerHTML = `<div class="aicard"><span class="kicker">Ikke koblet på ennå</span><h3>Bildeanalysen er ikke aktivert i denne forhåndsvisningen</h3><p class="mute">Når den er koblet til, sjekkes bildet mot FHIs kjennetegn i to steg før du får svar. Bruk gjerne «Velg tegn» i mellomtiden.</p></div>`; return; }
       out.innerHTML = `<div class="aicard busy"><span class="spin"></span><b>Analyserer bildet …</b><span class="mute small">Steg 1: beskriver det som synes. Steg 2: sjekker mot FHIs kjennetegn.</span></div>`;
       let r = null; try { const res = await fetch(AI_URL + "/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: data, hint: $("#hint").value }) }); r = await res.json(); } catch {}
+      okRun = !!(r && !r.error);
       if (!r || r.error) { out.innerHTML = `<div class="aicard"><h3>Det gikk ikke</h3><p class="mute">${esc(r?.error || "Analysen svarte ikke. Prøv igjen om litt.")}</p></div>`; return; }
       if (r.level === "ukjent") { out.innerHTML = `<div class="aicard"><span class="kicker">Ingen sikker match</span><h3>Vi kjente ikke igjen dyret</h3><p class="mute">${esc(r.visible || "")}</p><p>Prøv et skarpere bilde tatt ovenfra, gjerne med en mynt ved siden av for størrelse.</p></div>`; return; }
       const lvl = { sannsynlig: "Sannsynlig", mulig: "Mulig", usikker: "Usikker" }[r.level];

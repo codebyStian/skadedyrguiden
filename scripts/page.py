@@ -218,6 +218,8 @@ PRIVACY = '''<section class="band"><div class="wrap art">
 <h2 id="bildeanalyse">Bildeanalysen «Finn ut hvilket dyr det er»</h2>
 <p>Bildet du laster opp, sendes til tjenesten vår hos Cloudflare (Cloudflare Inc.), som sender det videre til KI-modeller for analyse: Google Gemini (Google LLC) og, som reserve, Cloudflare Workers AI. Bildet brukes bare til å lage svaret ditt. Vi lagrer det ikke, og det knyttes ikke til deg. Begge leverandørene opplyser at overføringer til USA skjer etter EU–US Data Privacy Framework.</p>
 <p>Ikke last opp bilder der personer, bilskilt eller andre personopplysninger synes.</p>
+<h2 id="misbruk">Grenser mot misbruk</h2>
+<p>For å hindre misbruk og store kostnader har bildeanalysen og påmeldingen til nyhetsbrevet et tak på hvor mange ganger de kan brukes. Tjenesten teller derfor kall per IP-adresse. IP-adressen lagres ikke som den er, bare som en enveis-hash sammen med dagens dato, og tellingen slettes neste døgn. Grunnlaget er vår berettigede interesse i å beskytte tjenesten (personvernforordningen artikkel 6 nr. 1 bokstav f).</p>
 <h2 id="nyhetsbrev">Nyhetsbrevet Skadedyrbrevet</h2>
 <p>Melder du deg på, lagrer vi e-postadressen din, datoen du bekreftet og at påmeldingen kom fra Kryp.as. Grunnlaget er samtykket ditt (personvernforordningen artikkel 6 nr. 1 bokstav a). Adressen ligger hos e-posttjenesten Brevo (Sendinblue SAS, Frankrike), som sender brevene for oss. Du må bekrefte adressen før du får brev, og du kan melde deg av med lenken i hver e-post. Da fjernes du fra listen.</p>
 <h2 id="lenker">Lenker til Skadedyrbutikken</h2>

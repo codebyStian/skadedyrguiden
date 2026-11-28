@@ -2,6 +2,8 @@
 // Lenkene signeres med HMAC (nøkkel avledet fra BREVO_API_KEY), og Brevo er abonnentlisten.
 // Flyt: POST /subscribe -> bekreftelses-e-post -> GET /confirm -> lagt i lista + får månedens brev -> GET /unsubscribe.
 
+import { spend, userKey } from "./budget.js";
+
 const enc = new TextEncoder();
 const MAIL_RE = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i;
 
@@ -38,6 +40,9 @@ export async function newsletter(req, env, url, h, json) {
     if (b.website) return json({ ok: true }, 200, h);                       // honningkrukke mot roboter
     const email = String(b.email || "").trim().toLowerCase();
     if (!MAIL_RE.test(email)) return json({ error: "Sjekk e-postadressen." }, 400, h);
+    // Tak på bekreftelses-e-poster: hindrer at noen bruker skjemaet til å sende tusenvis av e-poster.
+    try { await spend(env, "subscribe", await userKey(req)); }
+    catch (e) { if (e?.code === "budget") return json({ error: "For mange påmeldinger akkurat nå. Prøv igjen senere." }, 429, { ...h, "Retry-After": "3600" }); throw e; }
     const ts = Date.now().toString(36), t = await sign(env, `c|${email}|${ts}`);
     const link = `${self}/confirm?e=${encodeURIComponent(email)}&ts=${ts}&t=${t}`;
     await send(env, email, "Bekreft påmeldingen til Skadedyrbrevet", shell(`

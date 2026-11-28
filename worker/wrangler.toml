@@ -9,3 +9,26 @@ binding = "AI"
 [vars]
 SITE_URL = "https://kryp.as"
 ALLOWED_ORIGINS = "https://kryp.as,https://www.kryp.as,https://codebystian.github.io,http://localhost:8000"
+
+# Kostnadstak (se src/budget.js). Endre tallene her og publiser på nytt.
+# AI_DISABLED = "1" slår av all KI med en gang (nødbryter).
+AI_DISABLED = "0"
+AI_PER_USER_MINUTE = "3"       # bildeanalyser per bruker per minutt
+AI_PER_USER_DAY = "10"         # bildeanalyser per bruker per døgn
+AI_DAILY_ANALYSES = "400"      # bildeanalyser totalt per døgn
+AI_MONTHLY_ANALYSES = "5000"   # bildeanalyser totalt per måned
+GEMINI_DAILY_CALLS = "1200"    # kall til Google Gemini per døgn (en analyse bruker vanligvis 2)
+GEMINI_MONTHLY_CALLS = "15000"
+WORKERS_AI_DAILY_CALLS = "1200"   # kall til Cloudflare Workers AI (reserve) per døgn
+WORKERS_AI_MONTHLY_CALLS = "15000"
+NL_PER_USER_DAY = "3"          # påmeldinger til nyhetsbrevet per bruker per døgn
+NL_DAILY_SIGNUPS = "200"
+NL_MONTHLY_SIGNUPS = "3000"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]
