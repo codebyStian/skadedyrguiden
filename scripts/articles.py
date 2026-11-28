@@ -631,6 +631,36 @@ ARTICLES += [
 ]
 EXTRA = []
 
+# Innholdspakke november 2026: ansvar, kjøkken, bedrift og ufarlige kryp.
+ARTICLES += [
+ {"slug": "hvem-betaler-for-skadedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "ansvar", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og tettemidler', 'Det du kan gjøre selv før du kontakter styret eller utleier.', 'gnagere'), "sources": []},
+ {"slug": "for-du-ringer-skadedyrfirma", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "firma", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og overvåking', 'Kartlegg problemet før du ringer et firma.', 'gnagere'), "sources": []},
+ {"slug": "skadedyr-barn-og-kjaeledyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "barn", "title": "", "lead": "", "body": "",
+  "prod": ('Trygge feller og stasjoner', 'Låsbare stasjoner og feller som barn og dyr ikke når.', 'gnagere'), "sources": []},
+ {"slug": "skadedyr-ved-boligkjop", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 7, 8, 9, 10], "cat": "Bolig og ansvar", "min": 5, "img": "boligkjop", "title": "", "lead": "", "body": "",
+  "prod": ('Overvåking og feller', 'Sjekk boligen etter overtakelse.', 'gnagere'), "sources": []},
+ {"slug": "veggedyr-hjemme", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [8, 9, 10, 11, 12, 1, 2], "cat": "Insekter", "min": 5, "img": "veggedyr-seng", "title": "", "lead": "", "body": "",
+  "prod": ('Utstyr mot veggedyr', 'Overvåking, madrasstrekk og utstyr til vask og frys.', 'insekter'), "sources": []},
+ {"slug": "kakerlakk", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Insekter", "min": 5, "img": "komfyr", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og åte mot kakerlakker', 'Limfeller og overvåking for kjøkken og bad.', 'insekter'), "sources": []},
+ {"slug": "melmoll-i-kjokkenskapet", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [10, 11, 12, 1, 2, 3], "cat": "Insekter", "min": 5, "img": "melmoll", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og oppbevaring mot melmøll', 'Feromonfeller og tette bokser til tørrvarer.', 'insekter'), "sources": []},
+ {"slug": "maur-pa-kjokkenet", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 7, 8], "cat": "Maur", "min": 5, "img": "maur", "title": "", "lead": "", "body": "",
+  "prod": ('Maurmidler og åte', 'Åtestasjoner og tettemidler mot maur.', 'insekter'), "sources": []},
+ {"slug": "rotter-i-huset", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 5, "img": "kjellerventil", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og sikring mot rotter', 'Klappfeller, stasjoner og tettematerialer.', 'gnagere'), "sources": []},
+ {"slug": "internkontroll-skadedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bedrift", "min": 5, "img": "bedrift", "title": "", "lead": "", "body": "",
+  "prod": ('Utstyr for skadedyrkontroll', 'Feller, overvåking og insektlamper for næring.', 'gnagere'), "sources": []},
+ {"slug": "manedens-skadedyr-desember", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [11, 12], "cat": "Månedens skadedyr", "min": 5, "img": "desember", "title": "", "lead": "", "body": "",
+  "prod": ('Vinterens utstyr', 'Feller for hytta og feromonfeller for kjøkkenet.', 'gnagere'), "sources": []},
+ {"slug": "edderkopper-i-huset", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [8, 9, 10], "cat": "Ikke skadedyr", "min": 5, "img": "edderkopp", "title": "", "lead": "", "body": "",
+  "prod": ('Tetting og insektnett', 'Hold kryp ute med nett og tetting.', 'insekter'), "sources": []},
+ {"slug": "tusenbein-og-skrukketroll", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [4, 5, 6, 7, 8, 9], "cat": "Ikke skadedyr", "min": 5, "img": "kjeller", "title": "", "lead": "", "body": "",
+  "prod": ('Tetting og fukt', 'Tettemidler og limfeller for kjeller.', 'insekter'), "sources": []},
+]
+
 # --- Innhold fra content/artikler/<slug>.html ---------------------------------------------
 # Hver fil starter med en <!--meta {json} -->-blokk (seo_title, desc, lead, alt, faq, sources, updated …),
 # etterfulgt av brødteksten i HTML. Det som står i fila, overstyrer feltene over.

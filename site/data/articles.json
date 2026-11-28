@@ -508,5 +508,305 @@
    9,
    10
   ]
+ },
+ {
+  "slug": "hvem-betaler-for-skadedyr",
+  "title": "Hvem betaler for skadedyr? Leietaker, utleier, borettslag og sameie",
+  "cat": "Bolig og ansvar",
+  "img": "ansvar",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "slug": "for-du-ringer-skadedyrfirma",
+  "title": "Før du ringer skadedyrfirma: dette bør du vite om pris, plan og protokoll",
+  "cat": "Bolig og ansvar",
+  "img": "firma",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "slug": "skadedyr-barn-og-kjaeledyr",
+  "title": "Skadedyr med barn og kjæledyr i huset: slik gjør du det trygt",
+  "cat": "Bolig og ansvar",
+  "img": "barn",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "slug": "skadedyr-ved-boligkjop",
+  "title": "Skadedyr ved boligkjøp: tegn på visning, egenerklæring og reklamasjon",
+  "cat": "Bolig og ansvar",
+  "img": "boligkjop",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "slug": "veggedyr-hjemme",
+  "title": "Veggedyr hjemme: tegn, bitt og hva du gjør de første døgnene",
+  "cat": "Insekter",
+  "img": "veggedyr-seng",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   1,
+   2
+  ]
+ },
+ {
+  "slug": "kakerlakk",
+  "title": "Kakerlakk i leiligheten: slik kjenner du igjen tysk kakerlakk, og dette gjør du",
+  "cat": "Insekter",
+  "img": "komfyr",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "slug": "melmoll-i-kjokkenskapet",
+  "title": "Møll i kjøkkenskapet: slik blir du kvitt melmøll for godt",
+  "cat": "Insekter",
+  "img": "melmoll",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "maur-pa-kjokkenet",
+  "title": "Maur på kjøkkenbenken: sukkermaur, faraomaur eller noe verre?",
+  "cat": "Maur",
+  "img": "maur",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "slug": "rotter-i-huset",
+  "title": "Rotter i huset, veggen eller hagen: tegn, innganger og hva du gjør",
+  "cat": "Gnagere",
+  "img": "kjellerventil",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "internkontroll-skadedyr",
+  "title": "Internkontroll mot skadedyr for bakeri, restaurant og storkjøkken",
+  "cat": "Bedrift",
+  "img": "bedrift",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "slug": "manedens-skadedyr-desember",
+  "title": "Månedens skadedyr, desember: faraomaur, møll i julebaksten og mus på hytta",
+  "cat": "Månedens skadedyr",
+  "img": "desember",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   11,
+   12
+  ]
+ },
+ {
+  "slug": "edderkopper-i-huset",
+  "title": "Edderkopper i huset: store, raske og helt ufarlige",
+  "cat": "Ikke skadedyr",
+  "img": "edderkopp",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "slug": "tusenbein-og-skrukketroll",
+  "title": "Tusenbein, skolopendere og skrukketroll i kjelleren: ufarlige, men et tegn på fukt",
+  "cat": "Ikke skadedyr",
+  "img": "kjeller",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
  }
 ]

@@ -1316,5 +1316,805 @@
    "role": "Tett",
    "why": "Tetter sprekker og gjennomføringer slik at nye mus ikke slipper inn."
   }
+ ],
+ "art:hvem-betaler-for-skadedyr": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-klappfelle-i-hard-plast-1-stk-rentokil",
+   "name": "Musefelle - Klappfelle i hard plast - 1 stk - Rentokil",
+   "price": "75.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-klappfelle-i-hard-plast-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Klappfelle du kan sette i egen bolig mens dere avklarer hvem som har ansvaret."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-sikker-for-barn-og-husdyr",
+   "name": "Musefelle - Sikker for barn og husdyr",
+   "price": "99.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-sikker-for-barn-og-husdyr.png",
+   "role": "Bekjemp",
+   "why": "Musefelle i lukket boks, trygg i hjem med barn og husdyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Bekreft om det er veggedyr før du kontakter styret eller utleier."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Limfeller som viser om det er skjeggkre eller kakerlakker, og hvor."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
+   "name": "Mus- og rotte STOPP tetningsmasse",
+   "price": "219.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
+   "role": "Tett",
+   "why": "Tettemasse for små hull rundt rør i egen leilighet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/tetteprodukter-mot-gnagere/museboerste-og-rotteboerste-proff-4-m-x-10-cm",
+   "name": "Musebørste og rottebørste PROFF 4 M x 10 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/museborste-proff-4-m-x-10-cm-under-kledning.jpg",
+   "role": "Tett",
+   "why": "Børstelist for dørbunnen i bod eller kjellerdør."
+  }
+ ],
+ "art:for-du-ringer-skadedyrfirma": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Veggedyrdetektor som gir firmaet konkrete funn å gå ut fra."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Detektorer som viser hvor skjeggkre og kakerlakker holder til."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/sporing-og-overvaaking/sporings-gel-til-mus-og-rotter-deadline",
+   "name": "Sporings Gel til mus og rotter - Deadline",
+   "price": "499.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sporingsgel-deadline-pose.png",
+   "role": "Overvåk",
+   "why": "Sporingsgel som viser hvor mus og rotter går."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkrefelle-hvit-med-tellemoenster-3-stk",
+   "name": "Skjeggkrefelle hvit med tellemønster 3 stk",
+   "price": "59.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30008348_6.jpg",
+   "role": "Overvåk",
+   "why": "Skjeggkrefelle med tellemønster, så du kan måle før og etter behandling."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/limplater-til-krypende-insekter-10-stk-af-universal",
+   "name": "Limplater til krypende insekter 10 stk - AF Universal",
+   "price": "169.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/limplater-til-af-stasjon-universal-10-stk.png",
+   "role": "Overvåk",
+   "why": "Limplater for å kartlegge krypende insekter i flere rom."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefeller-klappfeller-i-hard-plast-2-stk-rentokil",
+   "name": "Musefeller - Klappfeller i hard plast - 2 stk - Rentokil",
+   "price": "129.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefeller-klappfeller-i-hard-plast-2-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Klappfeller for mus mens du venter på befaring."
+  }
+ ],
+ "art:skadedyr-barn-og-kjaeledyr": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-sikker-for-barn-og-husdyr",
+   "name": "Musefelle - Sikker for barn og husdyr",
+   "price": "99.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-sikker-for-barn-og-husdyr.png",
+   "role": "Bekjemp",
+   "why": "Musefelle laget for hjem med barn og husdyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil",
+   "name": "Musefelle i låsbar sikkerhetsboks - 1 stk - Rentokil",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Musefelle i låsbar sikkerhetsboks som små fingre og poter ikke når inn i."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/musefeller-i-solid-sikkerhetsboks",
+   "name": "Musefeller i solid sikkerhetsboks",
+   "price": "325.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefeller-i-solid-sikkerhetsboks-metall.jpg",
+   "role": "Bekjemp",
+   "why": "Musefeller i solid boks for gulv der barn og dyr ferdes."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelleboks-med-2-klappfeller-og-alarm",
+   "name": "Musefelleboks med 2 klappfeller og alarm",
+   "price": "295.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelleboks-med-2-klappfeller-og-alarm.jpg",
+   "role": "Bekjemp",
+   "why": "Lukket boks med to klappfeller og alarm, så du slipper å sjekke ofte."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/rottefeller/rottefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil",
+   "name": "Rottefelle i låsbar sikkerhetsboks - 1 stk - Rentokil",
+   "price": "279.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Rottefelle i låsbar sikkerhetsboks for bod, garasje og kjeller."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/klistremerker-til-varsel-om-felle-utsettelser-10-stk",
+   "name": "Klistremerker til varsel om felle utsettelser - 10 stk",
+   "price": "165.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30009263_6.jpg",
+   "role": "Forebygg",
+   "why": "Varselmerker som viser hvor fellene står."
+  }
+ ],
+ "art:skadedyr-ved-boligkjop": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Sjekk soverommene for veggedyr de første ukene etter innflytting."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Detektorer som avslører skjeggkre og kakerlakker tidlig."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/sporing-og-overvaaking/sporings-gel-til-mus-og-rotter-deadline",
+   "name": "Sporings Gel til mus og rotter - Deadline",
+   "price": "499.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sporingsgel-deadline-pose.png",
+   "role": "Overvåk",
+   "why": "Sporingsgel som viser om det går mus eller rotter i kjeller og bod."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/fuktfjerner-torrbollen-mega",
+   "name": "Fuktfjerner Torrbollen - MEGA",
+   "price": "134.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fuktfjerner-torrbollen-mega.jpg",
+   "role": "Forebygg",
+   "why": "Fuktfjerner for en fuktig bod eller kjeller mens du finner årsaken."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-klappfelle-i-hard-plast-1-stk-rentokil",
+   "name": "Musefelle - Klappfelle i hard plast - 1 stk - Rentokil",
+   "price": "75.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-klappfelle-i-hard-plast-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Klappfelle til de første tegnene på mus."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
+   "name": "Mus- og rotte STOPP tetningsmasse",
+   "price": "219.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
+   "role": "Tett",
+   "why": "Tettemasse for hull rundt rør og kabler i grunnmuren."
+  }
+ ],
+ "art:veggedyr-hjemme": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Detektorer for å bekrefte veggedyr og følge med etter behandling."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/veggedyr-og-skjeggkre-felle-til-sengebein",
+   "name": "Veggedyr og skjeggkre felle til sengebein",
+   "price": "559.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-til-sengebein-climbup.png",
+   "role": "Overvåk",
+   "why": "Feller til sengebeina som fanger dyr på vei opp i senga."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-feller-8-stk-boken-har-du-veggdyr-rentokil",
+   "name": "Veggedyr feller - 8 stk + Boken \"Har du veggdyr?\" - Rentokil",
+   "price": "849.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfeller-8-stk-og-bok-rentokil.png",
+   "role": "Overvåk",
+   "why": "Feller og en bok om veggedyr, nyttig mens du venter på firmaet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/madrass-beskytter-veggedyr-90-x-200-x-30-cm",
+   "name": "Madrass beskytter veggedyr - 90 x 200 x 30 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/madrass-beskytter-veggedyr-90-x-200-x-30-cm_1.jpg",
+   "role": "Beskytt",
+   "why": "Madrasstrekk som stenger dyrene inne og gjør det lett å se nye funn."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/lopper/vannopploeselige-plastsekker-til-aa-putte-i-vaskemaskinen",
+   "name": "Vannoppløselige plastsekker til å putte i vaskemaskinen",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vannopploselige-vaskesekker-rull.jpg",
+   "role": "Beskytt",
+   "why": "Vannløselige sekker, så tøyet går rett i vaskemaskinen uten å spre dyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/boken-har-du-veggedyr",
+   "name": "Boken -  Har du veggedyr ?",
+   "price": "99.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/boken-har-du-veggedyr-skadedyrbutikken.jpg",
+   "role": "Forebygg",
+   "why": "Bok om hvordan du oppdager, forebygger og håndterer veggedyr."
+  }
+ ],
+ "art:kakerlakk": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Detektorer som viser om det er kakerlakker, og hvor de holder til."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakker/kakerlakk-limfelle-med-lokkemiddel",
+   "name": "Kakerlakk limfelle med lokkemiddel",
+   "price": "89.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kakerlakk-limfelle-med-lokkemiddel-2-stk.png",
+   "role": "Overvåk",
+   "why": "Limfelle med lokkemiddel til kjøkken og bad."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakker/kakerlakk-limfelle-med-lokkemiddel-3-pk",
+   "name": "Kakerlakk limfelle  med lokkemiddel 3 pk",
+   "price": "240.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kakerlakk-limfelle-lokkemiddel-6-feller.png",
+   "role": "Overvåk",
+   "why": "Tre limfeller for å dekke flere steder langs rør og bak hvitevarer."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakker/kakerlakk-limfelle-hoy-hoy-5-pk",
+   "name": "Kakerlakk limfelle - HOY HOY 5 pk",
+   "price": "269.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kakerlakk-limfelle-hoy-hoy-trap-a-roach.png",
+   "role": "Overvåk",
+   "why": "HOY HOY-feller for å følge med over tid."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakkfelle-pr-30-10-pk",
+   "name": "Kakerlakkfelle PR 30 - 10 pk",
+   "price": "549.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30008173_6.jpg",
+   "role": "Overvåk",
+   "why": "Tipakning feller for større leiligheter eller flere rom."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/soudafoam-comfort-ekspanderende-skum-til-tetting-av-aapninger",
+   "name": "Soudafoam Comfort Ekspanderende skum til tetting av åpninger",
+   "price": "189.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudafoam-comfort-ekspanderende-skum.jpg",
+   "role": "Tett",
+   "why": "Ekspanderende skum til åpninger rundt rør inn til naboen."
+  }
+ ],
+ "art:melmoll-i-kjokkenskapet": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoell-felle-2-pack-silverline",
+   "name": "Melmøll felle 2 pack Silverline",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Melmøllfelle_02.jpg",
+   "role": "Overvåk",
+   "why": "Feromonfeller som viser om du har melmøll, og om de er borte."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfeller-2-stk-a-green-way",
+   "name": "Melmøllfeller 2 stk - A Green Way",
+   "price": "175.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-med-feromon-2-stk-green-way.png",
+   "role": "Overvåk",
+   "why": "Feromonfeller med lokkemiddel mot melmøll i kjøkkenskap."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfelle-feromon-limplater-10-pk",
+   "name": "Melmøllfelle - feromon limplater 10 pk",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-feromon-limplater-10-pk.png",
+   "role": "Overvåk",
+   "why": "Ti feromonplater for å følge med gjennom hele året."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/limfelleholder-til-kles-og-melmoell-plater",
+   "name": "Limfelleholder til kles- og melmøll plater",
+   "price": "109.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/limfelleholder-til-kles-og-melmollplater.jpg",
+   "role": "Overvåk",
+   "why": "Holder til limplatene, så fellen kan stå i skapet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/startkit-bekjempelse-matmoell",
+   "name": "Startkit bekjempelse matmøll",
+   "price": "986.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/startkit-bekjempelse-av-matmoll.jpg",
+   "role": "Bekjemp",
+   "why": "Startkit mot matmøll med feller og råd."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/effektiv-bekjempelse-av-moell-e-bok",
+   "name": "Effektiv bekjempelse av møll - E-bok",
+   "price": "79.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/e-bok-effektiv-bekjempelse-av-moll.png",
+   "role": "Forebygg",
+   "why": "E-bok om hvordan du blir kvitt møll og holder dem borte."
+  }
+ ],
+ "art:maur-pa-kjokkenet": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/advion-ant-outcast-mauraatestasjon",
+   "name": "Advion Ant - Outcast Mauråtestasjon",
+   "price": "379.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Outcast-mauråte-anbefalt.png",
+   "role": "Bekjemp",
+   "why": "Åtestasjon som maurene tar med tilbake til tua."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/outcast-aatepunkt-kit",
+   "name": "Outcast Åtepunkt Kit",
+   "price": "408.00",
+   "image": "https://skadedyrbutikken.no/Files/Uploads/outcast-atepunkt-kit-mauratestasjon-doseringssproyte.jpg",
+   "role": "Bekjemp",
+   "why": "Åtesett med flere åtepunkter langs maurstien."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/kvitt-mauraate-i-lokkeboks-fra-protect-home-2-stk",
+   "name": "Kvitt mauråte i lokkeboks fra Protect Home - 2 stk",
+   "price": "116.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-mauraate-lokkeboks-2-stk.png",
+   "role": "Bekjemp",
+   "why": "Mauråte i lukket lokkeboks."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/faraomaur/produkter-insekter-maur-svart-jordmaur-swirr-mauraate-trinol-tube-paa-25-ml",
+   "name": "Swirr mauråte - Trinol - Tube på 25 ml",
+   "price": "137.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/swirr-mauraate-trinol-gele-25-ml.jpg",
+   "role": "Bekjemp",
+   "why": "Åte på tube som kan legges presist der maurene går."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/maur-aatestasjon-1-stk",
+   "name": "Maur åtestasjon - 1 stk",
+   "price": "44.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30009014_6.jpg",
+   "role": "Bekjemp",
+   "why": "Enkel åtestasjon for kjøkkenbenken."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/effektiv-bekjempelse-av-maur-opplag-3-bok",
+   "name": "Effektiv bekjempelse av maur - opplag 3 - Bok",
+   "price": "99.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/bok-effektiv-bekjempelse-av-maur-opplag-3.png",
+   "role": "Forebygg",
+   "why": "Bok om bekjempelse av maur og hvordan du skiller artene."
+  }
+ ],
+ "art:rotter-i-huset": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/rottefeller/rottefelle-klappfelle-i-hard-plast-1-stk-rentokil",
+   "name": "Rottefelle - Klappfelle i hard plast - 1 stk - Rentokil",
+   "price": "119.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-klappfelle-i-hard-plast-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Kraftig klappfelle for rotter."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/rottefeller/rottefelle-raskt-slag-1-stk-rentokil",
+   "name": "Rottefelle - Raskt slag - 1 stk - Rentokil",
+   "price": "129.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-raskt-slag-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Rottefelle med raskt slag."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/rottefeller/rottefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil",
+   "name": "Rottefelle i låsbar sikkerhetsboks - 1 stk - Rentokil",
+   "price": "279.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Rottefelle i låsbar boks, trygg der barn og dyr ferdes."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/tetningsplate-for-gnagere-245mm-x-95mm",
+   "name": "Tetningsplate for gnagere 245mm x 95mm",
+   "price": "329.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x95-mm.jpg",
+   "role": "Tett",
+   "why": "Tetteplate for åpninger i grunnmur og vegg."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/raxwool-pro-3m-x-10-cm",
+   "name": "Raxwool PRO 3M x 10 cm",
+   "price": "829.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxwool-pro-tetningsull-pro-versjon.webp",
+   "role": "Tett",
+   "why": "Tettebånd for å tette hull og sprekker mot rotter."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-3-m",
+   "name": "Gnagertett - Xcluder mus- og rottestopper 3 M",
+   "price": "749.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-musesperre-rull-mus-og-rotter.png",
+   "role": "Tett",
+   "why": "Tettemateriale av stålfiber for hull rundt rør og kabler."
+  }
+ ],
+ "art:internkontroll-skadedyr": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/aatestasjoner/aatestasjon-for-feller-multifunksjonell-sort-i-hard-plast",
+   "name": "Åtestasjon for feller - Multifunksjonell - Sort i hard plast",
+   "price": "303.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/aatestasjon-multifunksjonell-sort-med-feller.jpg",
+   "role": "Bekjemp",
+   "why": "Låsbar stasjon for feller langs veggene i produksjon og lager."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/klistremerker-til-varsel-om-felle-utsettelser-10-stk",
+   "name": "Klistremerker til varsel om felle utsettelser - 10 stk",
+   "price": "165.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30009263_6.jpg",
+   "role": "Overvåk",
+   "why": "Merker som viser hvor fellene står, nyttig i fellekartet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Detektorer for insekter i varemottak og lager."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfelle-feromon-limplater-10-pk",
+   "name": "Melmøllfelle - feromon limplater 10 pk",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-feromon-limplater-10-pk.png",
+   "role": "Overvåk",
+   "why": "Feromonplater for å følge med på matmøll i tørrvarelageret."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/limplater-til-krypende-insekter-10-stk-af-universal",
+   "name": "Limplater til krypende insekter 10 stk - AF Universal",
+   "price": "169.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/limplater-til-af-stasjon-universal-10-stk.png",
+   "role": "Overvåk",
+   "why": "Limplater for krypende insekter under benker og hyller."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/tetteprodukter-mot-gnagere/museboerste-og-rotteboerste-proff-4-m-x-10-cm",
+   "name": "Musebørste og rottebørste PROFF 4 M x 10 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/museborste-proff-4-m-x-10-cm-under-kledning.jpg",
+   "role": "Tett",
+   "why": "Børstelist for dører til varemottak og bakgård."
+  }
+ ],
+ "art:manedens-skadedyr-desember": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoell-felle-2-pack-silverline",
+   "name": "Melmøll felle 2 pack Silverline",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Melmøllfelle_02.jpg",
+   "role": "Overvåk",
+   "why": "Feromonfeller som avslører melmøll før julebaksten."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/produkter-gnagere-mus-musefeller-multikvitt-musefelle-opptil-10-mus-foer-toemming-protect-home",
+   "name": "Multikvitt musefelle - Opptil 10 mus før tømming - Protect Home",
+   "price": "1495.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/multikvitt-musefelle-10-mus-protect-home.jpg",
+   "role": "Bekjemp",
+   "why": "Fleremusfelle som kan stå på hytta mens du er borte."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefeller-klappfeller-i-hard-plast-2-stk-rentokil",
+   "name": "Musefeller - Klappfeller i hard plast - 2 stk - Rentokil",
+   "price": "129.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefeller-klappfeller-i-hard-plast-2-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Klappfeller å ta med til hytta."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musepakka-fra-rentokil-enebolig-hytta",
+   "name": "Musepakka fra Rentokil - Enebolig/hytta",
+   "price": "1806.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musepakka-fra-rentokil-enebolig-hytta.jpg",
+   "role": "Bekjemp",
+   "why": "Musepakke for enebolig og hytte."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/munnbind-filtrerende-moldex",
+   "name": "Munnbind filtrerende - Moldex",
+   "price": "79.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/munnbind-filtrerende-moldex-ffp2.jpg",
+   "role": "Beskytt",
+   "why": "Munnbind når du vasker opp etter mus."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Veggedyrdetektor å sette ved senga etter juletur."
+  }
+ ],
+ "art:edderkopper-i-huset": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/insektnett-vindu-130x150-cm",
+   "name": "Insektnett Vindu 130x150 cm",
+   "price": "349.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
+   "role": "Forebygg",
+   "why": "Insektnett til vinduer som står åpne om kvelden."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/edderkopp-og-krypende-insektsfelle-limfelle-3-stk-rentokil",
+   "name": "Edderkopp og krypende insektsfelle - Limfelle - 3 stk - Rentokil",
+   "price": "129.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/edderkopp-og-krypende-insektsfelle-limfelle-3-stk-rentokil.jpg",
+   "role": "Overvåk",
+   "why": "Limfeller som fanger edderkopper og krypende insekter i kjeller og bod."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/nokas-limfeller-til-insektsmonitorering-og-bekjempning-2-stk",
+   "name": "Nokas limfeller til insektsmonitorering og bekjempning - 2 stk",
+   "price": "35.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/nokas-limfeller-insektsmonitorering-2-stk.png",
+   "role": "Overvåk",
+   "why": "Limfeller som viser hvilke småkryp edderkoppene lever av."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/limplater-til-krypende-insekter-10-stk-af-universal",
+   "name": "Limplater til krypende insekter 10 stk - AF Universal",
+   "price": "169.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/limplater-til-af-stasjon-universal-10-stk.png",
+   "role": "Overvåk",
+   "why": "Limplater til kjeller, bod og garasje."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/soudafoam-comfort-ekspanderende-skum-til-tetting-av-aapninger",
+   "name": "Soudafoam Comfort Ekspanderende skum til tetting av åpninger",
+   "price": "189.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudafoam-comfort-ekspanderende-skum.jpg",
+   "role": "Tett",
+   "why": "Skum til sprekker rundt dører, vinduer og rør."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/tetteprodukter-mot-gnagere/museboerste-og-rotteboerste-proff-4-m-x-10-cm",
+   "name": "Musebørste og rottebørste PROFF 4 M x 10 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/museborste-proff-4-m-x-10-cm-under-kledning.jpg",
+   "role": "Tett",
+   "why": "Børstelist for dørbunnen."
+  }
+ ],
+ "art:tusenbein-og-skrukketroll": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/fuktfjerner-torrbollen-mega",
+   "name": "Fuktfjerner Torrbollen - MEGA",
+   "price": "134.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fuktfjerner-torrbollen-mega.jpg",
+   "role": "Forebygg",
+   "why": "Fuktfjerner for en fuktig bod eller kjeller."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/fuktfjerner-torrbollen-refill-3-stk",
+   "name": "Fuktfjerner Torrbollen - Refill 3 stk",
+   "price": "59.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30008970_6.jpg",
+   "role": "Forebygg",
+   "why": "Refill til fuktfjerneren."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/avfukter-ecoair-dd128",
+   "name": "Avfukter EcoAir DD128",
+   "price": "2872.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sorpsjonsavfukter-ecoair-dd128.webp",
+   "role": "Forebygg",
+   "why": "Avfukter som tørker kjelleren, og da forsvinner skrukketrollene."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/limplater-til-krypende-insekter-10-stk-af-universal",
+   "name": "Limplater til krypende insekter 10 stk - AF Universal",
+   "price": "169.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/limplater-til-af-stasjon-universal-10-stk.png",
+   "role": "Overvåk",
+   "why": "Limplater som viser hvor krypene kommer inn."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/nokas-limfeller-til-insektsmonitorering-og-bekjempning-2-stk",
+   "name": "Nokas limfeller til insektsmonitorering og bekjempning - 2 stk",
+   "price": "35.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/nokas-limfeller-insektsmonitorering-2-stk.png",
+   "role": "Overvåk",
+   "why": "Små limfeller for å følge med langs veggene."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/soudafoam-comfort-ekspanderende-skum-til-tetting-av-aapninger",
+   "name": "Soudafoam Comfort Ekspanderende skum til tetting av åpninger",
+   "price": "189.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudafoam-comfort-ekspanderende-skum.jpg",
+   "role": "Tett",
+   "why": "Skum til sprekker og åpninger i grunnmur og rundt rør."
+  }
+ ],
+ "tool:hvem-betaler": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-klappfelle-i-hard-plast-1-stk-rentokil",
+   "name": "Musefelle - Klappfelle i hard plast - 1 stk - Rentokil",
+   "price": "75.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-klappfelle-i-hard-plast-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Klappfelle du kan sette i egen bolig mens dere avklarer hvem som har ansvaret."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-sikker-for-barn-og-husdyr",
+   "name": "Musefelle - Sikker for barn og husdyr",
+   "price": "99.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-sikker-for-barn-og-husdyr.png",
+   "role": "Bekjemp",
+   "why": "Musefelle i lukket boks, trygg i hjem med barn og husdyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Bekreft om det er veggedyr før du kontakter styret eller utleier."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Limfeller som viser om det er skjeggkre eller kakerlakker, og hvor."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
+   "name": "Mus- og rotte STOPP tetningsmasse",
+   "price": "219.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
+   "role": "Tett",
+   "why": "Tettemasse for små hull rundt rør i egen leilighet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/tetteprodukter-mot-gnagere/museboerste-og-rotteboerste-proff-4-m-x-10-cm",
+   "name": "Musebørste og rottebørste PROFF 4 M x 10 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/museborste-proff-4-m-x-10-cm-under-kledning.jpg",
+   "role": "Tett",
+   "why": "Børstelist for dørbunnen i bod eller kjellerdør."
+  }
+ ],
+ "tool:skadedyrlogg": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/aatestasjoner/aatestasjon-for-feller-multifunksjonell-sort-i-hard-plast",
+   "name": "Åtestasjon for feller - Multifunksjonell - Sort i hard plast",
+   "price": "303.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/aatestasjon-multifunksjonell-sort-med-feller.jpg",
+   "role": "Bekjemp",
+   "why": "Låsbar stasjon for feller langs veggene i produksjon og lager."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/klistremerker-til-varsel-om-felle-utsettelser-10-stk",
+   "name": "Klistremerker til varsel om felle utsettelser - 10 stk",
+   "price": "165.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30009263_6.jpg",
+   "role": "Overvåk",
+   "why": "Merker som viser hvor fellene står, nyttig i fellekartet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Detektorer for insekter i varemottak og lager."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfelle-feromon-limplater-10-pk",
+   "name": "Melmøllfelle - feromon limplater 10 pk",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-feromon-limplater-10-pk.png",
+   "role": "Overvåk",
+   "why": "Feromonplater for å følge med på matmøll i tørrvarelageret."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/limplater-til-krypende-insekter-10-stk-af-universal",
+   "name": "Limplater til krypende insekter 10 stk - AF Universal",
+   "price": "169.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/limplater-til-af-stasjon-universal-10-stk.png",
+   "role": "Overvåk",
+   "why": "Limplater for krypende insekter under benker og hyller."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/tetteprodukter-mot-gnagere/museboerste-og-rotteboerste-proff-4-m-x-10-cm",
+   "name": "Musebørste og rottebørste PROFF 4 M x 10 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/museborste-proff-4-m-x-10-cm-under-kledning.jpg",
+   "role": "Tett",
+   "why": "Børstelist for dører til varemottak og bakgård."
+  }
+ ],
+ "tool:oppslag-til-beboere": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-klappfelle-i-hard-plast-1-stk-rentokil",
+   "name": "Musefelle - Klappfelle i hard plast - 1 stk - Rentokil",
+   "price": "75.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-klappfelle-i-hard-plast-1-stk-rentokil.jpg",
+   "role": "Bekjemp",
+   "why": "Klappfelle beboerne kan sette i egen bolig."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-sikker-for-barn-og-husdyr",
+   "name": "Musefelle - Sikker for barn og husdyr",
+   "price": "99.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-sikker-for-barn-og-husdyr.png",
+   "role": "Bekjemp",
+   "why": "Musefelle som er trygg i hjem med barn og husdyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Veggedyrdetektor beboerne kan bruke for å sjekke senga."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
+   "name": "Skjeggkre og kakerlakk detektor 10 pk",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Detektorer som viser hvilke leiligheter som har skjeggkre eller kakerlakker."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/madrass-beskytter-veggedyr-90-x-200-x-30-cm",
+   "name": "Madrass beskytter veggedyr - 90 x 200 x 30 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/madrass-beskytter-veggedyr-90-x-200-x-30-cm_1.jpg",
+   "role": "Beskytt",
+   "why": "Madrasstrekk mot veggedyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
+   "name": "Mus- og rotte STOPP tetningsmasse",
+   "price": "219.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
+   "role": "Tett",
+   "why": "Tettemasse for små hull rundt rør i egen leilighet."
+  }
  ]
 }

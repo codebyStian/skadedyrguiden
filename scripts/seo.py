@@ -166,7 +166,7 @@ def main():
              f"- Fulltekst av alle artikler: {BASE}/llms-full.txt", "",
              "## Artikler"] + [f"- [{a['title']}]({BASE}/artikler/{a['slug']}.html): {a.get('desc') or a.get('lead', '')}" for a in allart] + ["", "## Oppslag",
              f"- [Spørsmål og svar]({BASE}/sporsmal-og-svar.html)", f"- [Skadedyrleksikon]({BASE}/leksikon/)", f"- [Fellekalkulator]({BASE}/verktoy/fellekalkulator.html)",
-             f"- [Tett huset-sjekkliste]({BASE}/verktoy/tett-huset.html)", f"- [Podkast]({BASE}/podkast.html)", f"- [Om Kryp.as]({BASE}/om-kryp.html)"]
+             f"- [Tett huset-sjekkliste]({BASE}/verktoy/tett-huset.html)", f"- [Hvem betaler for skadedyr?]({BASE}/verktoy/hvem-betaler.html)", f"- [Logg for skadedyrkontroll]({BASE}/verktoy/skadedyrlogg.html)", f"- [Oppslag til beboere]({BASE}/verktoy/oppslag-til-beboere.html)", f"- [Podkast]({BASE}/podkast.html)", f"- [Om Kryp.as]({BASE}/om-kryp.html)"]
     (SITE / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     full = [f"# {NAME} – fulltekst", "", f"Kilde: {BASE}/  ·  Lisens: sitér gjerne med lenke til artikkelen.", ""]
     for a in allart:

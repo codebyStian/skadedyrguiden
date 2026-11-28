@@ -179,5 +179,55 @@
   "ar": "16:9",
   "w": 2000,
   "prompt": "Bodø, a modern harbour town with fishing boats and a jagged mountain range across the sea. Wide establishing shot that fills the whole frame edge to edge, soft late-afternoon light with some colour and contrast, neutral season with no snow and no autumn leaves, no fog, no haze, no blank areas."
+ },
+ "ansvar": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A set of house keys and a printed rental contract lying on a light oak kitchen table in a Scandinavian apartment, a cup of coffee, soft morning window light. No people, no readable text."
+ },
+ "firma": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A pest control technician in a dark green work jacket, seen from behind and the side with the face not visible, shining a small flashlight under the edge of a white kitchen counter in a Norwegian home, calm daylight."
+ },
+ "barn": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A relaxed grey tabby cat lying on a wooden floor next to a light Scandinavian kitchen counter, a closed black lockable bait box mounted low on the wall in the background, warm afternoon light."
+ },
+ "boligkjop": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A flashlight beam shining into the corner of a bare concrete basement in an older Norwegian house during a viewing, a small ventilation grille in the wall, clean and dry, soft cool light. No animals, no people."
+ },
+ "desember": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A Scandinavian kitchen counter in December with Christmas baking: flour, almonds and hazelnuts in airtight glass jars, a rolling pin and gingerbread dough, a candle and a sprig of spruce, warm evening light. No people, no text."
+ },
+ "edderkopp": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A clear drinking glass turned upside down on a light wooden floor next to a sheet of white paper, a small brown house spider under the glass seen from a distance, calm daylight from a window, not scary."
+ },
+ "kjeller": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A dry, tidy basement in a Norwegian house with painted white walls, a small dehumidifier on the floor, wooden shelves with storage boxes, bright even light. No animals, no people."
+ },
+ "veggedyr-seng": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A neatly made bed with crisp white linen in a Scandinavian bedroom, the sheet folded back at one corner and a small flashlight beam lighting the seam of the mattress, soft morning light. No people, no insects visible."
+ },
+ "komfyr": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A clean modern Scandinavian kitchen at night, a stove pulled slightly out from the wall, a flashlight beam pointed at the narrow gap behind it, stainless steel and white tiles. No people, no insects visible."
+ },
+ "kjellerventil": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Close-up of the stone foundation wall of a Norwegian house with a basement air vent covered by sturdy galvanised metal mesh, green lawn edge and gravel below, overcast daylight. No animals, no people."
  }
 }
