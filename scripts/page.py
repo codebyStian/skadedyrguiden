@@ -201,13 +201,35 @@ AUTHOR = {"name": "Kenneth Ervik", "slug": "kenneth-ervik",
           "profile": "https://skadedyrbutikken.no/kundeservice/vaare-ansatte"}
 
 
-def author_box(base="../"):
+# Kenneths egne bøker, vist på sidene der de passer (i forfatterboksen i artikler, i sidekolonnen i leksikonet).
+BOOK_TITLES = {"book:maur": "Effektiv bekjempelse av maur", "book:mus": "Effektiv bekjempelse av mus",
+               "book:skjeggkre": "Effektiv bekjempelse av skjeggkre", "book:moll": "Effektiv bekjempelse av møll"}
+BOOK_FOR = {**{k: "book:maur" for k in ("maur-pa-kjokkenet", "stokkmaur-eller-skogsmaur", "stokkmaur", "skogsmaur", "jordmaur")},
+            **{k: "book:mus" for k in ("mus-i-veggen", "mus-om-hosten", "musebaesj", "rengjoring-etter-mus", "mus-pa-garden", "fjellhytta",
+                                       "hytta-ved-sjoen", "hytta-for-vinteren", "smagnagerar", "mus", "skogmus")},
+            **{k: "book:skjeggkre" for k in ("fukt-solvkre-skjeggkre", "skjeggkre")},
+            **{k: "book:moll" for k in ("melmoll-i-kjokkenskapet", "klesmoll-og-pelsbille", "melmoll")}}
+
+
+def book_card(key, camp, base="../", cls="book"):
+    """Kort for en av Kenneths bøker. Tom streng hvis siden ikke har en bok som passer."""
+    items = recs_for(BOOK_FOR.get(key, ""))
+    if not items: return ""
+    r = items[0]; t = BOOK_TITLES[BOOK_FOR[key]]
+    u = H.escape(utm(r["url"], camp))
+    return (f'<div class="{cls}"><a class="bkc" href="{u}" rel="sponsored noopener" tabindex="-1" aria-hidden="true">{rimg(r, base)}</a>'
+            f'<div><span class="kicker">Fra fagforfatteren</span><b>«{H.escape(t)}»</b><p>{H.escape(r["why"])}</p>'
+            f'<div class="bkf"><a class="btn y arrow" href="{u}" rel="sponsored noopener">{H.escape(r["role"])} · {price(r["price"])} </a>'
+            f'<span class="small mute">Reklame · selges av Skadedyrbutikken</span></div></div></div>')
+
+
+def author_box(base="../", book=""):
     a = AUTHOR
     pic = (f'<img src="{base}assets/img/{a["slug"]}.webp" alt="Portrett av {a["name"]}" width="96" height="96" loading="lazy" decoding="async" srcset="{base}assets/img/{a["slug"]}.webp 192w, {base}assets/img/{a["slug"]}-400.webp 400w" sizes="96px">'
            if (ROOT / f'assets/img/{a["slug"]}.webp').exists() else f'<span class="aav" aria-hidden="true">KE</span>')
     return (f'<aside class="authorbox" aria-label="Om forfatteren">{pic}<div><span class="kicker">Skrevet av</span>'
             f'<b class="aname">{a["name"]}</b><span class="atitles">{" · ".join(a["titles"])}</span>'
-            f'<p>{a["bio"]}</p><a class="small" href="{base}om-kryp.html#{a["slug"]}">Mer om fagansvarlig →</a></div></aside>')
+            f'<p>{a["bio"]}</p><a class="small" href="{base}om-kryp.html#{a["slug"]}">Mer om fagansvarlig →</a></div>{book}</aside>')
 
 PRIVACY = '''<section class="band"><div class="wrap art">
 <span class="kicker">Personvern</span><h1>Personvernerklæring</h1>
@@ -388,7 +410,7 @@ def regional_pages():
 {recs("art:" + a["slug"], "art-" + a["slug"]) or (prod(*a["prod"], "art-" + a["slug"]) if a["prod"] else "")}
 {faq}
 <h2 id="kilder">Kilder</h2><ul class="small src">{"".join(f'<li><a href="{u}" rel="noopener">{H.escape(t)}</a></li>' for t, u in a["sources"])}</ul>
-{author_box()}
+{author_box(book=book_card(a["slug"], "bok-" + a["slug"]))}
 <p class="small mute">Artikkelen bygger på kildene over. Den erstatter ikke råd fra lege eller veterinær, eller en befaring der du bor.</p>
 {('<h2>Les også</h2><div class="also">' + "".join(f'<a href="{b["slug"]}.html"><div class="ph" data-label="{H.escape(b["cat"])}"><img src="../assets/img/{b["img"]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()"></div><span class="small mute">{H.escape(b["cat"])}</span><b>{H.escape(b["title"])}</b></a>' for b in others) + '</div>') if others else ""}
 </div></article>'''
@@ -408,7 +430,7 @@ def regional_pages():
 
 if __name__ == "__main__":
     regional_pages()
-    import extra; extra.build(head, foot, prod, recs); extra.newsletter_pages(head, foot); extra.credits_page(head, foot); extra.articles_index(head, foot)
+    import extra, lexicon; lexicon.BOOK = book_card; extra.build(head, foot, prod, recs); extra.newsletter_pages(head, foot); extra.credits_page(head, foot); extra.articles_index(head, foot)
     for path, (title, desc, body) in ARTICLES.items():
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")

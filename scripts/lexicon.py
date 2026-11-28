@@ -84,6 +84,7 @@ def cap(t):
 
 
 RECS = None
+BOOK = None  # settes av page.py: book_card(nøkkel, kampanje, base, cls)
 
 
 def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop):
@@ -169,6 +170,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
 </div><aside class="aside">
 <div class="card dk"><h3>Er du usikker?</h3><p>Last opp et bilde. Du får et forslag til art og kjennetegnene vurderingen bygger på, kontrollert mot FHIs skadedyrhåndbok.</p><a class="btn y arrow" href="../index.html#hvadet">Finn ut hvilket dyr det er </a></div>
 {pest_card}
+{BOOK(s["id"], "bok-leksikon-" + s["id"], "../", "card book") if BOOK else ""}
 <div class="card sf"><h3>Kilde</h3><p><a href="{s["source"]["url"]}" rel="noopener">{E(s["source"]["title"])}</a></p><p class="small mute" style="margin:0">Ved større angrep bør du kontakte et godkjent skadedyrfirma.</p></div>
 </aside></div></div>'''
 

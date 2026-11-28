@@ -2116,5 +2116,45 @@
    "role": "Tett",
    "why": "Tettemasse for små hull rundt rør i egen leilighet."
   }
+ ],
+ "book:maur": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/effektiv-bekjempelse-av-maur-opplag-4-bok",
+   "name": "Effektiv bekjempelse av maur - opplag 4 - bok",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/bok-effektiv-bekjempelse-av-maur-kenneth-ervik.png",
+   "role": "Bok",
+   "why": "Kenneths håndbok om maur i hus og hytte, nå i fjerde utgave: hvordan du finner ut hvilken maur du har, og hvordan du blir kvitt den."
+  }
+ ],
+ "book:mus": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/utvendig-musefeller/effektiv-bekjempelse-av-mus-e-bok",
+   "name": "Effektiv bekjempelse av mus E-bok",
+   "price": "119.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/effektiv-bekjempelse-av-mus-e-bok-kenneth-ervik.png",
+   "role": "E-bok",
+   "why": "Kenneths guide til trygg og varig kontroll av mus i bolig, hytte og næringsbygg."
+  }
+ ],
+ "book:skjeggkre": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/effektiv-bekjempelse-av-skjeggkre-e-bok",
+   "name": "Effektiv bekjempelse av skjeggkre - E-bok",
+   "price": "129.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/e-bok-effektiv-bekjempelse-av-skjeggkre.png",
+   "role": "E-bok",
+   "why": "Kenneth deler erfaringene fra over 25 år som skadedyrbekjemper, med råd om skjeggkre i bygninger som virker i praksis."
+  }
+ ],
+ "book:moll": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/effektiv-bekjempelse-av-moell-e-bok",
+   "name": "Effektiv bekjempelse av møll - E-bok",
+   "price": "79.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/e-bok-effektiv-bekjempelse-av-moll.png",
+   "role": "E-bok",
+   "why": "Kenneths erfaringer med møll i boliger og næringsbygg, samlet i en kort e-bok."
+  }
  ]
 }
