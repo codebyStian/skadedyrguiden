@@ -2156,5 +2156,15 @@
    "role": "E-bok",
    "why": "Kenneths erfaringer med møll i boliger og næringsbygg, samlet i en kort e-bok."
   }
+ ],
+ "book:solvkre": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/soelvkre/effektiv-bekjempelse-av-soelvkre-e-bok",
+   "name": "Effektiv bekjempelse av sølvkre - E-bok",
+   "price": "79.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/e-bok-effektiv-bekjempelse-av-solvkre.png",
+   "role": "E-bok",
+   "why": "Trond Evensen, autorisert skadedyrbekjemper siden 2002 og med på å starte Skadedyrbutikken, deler erfaringene sine med sølvkre: hvorfor de trives, og hva som får dem bort."
+  }
  ]
 }

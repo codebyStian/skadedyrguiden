@@ -203,12 +203,15 @@ AUTHOR = {"name": "Kenneth Ervik", "slug": "kenneth-ervik",
 
 # Kenneths egne bøker, vist på sidene der de passer (i forfatterboksen i artikler, i sidekolonnen i leksikonet).
 BOOK_TITLES = {"book:maur": "Effektiv bekjempelse av maur", "book:mus": "Effektiv bekjempelse av mus",
-               "book:skjeggkre": "Effektiv bekjempelse av skjeggkre", "book:moll": "Effektiv bekjempelse av møll"}
+               "book:skjeggkre": "Effektiv bekjempelse av skjeggkre", "book:moll": "Effektiv bekjempelse av møll",
+               "book:solvkre": "Effektiv bekjempelse av sølvkre"}
+BOOK_KICKER = {"book:solvkre": "Av Trond Evensen, skadedyrbekjemper"}  # standard: Kenneth
 BOOK_FOR = {**{k: "book:maur" for k in ("maur-pa-kjokkenet", "stokkmaur-eller-skogsmaur", "stokkmaur", "skogsmaur", "jordmaur")},
             **{k: "book:mus" for k in ("mus-i-veggen", "mus-om-hosten", "musebaesj", "rengjoring-etter-mus", "mus-pa-garden", "fjellhytta",
                                        "hytta-ved-sjoen", "hytta-for-vinteren", "smagnagerar", "mus", "skogmus")},
             **{k: "book:skjeggkre" for k in ("fukt-solvkre-skjeggkre", "skjeggkre")},
-            **{k: "book:moll" for k in ("melmoll-i-kjokkenskapet", "klesmoll-og-pelsbille", "melmoll")}}
+            **{k: "book:moll" for k in ("melmoll-i-kjokkenskapet", "klesmoll-og-pelsbille", "melmoll")},
+            "solvkre": "book:solvkre"}  # Tronds bok kun på leksikonsiden for sølvkre
 
 
 def book_card(key, camp, base="../", cls="book"):
@@ -218,7 +221,7 @@ def book_card(key, camp, base="../", cls="book"):
     r = items[0]; t = BOOK_TITLES[BOOK_FOR[key]]
     u = H.escape(utm(r["url"], camp))
     return (f'<div class="{cls}"><a class="bkc" href="{u}" rel="sponsored noopener" tabindex="-1" aria-hidden="true">{rimg(r, base)}</a>'
-            f'<div><span class="kicker">Fra fagforfatteren</span><b>«{H.escape(t)}»</b><p>{H.escape(r["why"])}</p>'
+            f'<div><span class="kicker">{BOOK_KICKER.get(BOOK_FOR[key], "Fra fagforfatteren")}</span><b>«{H.escape(t)}»</b><p>{H.escape(r["why"])}</p>'
             f'<div class="bkf"><a class="btn y arrow" href="{u}" rel="sponsored noopener">{H.escape(r["role"])} · {price(r["price"])} </a>'
             f'<span class="small mute">Reklame · selges av Skadedyrbutikken</span></div></div></div>')
 
