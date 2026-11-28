@@ -164,17 +164,9 @@ ABOUT = '''<section class="band"><div class="wrap art">
 <li><b>Kjenn igjen:</b> skadedyrleksikonet med kjennetegn, bilder og forvekslingsarter – én side per dyr.</li>
 <li><b>Verktøy</b>: bildeanalyse som foreslår art, fellekalkulator og sjekklisten «Tett huset».</li>
 <li><b>Podkasten</b> «Kryp &amp; kunnskap».</li></ul>
-<h2 id="kenneth-ervik">Hvem skriver artiklene?</h2>
+<h2 id="forfattere">Hvem skriver artiklene?</h2>
+<p>Artiklene skrives av to autoriserte skadedyrbekjempere med over 25 års erfaring hver. Hver artikkel viser hvem som har skrevet den.</p>
 {AUTHORBOX}
-<h3>Godkjenninger og erfaring</h3>
-<ul><li><b>Autorisert skadedyrbekjemper</b> (Folkehelseinstituttet) siden 2002</li>
-<li><b>Sertifisert inneklimaveileder</b> (Teknologisk Institutt, Kiwa) siden 2012</li>
-<li><b>Sertifisert takstmann</b> (Norges Eiendomsakademi) siden 2014</li>
-<li>Med på å starte Tønsberg Skadedyrkontroll i 2001, Skadedyrbutikken i 2011 og Nokas Skadedyrkontroll i 2015</li>
-<li>Medlem av ekspertgruppen i Folkehelseinstituttets forskningsprosjekt om skjeggkre</li>
-<li>Forfatter av boka «Effektiv bekjempelse av maur», og av e-bøker om mus, skjeggkre og møll</li>
-<li>Brukt som fagkilde av blant andre TV 2, Dagbladet/DinSide, Bergens Tidende og ViiVilla</li></ul>
-<p class="small mute"><a href="https://skadedyrbutikken.no/kundeservice/vaare-ansatte" rel="noopener">Kenneth hos Skadedyrbutikken →</a></p>
 <h2 id="kilder">Slik skriver vi</h2>
 <ul><li><b>Primærkilder først.</b> Fakta om biologi, helse og bekjempelse bygger på Folkehelseinstituttets skadedyrhåndbok og smittevernhåndbok, Miljødirektoratet, Mattilsynet, kommunene, NIBIO og NINA. Hver artikkel lister kildene den bygger på.</li>
 <li><b>Tall fra FHI.</b> Skadedyrstatistikken er FHIs tall for antall bekjempelser hos skadedyrfirmaer. Den gjelder 11 utvalgte skadeinsekter – mus og rotter er ikke med. Vi bruker de to siste hele årene FHI har publisert.</li>
@@ -193,12 +185,26 @@ ABOUT = '''<section class="band"><div class="wrap art">
 
 COMPANY = "Skadedyrbutikken AS, org.nr. 896 736 302, Rambergveien 1, 3115 Tønsberg"
 
-# Fagforfatteren bak artiklene. Bildet legges i site/assets/img/kenneth-ervik.webp; til det finnes, vises initialene.
-AUTHOR = {"name": "Kenneth Ervik", "slug": "kenneth-ervik",
+# Fagforfatterne bak artiklene. Bildene ligger i site/assets/img/<slug>.webp (192 px) og <slug>-400.webp; uten bilde vises initialene.
+# Hvem som har skrevet hver artikkel, står i scripts/articles.py (feltet "author", standard Kenneth).
+AUTHORS = {
+ "kenneth-ervik": {"name": "Kenneth Ervik", "slug": "kenneth-ervik", "ini": "KE",
           "titles": ["Autorisert skadedyrbekjemper", "Sertifisert inneklimaveileder", "Takstmann"],
-          "years": "over 25 års erfaring",
           "bio": "Kenneth har vært autorisert skadedyrbekjemper siden 2002 og har jobbet med skadedyr, fukt og inneklima i boliger, hytter og bedrifter i over 25 år. Han satt i ekspertgruppen for FHIs forskningsprosjekt om skjeggkre og har skrevet boka «Effektiv bekjempelse av maur».",
-          "profile": "https://skadedyrbutikken.no/kundeservice/vaare-ansatte"}
+          "creds": ["<b>Autorisert skadedyrbekjemper</b> (Folkehelseinstituttet) siden 2002", "<b>Sertifisert inneklimaveileder</b> (Teknologisk Institutt, Kiwa) siden 2012",
+                    "<b>Sertifisert takstmann</b> (Norges Eiendomsakademi) siden 2014", "Med på å starte Tønsberg Skadedyrkontroll i 2001, Skadedyrbutikken i 2011 og Nokas Skadedyrkontroll i 2015",
+                    "Medlem av ekspertgruppen i Folkehelseinstituttets forskningsprosjekt om skjeggkre", "Forfatter av boka «Effektiv bekjempelse av maur», og av e-bøker om mus, skjeggkre og møll",
+                    "Brukt som fagkilde av blant andre TV 2, Dagbladet/DinSide, Bergens Tidende og ViiVilla"]},
+ "trond-evensen": {"name": "Trond Evensen", "slug": "trond-evensen", "ini": "TE",
+          "titles": ["Autorisert skadedyrbekjemper", "Gründer av Skadedyrbutikken"],
+          "bio": "Trond har vært autorisert skadedyrbekjemper siden 2002. Han var med på å starte Tønsberg Skadedyrkontroll i 2001 og startet Skadedyrbutikken i 2011. Han svarer også på kundetelefonen, så han hører hver dag hva folk lurer på når skadedyrene kommer.",
+          "creds": ["<b>Autorisert skadedyrbekjemper</b> (Folkehelseinstituttet) siden 2002",
+                    "Med på å starte Tønsberg Skadedyrkontroll i 2001, som senere ble en del av Nokas og i 2023 ble kjøpt av Rentokil Initial",
+                    "Startet Skadedyrbutikken i 2011", "Forfatter av e-boka «Effektiv bekjempelse av sølvkre»",
+                    "Svarer på kundetelefonen hos Skadedyrbutikken"]},
+}
+AUTHOR = AUTHORS["kenneth-ervik"]
+AUTHOR_PROFILE = "https://skadedyrbutikken.no/kundeservice/vaare-ansatte"
 
 
 # Kenneths egne bøker, vist på sidene der de passer (i forfatterboksen i artikler, i sidekolonnen i leksikonet).
@@ -226,13 +232,23 @@ def book_card(key, camp, base="../", cls="book"):
             f'<span class="small mute">Reklame · selges av Skadedyrbutikken</span></div></div></div>')
 
 
-def author_box(base="../", book=""):
-    a = AUTHOR
+def author_box(base="../", book="", who="kenneth-ervik", link=True, anchor=False):
+    a = AUTHORS.get(who, AUTHOR)
     pic = (f'<img src="{base}assets/img/{a["slug"]}.webp" alt="Portrett av {a["name"]}" width="96" height="96" loading="lazy" decoding="async" srcset="{base}assets/img/{a["slug"]}.webp 192w, {base}assets/img/{a["slug"]}-400.webp 400w" sizes="96px">'
-           if (ROOT / f'assets/img/{a["slug"]}.webp').exists() else f'<span class="aav" aria-hidden="true">KE</span>')
-    return (f'<aside class="authorbox" aria-label="Om forfatteren">{pic}<div><span class="kicker">Skrevet av</span>'
+           if (ROOT / f'assets/img/{a["slug"]}.webp').exists() else f'<span class="aav" aria-hidden="true">{a["ini"]}</span>')
+    more = f'<a class="small" href="{base}om-kryp.html#{a["slug"]}">Mer om {a["name"].split()[0]} →</a>' if link else ""
+    return (f'<aside class="authorbox"{f' id="{a["slug"]}"' if anchor else ""} aria-label="Om forfatteren">{pic}<div><span class="kicker">{"Skrevet av" if link else "Fagforfatter"}</span>'
             f'<b class="aname">{a["name"]}</b><span class="atitles">{" · ".join(a["titles"])}</span>'
-            f'<p>{a["bio"]}</p><a class="small" href="{base}om-kryp.html#{a["slug"]}">Mer om fagansvarlig →</a></div>{book}</aside>')
+            f'<p>{a["bio"]}</p>{more}</div>{book}</aside>')
+
+
+def authors_section():
+    """Om Kryp.as: begge forfatterne med godkjenninger."""
+    out = ""
+    for k, a in AUTHORS.items():
+        out += author_box("", who=k, link=False, anchor=True) + f'<h3>{a["name"].split()[0]}s godkjenninger og erfaring</h3><ul>' + "".join(f"<li>{c}</li>" for c in a["creds"]) + "</ul>"
+    return out + f'<p class="small mute"><a href="{AUTHOR_PROFILE}" rel="noopener">Fagfolkene hos Skadedyrbutikken →</a></p>'
+
 
 PRIVACY = '''<section class="band"><div class="wrap art">
 <span class="kicker">Personvern</span><h1>Personvernerklæring</h1>
@@ -403,7 +419,7 @@ def regional_pages():
         upd = a.get("updated", "2026-11-24"); d = _dt.date.fromisoformat(upd)
         alt = H.escape(a.get("alt", ""))
         body = f'''<section class="band" style="padding-bottom:0"><div class="wrap ahero">
-<div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../om-kryp.html#{AUTHOR["slug"]}" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHOR["name"]}</a>, {AUTHOR["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span></div>{chk}</div>
+<div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../om-kryp.html#{AUTHORS[a.get("author", "kenneth-ervik")]["slug"]}" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHORS[a.get("author", "kenneth-ervik")]["name"]}</a>, {AUTHORS[a.get("author", "kenneth-ervik")]["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span></div>{chk}</div>
 <div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a["img"]}.webp" alt="{alt}" fetchpriority="high" onerror="this.parentNode.dataset.ph=1;this.remove()"></div>
 </div></section>
 <article class="band"><div class="art">{kort}{pod}{toc}{body}
@@ -413,7 +429,7 @@ def regional_pages():
 {recs("art:" + a["slug"], "art-" + a["slug"]) or (prod(*a["prod"], "art-" + a["slug"]) if a["prod"] else "")}
 {faq}
 <h2 id="kilder">Kilder</h2><ul class="small src">{"".join(f'<li><a href="{u}" rel="noopener">{H.escape(t)}</a></li>' for t, u in a["sources"])}</ul>
-{author_box(book=book_card(a["slug"], "bok-" + a["slug"]))}
+{author_box(book=book_card(a["slug"], "bok-" + a["slug"]), who=a.get("author", "kenneth-ervik"))}
 <p class="small mute">Artikkelen bygger på kildene over. Den erstatter ikke råd fra lege eller veterinær, eller en befaring der du bor.</p>
 {('<h2>Les også</h2><div class="also">' + "".join(f'<a href="{b["slug"]}.html"><div class="ph" data-label="{H.escape(b["cat"])}"><img src="../assets/img/{b["img"]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()"></div><span class="small mute">{H.escape(b["cat"])}</span><b>{H.escape(b["title"])}</b></a>' for b in others) + '</div>') if others else ""}
 </div></article>'''
@@ -437,7 +453,7 @@ if __name__ == "__main__":
     for path, (title, desc, body) in ARTICLES.items():
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")
-    (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik, autorisert skadedyrbekjemper med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", author_box("").replace('<a class="small" href="om-kryp.html#kenneth-ervik">Mer om fagansvarlig →</a>', "")) + foot(""), encoding="utf-8")
+    (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
     (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")
     (ROOT / "data" / "episodes.json").write_text(json.dumps([{"n": e["n"], "title": e["title"], "articles": e["articles"]} for e in reversed(episodes()) if e["audio"]], ensure_ascii=False, indent=1), encoding="utf-8")

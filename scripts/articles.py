@@ -696,4 +696,11 @@ for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
         _a["img"], _a["alt"] = _WAIT[_a["img"]]
 
+# Forfatter per artikkel. Kenneth skriver om maur, mus, fukt, møll, treskadedyr og bolig; Trond om resten.
+TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol", "flaggermus-pa-loftet", "hoggorm", "fluer-om-hosten",
+         "brunskogsnegl", "maker-pa-taket", "humler-og-bier-i-veggen", "veggedyr-pa-reise", "veggedyr-hjemme", "kakerlakk", "rotter-i-huset",
+         "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset"}
+for _a in ARTICLES:
+    _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"
+
 REGION_ARTICLES = {r: [a for a in ARTICLES if r in a["regions"]] for r in ["ost", "sor", "vest", "midt", "nord"]}

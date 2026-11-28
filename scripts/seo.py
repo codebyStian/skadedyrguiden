@@ -21,19 +21,29 @@ ORG = {"@type": "Organization", "name": NAME, "url": BASE + "/",
                                           "addressLocality": "Tønsberg", "addressCountry": "NO"}}}
 
 
-AUTHOR_SLUG = "kenneth-ervik"
-PERSON = {"@type": "Person", "name": "Kenneth Ervik", "url": BASE + "/om-kryp.html#" + AUTHOR_SLUG,
-          "jobTitle": "Autorisert skadedyrbekjemper",
-          "description": "Autorisert skadedyrbekjemper siden 2002, sertifisert inneklimaveileder og takstmann med over 25 års erfaring. Forfatter av «Effektiv bekjempelse av maur».",
-          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "credentialCategory": "certification",
-                             "recognizedBy": {"@type": "Organization", "name": o}} for n, o in
-                            (("Autorisert skadedyrbekjemper", "Folkehelseinstituttet"), ("Sertifisert inneklimaveileder", "Teknologisk Institutt (Kiwa)"),
-                             ("Sertifisert takstmann", "Norges Eiendomsakademi"))],
-          "sameAs": ["https://skadedyrbutikken.no/kundeservice/vaare-ansatte"],
-          "knowsAbout": ["Skadedyrbekjempelse", "Inneklima", "Fukt i bygninger", "Bygningstaksering"],
-          "worksFor": {"@type": "Organization", "name": NAME, "url": BASE + "/"}}
-if (SITE / f"assets/img/{AUTHOR_SLUG}.webp").exists():
-    PERSON["image"] = f"{BASE}/assets/img/{AUTHOR_SLUG}-400.webp"
+def _person(slug, name, job, desc, creds, knows):
+    p = {"@type": "Person", "name": name, "url": BASE + "/om-kryp.html#" + slug, "jobTitle": job, "description": desc,
+         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "credentialCategory": "certification",
+                            "recognizedBy": {"@type": "Organization", "name": o}} for n, o in creds],
+         "sameAs": ["https://skadedyrbutikken.no/kundeservice/vaare-ansatte"], "knowsAbout": knows,
+         "worksFor": {"@type": "Organization", "name": NAME, "url": BASE + "/"}}
+    if (SITE / f"assets/img/{slug}.webp").exists():
+        p["image"] = f"{BASE}/assets/img/{slug}-400.webp"
+    return p
+
+
+PERSONS = {
+    "kenneth-ervik": _person("kenneth-ervik", "Kenneth Ervik", "Autorisert skadedyrbekjemper",
+        "Autorisert skadedyrbekjemper siden 2002, sertifisert inneklimaveileder og takstmann med over 25 års erfaring. Forfatter av «Effektiv bekjempelse av maur».",
+        [("Autorisert skadedyrbekjemper", "Folkehelseinstituttet"), ("Sertifisert inneklimaveileder", "Teknologisk Institutt (Kiwa)"),
+         ("Sertifisert takstmann", "Norges Eiendomsakademi")],
+        ["Skadedyrbekjempelse", "Inneklima", "Fukt i bygninger", "Bygningstaksering"]),
+    "trond-evensen": _person("trond-evensen", "Trond Evensen", "Autorisert skadedyrbekjemper",
+        "Autorisert skadedyrbekjemper siden 2002 med over 25 års erfaring. Med på å starte Tønsberg Skadedyrkontroll i 2001 og startet Skadedyrbutikken i 2011.",
+        [("Autorisert skadedyrbekjemper", "Folkehelseinstituttet")],
+        ["Skadedyrbekjempelse", "Gnagere", "Veggedyr", "Insekter"]),
+}
+PERSON = PERSONS["kenneth-ervik"]
 
 
 def url_of(p):
@@ -92,7 +102,7 @@ def main():
             art = {"@context": "https://schema.org", "@type": "Article", "headline": a.get("title", title)[:110], "description": desc,
                    "image": {"@type": "ImageObject", "url": img, "caption": a.get("alt", "")} if a.get("alt") else img,
                    "datePublished": a.get("published", "2026-11-18"), "dateModified": a.get("updated", TODAY), "inLanguage": "nb-NO",
-                   "articleSection": a.get("cat", ""), "author": PERSON, "publisher": ORG, "mainEntityOfPage": u,
+                   "articleSection": a.get("cat", ""), "author": PERSONS.get(a.get("author"), PERSON), "publisher": ORG, "mainEntityOfPage": u,
                    "citation": [x[1] for x in a.get("sources", [])]}
             if a.get("words"): art["wordCount"] = a["words"]
             if a.get("kort"): art["abstract"] = " ".join(a["kort"])
