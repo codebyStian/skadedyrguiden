@@ -6,7 +6,7 @@
    "price": "539.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/revira-avskrekkingsmiddel-mot-jordrotter-og-grevling.png",
    "role": "Forebygg",
-   "why": "Holder grevling unna uønskede områder på tomta."
+   "why": "Luktmiddel for å holde grevling unna uønskede områder på tomta."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/andre-dyr/katt-som-skadedyr/pestfree-pip-skrem-forsvinn-rentokil",
@@ -14,7 +14,7 @@
    "price": "499.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/pestfree-pip-skrem-forsvinn-rentokil.jpg",
    "role": "Skrem bort",
-   "why": "Sensorstyrt enhet som skremmer grevling bort fra eiendommen uten å skade den."
+   "why": "Skremmer grevling bort via sensor med en rekkevidde på opptil ti meter."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/andre-dyr/grevlinger/grevlingfelle-levende-fangsfelle-syningfella",
@@ -22,7 +22,7 @@
    "price": "3299.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30008976_6.jpg",
    "role": "Fang levende",
-   "why": "Levendefangst krever tillatelse fra myndighetene og må ha tilsyn tre ganger daglig."
+   "why": "Krever særskilt tillatelse for levende fangst, og tilsyn minst tre ganger daglig."
   }
  ],
  "art:rotter-i-byen": [
@@ -32,7 +32,7 @@
    "price": "279.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
    "role": "Bekjemp",
-   "why": "Låsbar stasjon med rottefelle som er trygg for barn og kjæledyr utendørs."
+   "why": "Låsbar felleboks som trygt fanger rotter utendørs uten fare for fugler og kjæledyr."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-20-meter-lengde",
@@ -40,7 +40,7 @@
    "price": "1095.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-mot-skadedyr_1.png",
    "role": "Tett",
-   "why": "Rustfritt metallnett til å sikre ventiler og sprekker mot rotter."
+   "why": "Rustfritt metallnett til sikring av ventiler og åpninger mot rotter."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/rentokil-produkter/gnagertett-tetningsmasse-rentokil",
@@ -48,15 +48,7 @@
    "price": "195.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagertett-tetningsmasse-rentokil_3.jpg",
    "role": "Tett",
-   "why": "Giftfri tetningsmasse som hindrer rotter i å trenge gjennom rørgjennomføringer og sprekker."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/tetningsplate-for-gnagere-245mm-x-95mm",
-   "name": "Tetningsplate for gnagere 245mm x 95mm",
-   "price": "329.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x95-mm.jpg",
-   "role": "Tett",
-   "why": "Solid metallrist i aluminium som hindrer rotter adgang gjennom lufteventiler."
+   "why": "Giftfri tetningsmasse som hindrer rotter i å trenge gjennom sprekker og rørgjennomføringer."
   }
  ],
  "art:flatt-langs-kysten": [
@@ -66,7 +58,7 @@
    "price": "84.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009429_1.png",
    "role": "Bekjemp",
-   "why": "Gjør det enkelt å fjerne fastbitt flått raskt og trygt etter turen."
+   "why": "Gjør det enkelt og trygt å fjerne fastbitt flått etter turen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/buksestrammere-gjoer-det-vanskelig-for-blodsugere-2-stk",
@@ -74,41 +66,25 @@
    "price": "89.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/buksestrammere-gjoer-det-vanskelig-for-blodsugere-2-stk.jpg",
    "role": "Forebygg",
-   "why": "Lukker buksebeina slik at flått ikke kryper opp under klærne på tur."
+   "why": "Hindrer flåtten i å krype opp under buksebeina når du ferdes i vegetasjon."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/flaatt-mygg-knott-avvisende-stroemper-lange",
    "name": "Flått / Mygg / Knott avvisende - Strømper - Lange",
    "price": "139.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/flatt-mygg-knott-avvisende-stromper-lange-flatt-knocker.jpg",
-   "role": "Beskytt",
-   "why": "Lange strømper som bidrar til å hindre flått i å krype oppover leggen."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/flaattstopp-frys-fjern-sett-trinol-ticks-off-60-doser",
-   "name": "FlåttStopp Frys & Fjern-sett - Trinol Ticks off - 60 Doser",
-   "price": "285.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/flaattstopp-frys-fjern-sett-trinol-ticks-off-60-doser.Png",
-   "role": "Bekjemp",
-   "why": "Frysespray og verktøy for skånsom fjerning av fastbitt flått fra huden."
+   "role": "Forebygg",
+   "why": "Lange strømper som bidrar til å hindre flått i å krype opp leggen."
   }
  ],
  "art:stokkmaur-eller-skogsmaur": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/pakkeloesninger/maurpakke-bekjempelse-av-stokkmaur-og-sort-jordmaur",
-   "name": "Maurpakke – Bekjempelse av stokkmaur og sort jordmaur",
-   "price": "839.00",
-   "image": "https://skadedyrbutikken.no/Files/Uploads/maurpakke-bekjempelse-stokkmaur-sort-jordmaur.png",
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/advion-ant-outcast-mauraatestasjon",
+   "name": "Advion Ant - Outcast Mauråtestasjon",
+   "price": "379.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Outcast-mauråte-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Komplett pakke med åtestasjoner mot stokkmaur og veiledning for effektiv maurbekjempelse."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/inneklima/sopp-og-raate/woodtox-universal-sopp-og-insektmiddel",
-   "name": "WoodTox universal sopp og insektmiddel",
-   "price": "329.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/universal-insektmiddel-woodtox-5l-3.jpg",
-   "role": "Forebygg",
-   "why": "Insektmiddel for forebyggende behandling av treverk mot råtesopp og treødeleggende insekter."
+   "why": "Dokumentert effektiv åte mauren bærer tilbake til reiret, også virksom mot stokkmaur."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/luftkvalitetsmaaler/fuktmaaler-trotec-bm12-for-treverk-og-byggematerialer",
@@ -116,7 +92,15 @@
    "price": "249.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trotec-bm12-fuktmaaler-i-haand.jpg",
    "role": "Overvåk",
-   "why": "Måler fukt i treverk og byggematerialer for å avdekke fuktskader."
+   "why": "Måler fukt i treverk og vegger for å avdekke fuktskader som tiltrekker stokkmaur."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/effektiv-bekjempelse-av-maur-opplag-4-bok",
+   "name": "Effektiv bekjempelse av maur - opplag 4 - bok",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/bok-effektiv-bekjempelse-av-maur-kenneth-ervik.png",
+   "role": "Forebygg",
+   "why": "Gir grundig veiledning i identifisering og riktige tiltak mot ulike maurarter."
   }
  ],
  "art:husbukk": [
@@ -126,23 +110,15 @@
    "price": "579.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009277_6.jpg",
    "role": "Bekjemp",
-   "why": "Middel utviklet for bekjempelse og impregnering mot husbukk og borebiller i treverk."
+   "why": "Effektivt middel spesielt tilpasset bekjempelse av husbukk og treborende insekter i treverk."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/boracol-15-impregneringsmiddel-5-liter",
-   "name": "Boracol 15 - Impregneringsmiddel - 5 liter",
-   "price": "3590.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/boracol-15-impregnering-5-liter.png",
+   "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/boracol-15-impregneringsmiddel-2-5-liter",
+   "name": "Boracol 15 - Impregneringsmiddel - 2,5 liter",
+   "price": "1949.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/boracol-15-impregnering-2-5-liter.jpg",
    "role": "Forebygg",
-   "why": "Brukes til å forebygge og bekjempe husbukk og biologiske skader i treverk."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/inneklima/luftkvalitetsmaaler/fuktmaaler-trotec-bm12-for-treverk-og-byggematerialer",
-   "name": "Fuktmåler Trotec BM12 - for treverk og byggematerialer",
-   "price": "249.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trotec-bm12-fuktmaaler-i-haand.jpg",
-   "role": "Overvåk",
-   "why": "Måler fuktnivået i treverket for å kontrollere treverkets tilstand og risiko."
+   "why": "Impregneringsmiddel for forebygging og bekjempelse av husbukk i treverk og bjelker."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/sproeytekanne-12-l-gloria-ryggsproeyte",
@@ -150,7 +126,15 @@
    "price": "1525.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gloria-hobby-1200-ryggsproyte-12l-1.jpg",
    "role": "Bekjemp",
-   "why": "Praktisk ryggsprøyte for jevn påføring av behandlingsmiddel på loft og bjelker."
+   "why": "Ryggsprøyte for jevn påføring av behandlingsmidler på bjelkelag og loft."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/vernebriller-pro-uvex-9305-klar",
+   "name": "Vernebriller PRO Uvex 9305 Klar",
+   "price": "149.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vernebriller-uvex-9305-klar.jpg",
+   "role": "Beskytt",
+   "why": "Beskytter øynene mot kjemikaliesprut ved påføring av impregnering mot husbukk."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/engangsdress-3m-4540v",
@@ -158,7 +142,7 @@
    "price": "129.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/engangsdress-3m-4540-vernedress.jpg",
    "role": "Beskytt",
-   "why": "Gir god beskyttelse mot kjemikaliesprut og trestøv under behandlingsarbeidet på loftet."
+   "why": "Vernedress som gir god beskyttelse mot kjemikaliesprut under behandling på loft."
   }
  ],
  "art:vepsebol": [
@@ -168,7 +152,7 @@
    "price": "299.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-vepseskum-mot-vepsebol-600-ml.png",
    "role": "Bekjemp",
-   "why": "Skum tilpasset sanering og utryddelse av veps direkte i vepsebol."
+   "why": "Skum for sanering og utryddelse av veps direkte i vepsebolet."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/fluer/vepsespray-med-turbodyse",
@@ -176,7 +160,7 @@
    "price": "285.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Vepsespray_turbodyse.png",
    "role": "Bekjemp",
-   "why": "Vepsespray med turbodyse som lar deg bekjempe vepsebolet på trygg avstand."
+   "why": "Vepsespray med ekstra lang rekkevidde for behandling av vepsebol på trygg avstand."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veps/vepsefelle-anti-vespo-giftfri",
@@ -184,25 +168,33 @@
    "price": "195.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vepsefelle-anti-vespo-giftfri.jpg",
    "role": "Forebygg",
-   "why": "Giftfri felle som fanger og reduserer plagsom veps rundt uteplassen på sensommeren."
+   "why": "Giftfri felle som holder nærgående veps unna uteplassen på sensommeren."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veps/giftfjerner-aspivenin",
+   "name": "Giftfjerner - Aspivenin",
+   "price": "314.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/giftfjerner-aspivenin-vakuumpumpe.jpg",
+   "role": "Beskytt",
+   "why": "Fjerner gift og lindrer ubehag umiddelbart dersom du blir stukket av veps."
   }
  ],
  "art:fukt-solvkre-skjeggkre": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkrefelle-hvit-med-tellemoenster-3-stk",
+   "name": "Skjeggkrefelle hvit med tellemønster 3 stk",
+   "price": "59.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30008348_6.jpg",
+   "role": "Overvåk",
+   "why": "Limfeller med tellemønster til enkel kartlegging av skjeggkre og sølvkre langs lister."
+  },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/insektmiddel-insektnix-rent-naturprodukt-200-g",
    "name": "Insektmiddel InsektNIX - rent naturprodukt - 200 g",
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektmiddel-insektenix-kiselgur-mot-skjeggkre-solvkre-maur-veggedyr-200g.jpg",
    "role": "Bekjemp",
-   "why": "Rent kiselgur som tørker ut insektene fysisk i sprekker og langs lister."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/hvite-enkle-feller-30-stk-nokas",
-   "name": "Hvite enkle feller 30 stk. NOKAS",
-   "price": "495.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/hvite-limfeller-skjeggkre-nokas-30-stk.png",
-   "role": "Overvåk",
-   "why": "Limfeller til å kartlegge omfanget og se hvor insektene oppholder seg."
+   "why": "Naturlig kiselgur som tørker ut skjeggkre og sølvkre i sprekker."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/soelvkre/soelvkre-kontroll-trippelpakken-kunnskap-toerkepulver-tetting",
@@ -210,7 +202,7 @@
    "price": "693.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/solvkre-kontroll-trippelpakke-bekjempelse-tetting.jpg",
    "role": "Tett",
-   "why": "Kombinerer tørkepulver og fugemasse for å tette sprekker og fjerne gjemmesteder."
+   "why": "Kombinasjon av tørkepulver og fugemasse for mekanisk tetting mot sølvkre."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/bad-og-vaskerom/baderomsvifte-flexit-bodo-prime-hvit",
@@ -218,7 +210,7 @@
    "price": "2190.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/flexit-bodo-prime-baderomsvifte-hvit.jpg",
    "role": "Forebygg",
-   "why": "Gir god ventilasjon og fjerner fuktighet på badet for å forebygge sølvkre."
+   "why": "Baderomsvifte med fuktsensor for effektiv uttørking av fuktige rom."
   }
  ],
  "art:stripet-borebille": [
@@ -228,15 +220,7 @@
    "price": "579.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009277_6.jpg",
    "role": "Bekjemp",
-   "why": "Middel utviklet mot stripet borebille og andre treborende insekter i treverk."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/woodtox-universal-sopp-og-insektmiddel",
-   "name": "WoodTox universal sopp og insektmiddel",
-   "price": "329.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/universal-insektmiddel-woodtox-5l-3.jpg",
-   "role": "Bekjemp",
-   "why": "Universalmiddel til bekjempelse og forebygging av borebilleangrep i treverk."
+   "why": "Middel beregnet for bekjempelse av stripet borebille og andre treborende insekter."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/luftkvalitetsmaaler/fuktmaaler-trotec-bm12-for-treverk-og-byggematerialer",
@@ -244,7 +228,7 @@
    "price": "249.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trotec-bm12-fuktmaaler-i-haand.jpg",
    "role": "Overvåk",
-   "why": "Måler fuktnivået i treverket for å avdekke om borebillene har gode levekår."
+   "why": "Måler fuktigheten i treverket for å kontrollere om borebillene kan overleve."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/baat/luftavfukter-ebac-3850e-med-smartkontroll",
@@ -252,7 +236,7 @@
    "price": "4499.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/avfukter-ebac-3850e-smartkontroll.jpg",
    "role": "Forebygg",
-   "why": "Reduserer fuktigheten innendørs slik at treverket tørker ut og billene dør."
+   "why": "Fjerner fuktighet i kjeller og rom for å tørke ut treverket."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/vernemaske-ffp3v-beskyttelse-mot-partikler-og-aerosoler",
@@ -260,17 +244,17 @@
    "price": "198.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vernemaske-ffp3v-med-utaandingsventil.webp",
    "role": "Beskytt",
-   "why": "Gir nødvendig åndedrettsbeskyttelse mot partikler og sprøytetåke under kjemisk behandling."
+   "why": "Beskytter mot partikler og aerosoler ved påføring av insektsmidler på treverk."
   }
  ],
  "art:mus-pa-garden": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/smart-musefelle-i-plast-4-pk",
-   "name": "SMART Musefelle i plast 4 pk",
-   "price": "139.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/smart-musefelle-plast-dobbel.png",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-pakke-i-metall-5-feller-lokkemiddel",
+   "name": "Musefelle-pakke i metall – 5 feller + lokkemiddel",
+   "price": "310.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-pakke-metall-5-feller-lokkemiddel.jpg",
    "role": "Bekjemp",
-   "why": "Klappfeller som kan settes sammen parvis langs veggene for mer effektiv fangst."
+   "why": "Fem robuste feller med peanøttåte, ideelt for tett plassering der musene ferdes."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-for-levende-fangst",
@@ -278,7 +262,7 @@
    "price": "239.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-for-levende-fangst.jpg",
    "role": "Fang levende",
-   "why": "Flerfangstfelle i galvanisert stål som fanger opptil 30 mus i store driftsbygninger."
+   "why": "Flerfangstfelle som fanger mange mus før tømming i store låver og lager."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnager-metallduk",
@@ -286,7 +270,7 @@
    "price": "939.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-metallduk-5-meter.png",
    "role": "Tett",
-   "why": "Rustfri metallduk for solid tetting av ventiler og sprekker større enn 6 mm."
+   "why": "Solid metallduk i rustfritt stål for å sikre ventiler og åpninger i bygget."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/gnagerstopp-mousestop",
@@ -294,17 +278,17 @@
    "price": "189.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-mousestop.jpg",
    "role": "Tett",
-   "why": "Giftfri tetningsmasse for rørgjennomføringer og sprekker i fôrlager og stabbur."
+   "why": "Effektiv tetningsmasse for rørgjennomføringer og mindre sprekker mus kan trenge gjennom."
   }
  ],
  "art:smagnagerar": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/isola-musebaand-30-36-10-pack",
-   "name": "Isola Musebånd 30/36 - 10 pack",
-   "price": "949.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/isola-museband-30-36-perforert-aluminium.webp",
-   "role": "Forebygg",
-   "why": "Perforert aluminiumsbånd som hindrer mus og smågnagere i å trenge inn bak kledningen."
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/xcluder-mus-og-rottestopper-startkit-3-m",
+   "name": "Xcluder mus- og rottestopper startkit 3 M",
+   "price": "895.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-mus-og-rottestopper-startkit-3-m.png",
+   "role": "Tett",
+   "why": "Giftfri stålullfiber for effektiv tetting av sprekker, hull og rørgjennomføringer."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
@@ -312,15 +296,15 @@
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
    "role": "Tett",
-   "why": "Giftfri og fleksibel tetningsmasse som tetter sprekker og hindrer mus i å trenge inn."
+   "why": "Giftfri, fleksibel tetningsmasse som stopper mus fra å trenge inn i bygningen."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/tetningsplate-for-gnagere-245mm-245mm",
-   "name": "Tetningsplate for gnagere 245mm × 245mm",
-   "price": "585.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x245-montert.png",
-   "role": "Beskytt",
-   "why": "Robust aluminiumsplate som sikrer lufteventiler og rørgjennomføringer mot inntrenging av gnagere."
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
+   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 5 meter lengde",
+   "price": "549.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-anbefalt.png",
+   "role": "Forebygg",
+   "why": "Rustfritt stålnett som sikrer ventiler og sprekker mot inntrenging av mus."
   }
  ],
  "art:hytta-ved-sjoen": [
@@ -330,7 +314,7 @@
    "price": "1378.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/victor-multikill-elektrisk-musefelle-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Elektrisk flerfangstfelle som håndterer flere mus når hytta står tom over tid."
+   "why": "Flerfangstfelle som avliver flere mus, godt egnet for hytter som står tomme."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-pakke-i-metall-5-feller-lokkemiddel",
@@ -338,23 +322,15 @@
    "price": "310.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-pakke-metall-5-feller-lokkemiddel.jpg",
    "role": "Bekjemp",
-   "why": "Tradisjonelle metallfeller med lokkemiddel for plassering to og to langs vegger."
+   "why": "Solide metallfeller med medfølgende lokkemiddel for plassering parvis langs vegger innendørs."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
-   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 5 meter lengde",
-   "price": "549.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-anbefalt.png",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/tetningsplate-for-gnagere-245mm-245mm",
+   "name": "Tetningsplate for gnagere 245mm × 245mm",
+   "price": "585.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x245-montert.png",
    "role": "Tett",
-   "why": "Rustfritt stålnett til sikring av ventiler og sprekker mot gnagere."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
-   "name": "Mus- og rotte STOPP tetningsmasse",
-   "price": "219.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
-   "role": "Tett",
-   "why": "Giftfri tetningsmasse som tetter sprekker og rørgjennomføringer mot mus."
+   "why": "Solid aluminiumsplate for sikring av lufteventiler og åpninger mot gnagere."
   }
  ],
  "art:fjellhytta": [
@@ -364,15 +340,15 @@
    "price": "1378.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/victor-multikill-elektrisk-musefelle-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Elektrisk flerfangstfelle egnet for perioder der hytta står tom over lengre tid."
+   "why": "Elektrisk flerfangstfelle som fungerer godt når hytta står tom mellom besøkene."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefellepakke-rentokil-12-tre-musefeller-gnagertett-fugemasse",
-   "name": "Musefellepakke Rentokil – 12 tre-musefeller + Gnagertett fugemasse",
-   "price": "812.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/musefellepakke-rentokil-12-musefeller-gnagertett-fugemasse.jpg",
-   "role": "Bekjemp",
-   "why": "Pakke med tolv feller til plassering langs vegger, pluss tetningsmasse mot sprekker."
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
+   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 5 meter lengde",
+   "price": "549.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-anbefalt.png",
+   "role": "Forebygg",
+   "why": "Rustfritt stålnett som hindrer mus i å trenge inn gjennom ventiler."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-tetningsmasse-rentokil",
@@ -380,15 +356,15 @@
    "price": "195.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagertett-tetningsmasse-rentokil_3.jpg",
    "role": "Tett",
-   "why": "Giftfri fugemasse for tetting rundt rørgjennomføringer og sprekker større enn seks millimeter."
+   "why": "Giftfri fugemasse til tetting av sprekker og gjennomføringer for rør og kabler."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
-   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 5 meter lengde",
-   "price": "549.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-anbefalt.png",
-   "role": "Tett",
-   "why": "Rustfritt stålnett til sikring av lufteventiler og åpninger i hytteveggen."
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/tetningsplate-for-gnagere-245mm-170mm",
+   "name": "Tetningsplate for gnagere - 245mm × 170mm",
+   "price": "449.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x170-mm.jpg",
+   "role": "Beskytt",
+   "why": "Aluminiumsplate som sikrer utsatte lufteventiler mot at mus gnager seg inn."
   }
  ],
  "art:flaggermus-pa-loftet": [
@@ -398,15 +374,7 @@
    "price": "395.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/Flaggermus_børste_til_tetting.png",
    "role": "Tett",
-   "why": "Miljøvennlig tetting av sprekker under takstein uten å skade flaggermusene."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-10-meter-lengde",
-   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 10 meter lengde",
-   "price": "649.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-mot-skadedyr_4.png",
-   "role": "Forebygg",
-   "why": "Solid stålnett for ventilerende tetting som holder flaggermus ute fra ventiler."
+   "why": "Spesialbørste for skånsom og effektiv tetting av hulrom og overganger."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
@@ -414,7 +382,15 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
    "role": "Tett",
-   "why": "Tetningsmateriale i rustfritt stål som tetter sprekker mot flaggermus."
+   "why": "Rustfritt stål og polyfiber som effektivt tetter sprekker mot flaggermus."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-10-meter-lengde",
+   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 10 meter lengde",
+   "price": "649.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-mot-skadedyr_4.png",
+   "role": "Forebygg",
+   "why": "Solid stålnett for ventilerende sikring av sprekker, ventiler og takkonstruksjoner."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/lagersalg/filtrerende-halvmaske-moldex-2485-ffp2",
@@ -422,26 +398,35 @@
    "price": "119.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009156_6.png",
    "role": "Beskytt",
-   "why": "FFP2-maske som beskytter luftveiene under opprydding og fjerning av tørre ekskrementer."
+   "why": "Beskytter luftveiene ved opprydding og fjerning av flaggermusekskrementer på loftet."
   }
  ],
- "art:hoggorm": [],
+ "art:hoggorm": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/andre-dyr/huggorm/giftfjerner-aspivenin",
+   "name": "Giftfjerner - Aspivenin",
+   "price": "314.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/giftfjerner-aspivenin-vakuumpumpe.jpg",
+   "role": "Beskytt",
+   "why": "Enkel pumpe til umiddelbar bruk ved bitt av huggorm eller stikk."
+  }
+ ],
  "art:fluer-om-hosten": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/insektnett-vindu-130x150-cm",
+   "name": "Insektnett Vindu 130x150 cm",
+   "price": "349.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
+   "role": "Tett",
+   "why": "Finmasket vindusnett som hindrer loftsfluer og gressfluer i å trenge inn."
+  },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/fluer/husflue/flue-fanger-vindu-4-stk-rentokil",
    "name": "Flue fanger - Vindu - 4 stk - Rentokil",
    "price": "129.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fluefanger-til-vindu-rentokil-4-stk.png",
    "role": "Bekjemp",
-   "why": "Giftfri vindusfelle som fanger fluer der de samler seg i vinduskarmen."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/insektnett-vindu-130x150-cm",
-   "name": "Insektnett Vindu 130x150 cm",
-   "price": "349.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
-   "role": "Forebygg",
-   "why": "Finmasket netting som hindrer høstfluer i å trenge inn gjennom åpne vinduer."
+   "why": "Giftfri limfelle til vindusglass der loftsfluer søker mot dagslyset."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/fluer/fruktflue-eddikflue-bananflue/produkter-insekter-flue-fruktflue-eddikflue-bananflue-fruktfluefelle-trinol",
@@ -449,7 +434,7 @@
    "price": "129.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fruktfluefelle-uten-gift-trinol.png",
    "role": "Bekjemp",
-   "why": "Giftfri felle med lokkestoff for effektiv fangst av fruktfluer innendørs."
+   "why": "Giftfri felle med lokkestoff som fanger fruktfluer effektivt på kjøkkenet."
   }
  ],
  "art:klesmoll-og-pelsbille": [
@@ -459,7 +444,7 @@
    "price": "239.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trinol-insect-freeze-500ml-kuldespray.jpg",
    "role": "Bekjemp",
-   "why": "Kuldespray som fryser insekter umiddelbart, egnet for bruk direkte på tekstiler."
+   "why": "Giftfri kuldespray som fryser ned insekter på tekstiler og andre overflater."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/klesmoell/klesmoell-felle-2-pack-silverline",
@@ -467,15 +452,7 @@
    "price": "179.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/klesmollfelle-feromon-silverline-2-pk.jpg",
    "role": "Overvåk",
-   "why": "Giftfri feromonfelle som fanger hannmøll og avdekker angrep i skap og garderober."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/insektnett-vindu-130x150-cm",
-   "name": "Insektnett Vindu 130x150 cm",
-   "price": "349.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
-   "role": "Forebygg",
-   "why": "Hindrer voksne pelsbiller i å fly inn gjennom åpne vinduer om sommeren."
+   "why": "Giftfri feromonfelle som fanger hannmøll og avdekker angrep i klesskapet."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/biller/brun-pelsbille-majorstubillen/limrull-10-meter-universal",
@@ -483,7 +460,15 @@
    "price": "559.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30008511_6.jpg",
    "role": "Overvåk",
-   "why": "Giftfri limrull som fanger og overvåker krypende pelsbiller langs gulvlister."
+   "why": "Giftfri limrull som fanger og overvåker krypende pelsbillelarver langs gulvlister."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/insektnett-vindu-130x150-cm",
+   "name": "Insektnett Vindu 130x150 cm",
+   "price": "349.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
+   "role": "Forebygg",
+   "why": "Hindrer at voksne pelsbiller flyr inn gjennom åpne vinduer på varme sommerdager."
   }
  ],
  "art:brunskogsnegl": [
@@ -493,7 +478,7 @@
    "price": "269.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/30009445_1.jpg",
    "role": "Bekjemp",
-   "why": "Effektivt sneglemiddel med jernfosfat mot brunsnegler i private hager."
+   "why": "Jernfosfat-basert sneglemiddel godkjent for bruk mot brunsnegler i private hager."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/vis-forsikring/andre-dyr/sneglestasjon-bekjempelse-av-mordersnegler-ufostasjon",
@@ -501,15 +486,15 @@
    "price": "289.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sneglefelle-mordersnegl-bekjempelse.png",
    "role": "Bekjemp",
-   "why": "Stasjon for miljøvennlig bekjempelse som reduserer sneglebestanden i hagen."
+   "why": "Sneglestasjon for målrettet utplassering og bekjempelse av mordersnegler i hagen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/andre-dyr/snegler/snegle-felle-non-toxic-pest-stop",
    "name": "Snegle felle - Non-Toxic - Pest-Stop",
    "price": "165.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/Snegle felle - Non-Toxic - Pest-Stop.jpg",
-   "role": "Bekjemp",
-   "why": "Ikke-giftig sneglefelle som er trygg for barn og kjæledyr."
+   "role": "Overvåk",
+   "why": "Ikke-giftig sneglefelle til hagen, trygg for barn og kjæledyr."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/andre-dyr/snegler/snegle-tape-i-kobber-4-meter-rentokil",
@@ -517,15 +502,15 @@
    "price": "79.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/snegle-tape-i-kobber-4-meter-rentokil.jpg",
    "role": "Forebygg",
-   "why": "Kobbertape som sikrer områder mot invasjon av snegler."
+   "why": "Kobbertape danner en barriere som hindrer snegler i å nå plantene."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/andre-dyr/snegler/snegle-sperre-1-5-kg-the-green-way",
    "name": "Snegle sperre - 1,5 KG - The Green Way",
    "price": "149.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/Snegle sperre - 1_5 KG - The Green Way.jpg",
-   "role": "Forebygg",
-   "why": "Kjemikaliefri sperre som beskytter hagen mot skader fra snegler."
+   "role": "Beskytt",
+   "why": "Kjemikaliefri sperre som beskytter hagen og plantene mot skader fra brunsnegl."
   }
  ],
  "art:maker-pa-taket": [
@@ -535,39 +520,31 @@
    "price": "85.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/maakepigg-g4-propoint.png",
    "role": "Forebygg",
-   "why": "Fysisk hinder med metallpigger som hindrer måker i å lande på tak og piper."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/fugler/kraaker/maakepigger-pr-stk-33-cm",
-   "name": "Måkepigger pr. stk 33 cm",
-   "price": "89.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/maakepigger-fuglesikring.png",
-   "role": "Forebygg",
-   "why": "Pigger som hindrer måkene i å slå seg ned og bygge reir."
+   "why": "Fysiske pigger som hindrer måker i å lande og etablere reir på taket."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/fugler/duer/raxbird-spesiallim-til-fuglepigger-300ml",
    "name": "RaxBird - Spesiallim til fuglepigger 300ml",
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxbird-spesiallim-til-fuglepigger-300-ml.webp",
-   "role": "Forebygg",
-   "why": "Spesiallim for rask og varig montering av måkepigger på tak og gesimser."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/fugler/duer/edderkopp-fugleskremmer-180-cm",
-   "name": "Edderkopp fugleskremmer 180 cm",
-   "price": "659.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/edderkopp-fugleskremmer-180-cm.jpg",
    "role": "Beskytt",
-   "why": "Fysiske spiler som gjør det umulig for måker å lande på pipehatter."
+   "why": "Spesiallim for rask og holdbar montering av måkepigger på tak og gesimser."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/fugler/duer/fuglepigger-10-stk-av-25-cm-ryom",
-   "name": "Fuglepigger - 10 stk av 25 cm - Ryom",
-   "price": "419.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fuglepigger-ryom-10-stk-25-cm.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/fugler/duer/edderkopp-fugleskremmer-60-cm",
+   "name": "Edderkopp fugleskremmer - 60 cm",
+   "price": "449.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/edderkopp-fugleskremmer-60-cm.png",
    "role": "Forebygg",
-   "why": "Pakke med fuglepigger for å sikre utsatte takkanter og takutstikk før hekking."
+   "why": "Hindrer måker i å sette seg på pipehatter, ventilasjonshus og takflater."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/fugler/duer/pakke-med-edderkopp-fugleskremmer-180-cm-med-forankringsfot",
+   "name": "Pakke med Edderkopp Fugleskremmer 180 cm med forankringsfot",
+   "price": "1158.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/edderkopp-fugleskremmer-med-forankringsfot.jpg",
+   "role": "Skrem bort",
+   "why": "Bevegelige spiler med fot som holder måker unna flate takområder."
   }
  ],
  "art:humler-og-bier-i-veggen": [
@@ -577,7 +554,7 @@
    "price": "195.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fugemasse-ct1-testvinner.png",
    "role": "Tett",
-   "why": "Tetter sprekker og hull i kledningen så insekter ikke etablerer bol i veggen."
+   "why": "Tetting av sprekker i kledningen hindrer at humler og bier etablerer bol."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
@@ -585,7 +562,7 @@
    "price": "49.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
    "role": "Tett",
-   "why": "Sikrer luftespalter så flyvende insekter ikke kan ta seg inn bak kledningen."
+   "why": "Sikrer luftespalter i veggen mot inntrenging samtidig som luftingen opprettholdes."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veps/biroekerdrakt-med-avtakbar-hette-komfortabel-og-slitesterk-arbeidsjakke-for-biroekter-og-skadedyrkontroll",
@@ -593,7 +570,7 @@
    "price": "1398.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vepsedrakt-birokterjakke-med-hette.png",
    "role": "Beskytt",
-   "why": "Gir god beskyttelse mot stikk ved undersøkelse eller håndtering av bol."
+   "why": "Gir god beskyttelse mot stikk ved inspeksjon eller arbeid nær bolet."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veps/villbie-og-insekts-hotell-laget-av-eiketre",
@@ -601,7 +578,7 @@
    "price": "607.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/villbiehus-hercules-massiv-eik.png",
    "role": "Forebygg",
-   "why": "Gir nyttige villbier et trygt reirsted i hagen fremfor i husveggen."
+   "why": "Gir solitære bier en trygg hekkeplass ute i hagen i stedet for veggen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veps/giftfjerner-aspivenin",
@@ -609,7 +586,7 @@
    "price": "314.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/giftfjerner-aspivenin-vakuumpumpe.jpg",
    "role": "Beskytt",
-   "why": "Praktisk pumpe som trekker ut gift og lindrer reaksjoner etter insektstikk."
+   "why": "Lindrer raskt reaksjoner og ubehag dersom du skulle bli stukket."
   }
  ],
  "art:mus-om-hosten": [
@@ -619,7 +596,7 @@
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
    "role": "Tett",
-   "why": "Giftfri tetningsmasse som hindrer mus i å trenge gjennom rørgjennomføringer og sprekker."
+   "why": "Giftfri tetningsmasse som tetter sprekker og rørgjennomføringer mot mus."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
@@ -627,7 +604,7 @@
    "price": "549.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-anbefalt.png",
    "role": "Tett",
-   "why": "Rustfritt stålnett til sikker tetting av ventiler, overganger og sprekker i fasaden."
+   "why": "Rustfritt stålnett for sikker og luftende tetting av ventiler og sprekker."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/elektronisk-musefelle-rentokil",
@@ -635,83 +612,59 @@
    "price": "399.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/elektronisk-musefelle-rentokil.jpg",
    "role": "Bekjemp",
-   "why": "Elektronisk musefelle som gir rask og human avliving innendørs."
+   "why": "Elektronisk felle som gir rask og human avliving av mus innendørs."
   }
  ],
  "art:veggedyr-pa-reise": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyrfelle-4-ark-5-5-x-30-5-cm-greenline",
+   "name": "Veggedyrfelle - 4 ark - 5,5 x 30.5 cm - GreenLine",
+   "price": "79.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-4-ark-5-5-x-30-5-cm-greenline.jpg",
+   "role": "Bekjemp",
+   "why": "Enkle feller som er trygge å bruke på reisen for å fange veggedyr."
+  },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
    "name": "Veggedyr detektor - 2 stk - Rentokil",
    "price": "199.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
    "role": "Overvåk",
-   "why": "Kompakte detektorer for tidlig oppdagelse av veggedyr på reise eller hjemme."
+   "why": "Detektor for tidlig oppdagelse av veggedyr på reise og i hjemmet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/fangsttape-10m-til-teppe",
+   "name": "Fangsttape 10m til teppe",
+   "price": "495.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fangsttape-bugo-rull-10-m.jpg",
+   "role": "Forebygg",
+   "why": "Tape som hindrer veggedyr fra å klatre opp i sengen etter reisen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/lopper/vannopploeselige-plastsekker-til-aa-putte-i-vaskemaskinen",
    "name": "Vannoppløselige plastsekker til å putte i vaskemaskinen",
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vannopploselige-vaskesekker-rull.jpg",
-   "role": "Forebygg",
-   "why": "Løses opp i vask og hindrer veggedyr fra å spre seg fra reisetøyet."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyrfelle-4-ark-5-5-x-30-5-cm-greenline",
-   "name": "Veggedyrfelle - 4 ark - 5,5 x 30.5 cm - GreenLine",
-   "price": "79.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-4-ark-5-5-x-30-5-cm-greenline.jpg",
-   "role": "Overvåk",
-   "why": "Enkle limfeller for rask overvåking og deteksjon av veggedyr på reisen."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/veggedyr-og-skjeggkre-felle-til-sengebein",
-   "name": "Veggedyr og skjeggkre felle til sengebein",
-   "price": "559.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-til-sengebein-climbup.png",
-   "role": "Forebygg",
-   "why": "Plasseres under sengeben for å fange veggedyr og hindre klatring i sengen."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/madrass-beskytter-veggedyr-90-x-200-x-30-cm",
-   "name": "Madrass beskytter veggedyr - 90 x 200 x 30 cm",
-   "price": "395.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/madrass-beskytter-veggedyr-90-x-200-x-30-cm_1.jpg",
    "role": "Beskytt",
-   "why": "Tett madrassbeskytter som hindrer veggedyr i å etablere seg i sengen."
+   "why": "Løses opp i vaskemaskinen og hindrer spredning av veggedyr fra klær."
   }
  ],
  "sp:mus": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefeller-klappfeller-i-hard-plast-2-stk-rentokil",
-   "name": "Musefeller - Klappfeller i hard plast - 2 stk - Rentokil",
-   "price": "129.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefeller-klappfeller-i-hard-plast-2-stk-rentokil.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/smart-musefelle-i-plast-4-pk",
+   "name": "SMART Musefelle i plast 4 pk",
+   "price": "139.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/smart-musefelle-plast-dobbel.png",
    "role": "Bekjemp",
-   "why": "Klassisk mekanisk klappfelle i hardplast for rask og hygienisk avliving av mus."
+   "why": "Mekanisk klappfelle i plast med stabil utløser for rask avliving av mus."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/elektronisk-musefelle-rentokil",
-   "name": "Elektronisk musefelle - Rentokil",
-   "price": "399.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/elektronisk-musefelle-rentokil.jpg",
-   "role": "Bekjemp",
-   "why": "Elektrisk musefelle for innendørs bruk som gir rask og human avliving."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-for-levende-fangst",
-   "name": "Musefelle for levende fangst",
-   "price": "239.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-for-levende-fangst.jpg",
-   "role": "Fang levende",
-   "why": "Humant alternativ i galvanisert stål som fanger mus levende uten gift."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
-   "name": "Luftespalte beslag 6 cm",
-   "price": "49.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
-   "role": "Tett",
-   "why": "Hindrer mus i å trenge inn gjennom luftespalter og sprekker i fasaden."
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil",
+   "name": "Musefelle i låsbar sikkerhetsboks - 1 stk - Rentokil",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
+   "role": "Beskytt",
+   "why": "Låsbar boks med musefelle som trygt skjermer fellen mot barn og kjæledyr."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/tetteduk-til-mus-og-insekter-10-meter",
@@ -719,7 +672,23 @@
    "price": "995.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetteduk-til-mus-og-insekter-10-meter.jpg",
    "role": "Tett",
-   "why": "Effektiv duk for å tette sprekker, hull og ventiler mot mus."
+   "why": "Duk for å tette sprekker, hull og ventiler mot inntrengende mus."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
+   "name": "Luftespalte beslag 6 cm",
+   "price": "49.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
+   "role": "Forebygg",
+   "why": "Beslag som hindrer mus i å trenge inn gjennom luftespalter i fasaden."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-for-levende-fangst",
+   "name": "Musefelle for levende fangst",
+   "price": "239.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-for-levende-fangst.jpg",
+   "role": "Fang levende",
+   "why": "Felle i galvanisert stål som fanger mus levende helt uten gift."
   }
  ],
  "sp:skogmus": [
@@ -729,15 +698,23 @@
    "price": "425.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-elektrisk-ryom-med-mus.jpg",
    "role": "Bekjemp",
-   "why": "Elektrisk musefelle for innendørs bruk som gir rask og human avliving."
+   "why": "Elektrisk musefelle som gir human avliving langs vegger innendørs."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
-   "name": "Luftespalte beslag 6 cm",
-   "price": "49.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/raxfoam-tetningsskum-mesh-sikringsnett-5-meter-50-mm-bredde",
+   "name": "RaxFoam Tetningsskum + Mesh sikringsnett 5 meter - 50 mm bredde",
+   "price": "928.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxfoam-tetningsskum-mesh-sikringsnett-5m-pakkelosning.jpg",
    "role": "Tett",
-   "why": "Sikrer ventilasjonssprekker i murvegg mot mus samtidig som luftsirkulasjonen opprettholdes."
+   "why": "Gnagersikkert nett og skum for effektiv tetting av sprekker og åpninger."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/sporing-og-overvaaking/sporingspulver-rotter-og-mus-rosa",
+   "name": "Sporingspulver - Rotter Og Mus - Rosa",
+   "price": "1199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sporingspulver-rosa-fluorescerende-mus-rotter.jpg",
+   "role": "Overvåk",
+   "why": "Fluorescerende pulver for å avdekke musens gangveier og innganger med UV-lys."
   }
  ],
  "sp:rotte": [
@@ -747,15 +724,7 @@
    "price": "279.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
    "role": "Bekjemp",
-   "why": "Slagfelle montert i låsbar sikkerhetsboks, trygg for barn, fugler og husdyr."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/lokkemiddel-til-gnagere-30-g-snap-em-peanoett",
-   "name": "Lokkemiddel til gnagere 30 g - Snap Em - Peanøtt",
-   "price": "99.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/snap-em-peanott-lokkemiddel-til-musefelle.jpg",
-   "role": "Bekjemp",
-   "why": "Peanøttbasert lokkemiddel i praktisk sprøyte for å øke fangsteffekten i fellene."
+   "why": "Mekanisk rottefelle i låsbar boks som skjermer barn, fugler og husdyr."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
@@ -763,7 +732,15 @@
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
    "role": "Tett",
-   "why": "Giftfri og fleksibel tetningsmasse som tetter sprekker og åpninger mot gnagere."
+   "why": "Giftfri og vannbestandig tetningsmasse som hindrer rotter i å trenge inn."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/desinfisering-etter-gnagere/haand-og-overflate-antibac-wipes-50-stk-rentokil",
+   "name": "Hånd og overflate antibac wipes - 50 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/haand-og-overflate-antibac-wipes-50-stk-rentokil.jpg",
+   "role": "Beskytt",
+   "why": "Hygieniske våtservietter for rengjøring av hender etter håndtering av feller."
   }
  ],
  "sp:veggedyr": [
@@ -773,15 +750,15 @@
    "price": "395.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/madrass-beskytter-veggedyr-90-x-200-x-30-cm_1.jpg",
    "role": "Beskytt",
-   "why": "Tett madrassbeskytter som hindrer veggedyr i å trenge inn i madrassen."
+   "why": "Tett og vanntett madrassbeskytter som hindrer veggedyr i å trenge inn i madrassen."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/veggedyr-og-skjeggkre-felle-til-sengebein",
-   "name": "Veggedyr og skjeggkre felle til sengebein",
-   "price": "559.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-til-sengebein-climbup.png",
-   "role": "Overvåk",
-   "why": "Plasseres under sengeben for å fange og overvåke veggedyr."
+   "url": "https://skadedyrbutikken.no/produkter/insekter/insektmiddel-insektnix-rent-naturprodukt-200-g",
+   "name": "Insektmiddel InsektNIX - rent naturprodukt - 200 g",
+   "price": "219.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektmiddel-insektenix-kiselgur-mot-skjeggkre-solvkre-maur-veggedyr-200g.jpg",
+   "role": "Bekjemp",
+   "why": "Naturlig kiselgur uten nervegift som tørker ut veggedyr både forebyggende og kurativt."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/lopper/vannopploeselige-plastsekker-til-aa-putte-i-vaskemaskinen",
@@ -789,26 +766,34 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vannopploselige-vaskesekker-rull.jpg",
    "role": "Forebygg",
-   "why": "Vannoppløselige sekker for sikker vask av infisert tøy og sengetøy."
+   "why": "Vannoppløselige sekker for sikker transport og vask av infiserte klær og sengetøy."
   }
  ],
  "sp:svaletege": [],
  "sp:skjeggkre": [
   {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-krypende-insekter-limrull-25-meter",
+   "name": "Skjeggkre - krypende insekter - limrull 25 meter",
+   "price": "939.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30008603_6.jpg",
+   "role": "Bekjemp",
+   "why": "Limrull med to fangstrenner for giftfri massefangst av krypende skjeggkre."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/lokkemiddel/skadedyr-stopp-lokkemiddel-skjeggkre",
+   "name": "Skadedyr Stopp - Lokkemiddel Skjeggkre",
+   "price": "295.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skadedyr-stopp-lokkemiddel-skjeggkre-2.jpg",
+   "role": "Overvåk",
+   "why": "Lokkemiddel som øker fangsten i limfeller, spesielt for nymfer."
+  },
+  {
    "url": "https://skadedyrbutikken.no/produkter/insekter/insektmiddel-insektnix-rent-naturprodukt-200-g",
    "name": "Insektmiddel InsektNIX - rent naturprodukt - 200 g",
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektmiddel-insektenix-kiselgur-mot-skjeggkre-solvkre-maur-veggedyr-200g.jpg",
-   "role": "Bekjemp",
-   "why": "Kiselgurpulver som tørker ut og bekjemper skjeggkre innendørs uten bruk av nervegift."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkrefelle-hvit-med-tellemoenster-3-stk",
-   "name": "Skjeggkrefelle hvit med tellemønster 3 stk",
-   "price": "59.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/30008348_6.jpg",
-   "role": "Overvåk",
-   "why": "Hvit limfelle med tellemønster for kartlegging og overvåking av skjeggkre."
+   "role": "Forebygg",
+   "why": "Naturlig kiselgurpulver uten nervegift til bekjempelse og forebygging av skjeggkre."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/veggedyr-og-skjeggkre-felle-til-sengebein",
@@ -816,7 +801,7 @@
    "price": "559.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-til-sengebein-climbup.png",
    "role": "Beskytt",
-   "why": "Plasseres under sengeben for å hindre skjeggkre i å klatre opp."
+   "why": "Plasseres under sengebein for å hindre skjeggkre i å klatre opp i sengen."
   }
  ],
  "sp:solvkre": [],
@@ -827,7 +812,7 @@
    "price": "299.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-vepseskum-mot-vepsebol-600-ml.png",
    "role": "Bekjemp",
-   "why": "Skum for rask og effektiv sanering direkte i vepsebol."
+   "why": "Skum tilpasset sanering og rask utryddelse av veps i vepsebol."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/fluer/vepsespray-med-turbodyse",
@@ -835,7 +820,7 @@
    "price": "285.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Vepsespray_turbodyse.png",
    "role": "Bekjemp",
-   "why": "Lang rekkevidde som gjør det trygt å bekjempe vepsebol på avstand."
+   "why": "Spray med turbodyse for målrettet bekjempelse av veps på trygg avstand."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veps/vepsefelle-green-protect",
@@ -843,42 +828,50 @@
    "price": "275.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009170_6.jpg",
    "role": "Overvåk",
-   "why": "Giftfri felle med lokkemiddel for overvåking og fangst av veps utendørs."
+   "why": "Giftfri felle med lokkemiddel for å overvåke og fjerne veps utendørs."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/veps/giftfjerner-aspivenin",
-   "name": "Giftfjerner - Aspivenin",
-   "price": "314.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/giftfjerner-aspivenin-vakuumpumpe.jpg",
-   "role": "Beskytt",
-   "why": "Praktisk hjelpemiddel for rask lindring av ubehag etter vepsestikk."
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veps/vepsefelle-anti-vespo-giftfri",
+   "name": "Vepsefelle Anti Vespo - Giftfri",
+   "price": "195.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vepsefelle-anti-vespo-giftfri.jpg",
+   "role": "Forebygg",
+   "why": "Giftfri og gjenbrukbar felle for å redusere veps på terrassen og i hagen."
   }
  ],
  "sp:kjempetreveps": [],
  "sp:stokkmaur": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/pakkeloesninger/maurpakke-bekjempelse-av-stokkmaur-og-sort-jordmaur",
-   "name": "Maurpakke – Bekjempelse av stokkmaur og sort jordmaur",
-   "price": "839.00",
-   "image": "https://skadedyrbutikken.no/Files/Uploads/maurpakke-bekjempelse-stokkmaur-sort-jordmaur.png",
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/advion-ant-outcast-mauraatestasjon",
+   "name": "Advion Ant - Outcast Mauråtestasjon",
+   "price": "379.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Outcast-mauråte-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Komplett pakke mot stokkmaur med veiledende bok og to effektive åtestasjoner."
+   "why": "Gel-åte med dokumentert effekt mot stokkmaur i og rundt boligen."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/outcast-aatepunkt-kit",
+   "name": "Outcast Åtepunkt Kit",
+   "price": "408.00",
+   "image": "https://skadedyrbutikken.no/Files/Uploads/outcast-atepunkt-kit-mauratestasjon-doseringssproyte.jpg",
+   "role": "Bekjemp",
+   "why": "Gjør det enkelt å påføre gel-åte presist der maurene ferdes."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/sopp-og-raate/woodtox-universal-sopp-og-insektmiddel",
    "name": "WoodTox universal sopp og insektmiddel",
    "price": "329.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/universal-insektmiddel-woodtox-5l-3.jpg",
-   "role": "Forebygg",
-   "why": "Behandler og beskytter treverk forebyggende mot råtesopp og treborende insekter."
+   "role": "Beskytt",
+   "why": "Beskytter treverk forebyggende mot insektsangrep og råtesopp."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/maur-aatestasjon-1-stk",
    "name": "Maur åtestasjon - 1 stk",
    "price": "44.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009014_6.jpg",
-   "role": "Beskytt",
-   "why": "Skjermer mauråten mot støv og hindrer uønsket tilgang fra omgivelsene."
+   "role": "Forebygg",
+   "why": "Solid stasjon som skjermer mauråte mot støv og uønsket berøring."
   }
  ],
  "sp:skogsmaur": [],
@@ -889,15 +882,7 @@
    "price": "379.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Outcast-mauråte-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Ferdigfylt åtestasjon med virkestoff som arbeiderne frakter tilbake til maurtuen."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/kvitt-mauraate-i-lokkeboks-fra-protect-home-2-stk",
-   "name": "Kvitt mauråte i lokkeboks fra Protect Home - 2 stk",
-   "price": "116.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-mauraate-lokkeboks-2-stk.png",
-   "role": "Bekjemp",
-   "why": "Enkel åtestasjon til innendørs bruk langs maurstier på kjøkken og oppholdsrom."
+   "why": "Ferdig åtestasjon med gel som maurene frakter tilbake til bolet."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/maur/kvitt-mot-maur-stroemiddel-og-utvanningsmiddel-1-kg",
@@ -905,7 +890,7 @@
    "price": "369.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-mot-maur-mikrogranulat-1-kg.png",
    "role": "Bekjemp",
-   "why": "Strø- og utvanningsmiddel for målrettet bekjempelse av svart jordmaur utendørs."
+   "why": "Fleksibelt strø- og utvanningsmiddel for bekjempelse av svart jordmaur utendørs."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/betong-paa-tube-soudal",
@@ -913,7 +898,7 @@
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudal-repair-express-betong-pa-tube.jpg",
    "role": "Tett",
-   "why": "Tetter sprekker og fuger i mur for å hindre maur i å trenge inn."
+   "why": "Tetter sprekker og fuger i mur for å hindre inntrekk av maur."
   }
  ],
  "sp:melmoll": [
@@ -923,7 +908,7 @@
    "price": "175.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-med-feromon-2-stk-green-way.png",
    "role": "Bekjemp",
-   "why": "Giftfrie feromonfeller for å fange og oppdage melmøll på kjøkkenet."
+   "why": "Giftfrie feromonfeller for å oppdage og fange melmøll på kjøkken og matlager."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfelle-feromon-limplater-10-pk",
@@ -934,12 +919,20 @@
    "why": "Limplater med naturlige feromoner som fanger hannmøll uten kjemikalier."
   },
   {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoell-felle-2-pack-silverline",
+   "name": "Melmøll felle 2 pack Silverline",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Melmøllfelle_02.jpg",
+   "role": "Bekjemp",
+   "why": "Felle med feromoner som fanger melmøll og beskytter matvarer mot angrep."
+  },
+  {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/mel-toerrfuktmoell-limpater-10-stk-holder-3-stk",
    "name": "Mel- Tørrfuktmøll limpater 10 stk + Holder 3 Stk",
    "price": "651.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-pakke-limplater-og-holdere.webp",
    "role": "Overvåk",
-   "why": "Limplater og beholdere med feromoner for overvåking av melmøll."
+   "why": "Limplater og holdere med feromoner som tiltrekker og overvåker melmøll."
   }
  ],
  "sp:kakerlakk": [
@@ -949,7 +942,7 @@
    "price": "269.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kakerlakk-limfelle-hoy-hoy-trap-a-roach.png",
    "role": "Bekjemp",
-   "why": "Kraftig limfelle med lokkemiddel for fangst av kakerlakker innendørs."
+   "why": "Effektiv limfelle med lokkemiddelgranulat for giftfri fangst av kakerlakker innendørs."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakkfelle-pr-30-10-pk",
@@ -957,15 +950,7 @@
    "price": "549.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30008173_6.jpg",
    "role": "Overvåk",
-   "why": "Felle med fire innganger til deteksjon og kartlegging av kakerlakker."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-hjoernedetektor-30-stk-feller",
-   "name": "Skjeggkre hjørnedetektor - 30 stk feller",
-   "price": "989.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-hjornedetektor-trappit-suterra.png",
-   "role": "Forebygg",
-   "why": "Hjørnefeller for tidlig oppdagelse og fangst der kakerlakker ferdes."
+   "why": "Deteksjonsfelle med fire innganger for kartlegging og overvåking av kakerlakkforekomst."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
@@ -973,7 +958,23 @@
    "price": "395.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
    "role": "Overvåk",
-   "why": "Limfelle med stor fangstoverflate for overvåking og fangst av kakerlakker."
+   "why": "Limfelle med stor fangstoverflate for deteksjon og fangst av kakerlakker."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-hjoernedetektor-30-stk-feller",
+   "name": "Skjeggkre hjørnedetektor - 30 stk feller",
+   "price": "989.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-hjornedetektor-trappit-suterra.png",
+   "role": "Overvåk",
+   "why": "Spesialtilpasset for plassering i hjørner der kakerlakker ofte ferdes."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyrfelle-4-ark-5-5-x-30-5-cm-greenline",
+   "name": "Veggedyrfelle - 4 ark - 5,5 x 30.5 cm - GreenLine",
+   "price": "79.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-4-ark-5-5-x-30-5-cm-greenline.jpg",
+   "role": "Forebygg",
+   "why": "Enkel og giftfri limfelle som fanger kakerlakker og hindrer videre spredning."
   }
  ],
  "sp:flatt": [
@@ -983,15 +984,7 @@
    "price": "84.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009429_1.png",
    "role": "Bekjemp",
-   "why": "To forskjellige størrelser for enkel fjerning av løs eller fastbitt flått."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/flaattstopp-frys-fjern-sett-trinol-ticks-off-60-doser",
-   "name": "FlåttStopp Frys & Fjern-sett - Trinol Ticks off - 60 Doser",
-   "price": "285.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/flaattstopp-frys-fjern-sett-trinol-ticks-off-60-doser.Png",
-   "role": "Bekjemp",
-   "why": "Spray og fjerningsverktøy for trygg fjerning av flått på mennesker og dyr."
+   "why": "Gjør det enkelt å fjerne både løs og fastbitt flått."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/moskito-guard-flaatt-og-myggmiddel-75-ml",
@@ -999,7 +992,7 @@
    "price": "169.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mygg-knottmoskito-guard-flaatt-og-myggmiddel-75-ml.jpg",
    "role": "Beskytt",
-   "why": "Middel uten DEET som gir langvarig beskyttelse mot flått for hele familien."
+   "why": "DEET-fritt middel som beskytter mot flått og mygg i naturen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/buksestrammere-gjoer-det-vanskelig-for-blodsugere-2-stk",
@@ -1007,7 +1000,15 @@
    "price": "89.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/buksestrammere-gjoer-det-vanskelig-for-blodsugere-2-stk.jpg",
    "role": "Forebygg",
-   "why": "Sikrer buksebenene slik at flått ikke får fritt leide oppover."
+   "why": "Sikrer buksebena så flått ikke kryper oppover under ferdsel i terrenget."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/flaattstopp-frys-fjern-sett-trinol-ticks-off-60-doser",
+   "name": "FlåttStopp Frys & Fjern-sett - Trinol Ticks off - 60 Doser",
+   "price": "285.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/flaattstopp-frys-fjern-sett-trinol-ticks-off-60-doser.Png",
+   "role": "Bekjemp",
+   "why": "Sett med spray og verktøy for trygg fjerning av flått."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/trinol-myggserviett-ogsaa-mot-flaatt-10-stk",
@@ -1015,7 +1016,7 @@
    "price": "129.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trinol-myggserviett-flattbeskyttelse-10stk.png",
    "role": "Beskytt",
-   "why": "Praktiske engangsservietter med Icaridin som gir god beskyttelse mot flått."
+   "why": "Praktiske engangsservietter med icaridin som gir beskyttelse mot flått og mygg."
   }
  ],
  "reg:ost": [
@@ -1025,7 +1026,7 @@
    "price": "839.00",
    "image": "https://skadedyrbutikken.no/Files/Uploads/maurpakke-bekjempelse-stokkmaur-sort-jordmaur.png",
    "role": "Bekjemp",
-   "why": "Komplett løsning med åtestasjoner for effektiv bekjempelse av stokkmaur i og rundt boligen."
+   "why": "Komplett pakke med åtestasjoner tilpasset effektiv bekjempelse av stokkmaur."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/fluer/husflue/veps-og-flue-felle-med-400-ml-lokkemiddel",
@@ -1033,7 +1034,7 @@
    "price": "359.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veps-og-flue-felle-med-400-ml-lokkemiddel.jpg",
    "role": "Bekjemp",
-   "why": "Effektiv felle med lokkemiddel for kontroll av veps rundt hus og hage."
+   "why": "Enkel felle med lokkemiddel for fangst av veps rundt bolig og hage."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/startpakke-musesikring",
@@ -1041,15 +1042,15 @@
    "price": "1609.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/startpakke-musesikring-raxwool-raxfoam-e-bok.jpg",
    "role": "Tett",
-   "why": "Tetningsskum og stålull som hindrer mus og rotter i å trenge inn."
+   "why": "Spesialskum og stålull for å tette sprekker mot mus og rotter."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
-   "name": "Luftespalte beslag 6 cm",
-   "price": "49.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
-   "role": "Tett",
-   "why": "Hindrer mus, rotter og veps i å trekke inn gjennom sprekker og luftespalter."
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/nokas-limfeller-til-skjeggkre-eske-300-stk",
+   "name": "Nokas limfeller til skjeggkre - eske 300 stk",
+   "price": "3995.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/limfeller-til-skjeggkre-nokas-eske.png",
+   "role": "Overvåk",
+   "why": "Limfeller for kartlegging og fangst av skjeggkre i leiligheter og bygg."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/moskito-guard-flaatt-og-myggmiddel-75-ml",
@@ -1057,7 +1058,7 @@
    "price": "169.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mygg-knottmoskito-guard-flaatt-og-myggmiddel-75-ml.jpg",
    "role": "Beskytt",
-   "why": "Gir trygg og langvarig beskyttelse mot flått for hele familien."
+   "why": "Gir pålitelig og langvarig beskyttelse mot flått uten bruk av DEET."
   }
  ],
  "reg:sor": [
@@ -1067,7 +1068,7 @@
    "price": "269.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/ferramol-sneglemiddel-neudorff-jernfosfat.jpg",
    "role": "Bekjemp",
-   "why": "Effektivt middel med jernfosfat mot brunsnegler i hagen."
+   "why": "Middel med jernfosfat for effektiv kontroll av brunsnegler i hagen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/maur/kvitt-mauraate-i-lokkeboks-fra-protect-home-2-stk",
@@ -1075,23 +1076,7 @@
    "price": "116.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-mauraate-lokkeboks-2-stk.png",
    "role": "Bekjemp",
-   "why": "Lokkeboks med mauråte for enkel og trygg bekjempelse av maur inne."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
-   "name": "Luftespalte beslag 6 cm",
-   "price": "49.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
-   "role": "Tett",
-   "why": "Hindrer mus og veps i å trekke inn i luftespalter og sprekker."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/moskito-guard-flaatt-og-myggmiddel-75-ml",
-   "name": "Moskito Guard - flått og myggmiddel - 75 ml",
-   "price": "169.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mygg-knottmoskito-guard-flaatt-og-myggmiddel-75-ml.jpg",
-   "role": "Beskytt",
-   "why": "Beskytter mot flått ved ferdsel langs kysten og i terrenget."
+   "why": "Lokkeboks med aktiv åte som mauren frakter tilbake til reiret."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/fluer/husflue/veps-og-flue-felle-med-400-ml-lokkemiddel",
@@ -1099,7 +1084,23 @@
    "price": "359.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veps-og-flue-felle-med-400-ml-lokkemiddel.jpg",
    "role": "Bekjemp",
-   "why": "Felle med lokkemiddel for effektiv kontroll av veps rundt uteplassen."
+   "why": "Komplett felle med lokkemiddel for å fange plagsom veps på uteplassen."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
+   "name": "Luftespalte beslag 6 cm",
+   "price": "49.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
+   "role": "Tett",
+   "why": "Hindrer mus og veps i å trenge inn gjennom luftespalter på sjøhytta."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/flaatt/moskito-guard-flaatt-og-myggmiddel-75-ml",
+   "name": "Moskito Guard - flått og myggmiddel - 75 ml",
+   "price": "169.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mygg-knottmoskito-guard-flaatt-og-myggmiddel-75-ml.jpg",
+   "role": "Beskytt",
+   "why": "Beskytter mot flåttbitt ved ferdsel i kystnær vegetasjon og skog."
   }
  ],
  "reg:vest": [
@@ -1109,15 +1110,23 @@
    "price": "1525.00",
    "image": "https://skadedyrbutikken.no/Files/Images/ChatGPT Image 10. mai 2026_ 11_06_44.png",
    "role": "Bekjemp",
-   "why": "UFO sneglestasjoner og Ferramol gir målrettet bekjempelse av brunsnegler i hagen."
+   "why": "Sneglestasjoner med Ferramol for målrettet bekjempelse av brunsnegler i hagen."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/insektmiddel-insektnix-rent-naturprodukt-200-g",
-   "name": "Insektmiddel InsektNIX - rent naturprodukt - 200 g",
-   "price": "219.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektmiddel-insektenix-kiselgur-mot-skjeggkre-solvkre-maur-veggedyr-200g.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/rottefeller/rottefelle-i-metall",
+   "name": "Rottefelle i metall",
+   "price": "65.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-i-metall.png",
    "role": "Bekjemp",
-   "why": "Naturlig kiselgur til kurativ og forebyggende bekjempelse av sølvkre og skjeggkre innendørs."
+   "why": "Robust mekanisk metallfelle for effektiv og giftfri fangst av rotter."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/fugler/maaker/maakepigg-g4-1-stk",
+   "name": "Måkepigg - G4 - 1 stk",
+   "price": "85.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/maakepigg-g4-propoint.png",
+   "role": "Beskytt",
+   "why": "Lange metallpigger som hindrer måker i å lande på tak og gesimser."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnager-metallduk",
@@ -1125,15 +1134,15 @@
    "price": "939.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-metallduk-5-meter.png",
    "role": "Tett",
-   "why": "Vevd metallduk i rustfritt stål for effektiv tetting mot rotter og mus."
+   "why": "Vevd duk i syrefast stål til effektiv tetting mot rotter og mus."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/fugler/maaker/maakepigg-g4-1-stk",
-   "name": "Måkepigg - G4 - 1 stk",
-   "price": "85.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/maakepigg-g4-propoint.png",
-   "role": "Forebygg",
-   "why": "Lange metallpigger som hindrer måker i å lande på tak og gesimser."
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkrefelle-hvit-med-tellemoenster-3-stk",
+   "name": "Skjeggkrefelle hvit med tellemønster 3 stk",
+   "price": "59.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30008348_6.jpg",
+   "role": "Overvåk",
+   "why": "Limfeller med rutemønster for enkel overvåking og fangst av skjeggkre og sølvkre."
   }
  ],
  "reg:midt": [
@@ -1143,15 +1152,7 @@
    "price": "129.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefeller-safe-set-victor-barnesikker-1.jpg",
    "role": "Bekjemp",
-   "why": "Brukervennlig slagfelle med sikker mekanisme for rask fangst av mus i bygninger."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/startpakke-musesikring",
-   "name": "Startpakke Musesikring",
-   "price": "1609.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/startpakke-musesikring-raxwool-raxfoam-e-bok.jpg",
-   "role": "Tett",
-   "why": "Tetningsskum og stålull som hindrer mus og smågnagere i å trenge inn."
+   "why": "Enkel og sikker mekanisk musefelle med integrert åteholder for rask bekjempelse innendørs."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/maur/pakkeloesninger/maurpakke-bekjempelse-av-stokkmaur-og-sort-jordmaur",
@@ -1159,7 +1160,7 @@
    "price": "839.00",
    "image": "https://skadedyrbutikken.no/Files/Uploads/maurpakke-bekjempelse-stokkmaur-sort-jordmaur.png",
    "role": "Bekjemp",
-   "why": "Komplett pakke med åtestasjoner for bekjempelse av stokkmaur i og rundt huset."
+   "why": "Komplett sett med åtestasjoner spesielt tilpasset bekjempelse av stokkmaur i og rundt boligen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/insekts-middel-borebiller-husbukk-protox/1l",
@@ -1167,7 +1168,23 @@
    "price": "579.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30009278_1.jpg",
    "role": "Bekjemp",
-   "why": "Effektivt behandlingsmiddel mot treborende insekter som husbukk i treverk."
+   "why": "Effektivt middel for bekjempelse av treborende insekter som husbukk i utsatt treverk."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/startpakke-musesikring",
+   "name": "Startpakke Musesikring",
+   "price": "1609.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/startpakke-musesikring-raxwool-raxfoam-e-bok.jpg",
+   "role": "Tett",
+   "why": "Komplett pakke med tetningsskum og ull for å tette sprekker mot gnagere."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/isola-musebaand-30-36-10-pack",
+   "name": "Isola Musebånd 30/36 - 10 pack",
+   "price": "949.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/isola-museband-30-36-perforert-aluminium.webp",
+   "role": "Forebygg",
+   "why": "Aluminiumsbånd som hindrer mus og smågnagere i å trenge inn bak kledningen."
   }
  ],
  "reg:nord": [
@@ -1177,7 +1194,7 @@
    "price": "1535.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trinol-musefelle-elektrisk-med-10-fangst-multikill.jpg",
    "role": "Bekjemp",
-   "why": "Elektrisk felle med opptil ti fangster, ideell for museplager på hytta."
+   "why": "Elektrisk felle med kapasitet for ti mus, ypperlig ved museår på hytta."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-pakke-raxwool-tetningsull-og-spesialsaks",
@@ -1185,7 +1202,7 @@
    "price": "833.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagertett-pakke-raxwool-saks.jpg",
    "role": "Tett",
-   "why": "Tetningsull og spesialsaks for å sikre sprekker mot inntrenging av gnagere."
+   "why": "Effektiv pakke med tetningsull og saks for å tette sprekker mot gnagere."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/insektnett-vindu-130x150-cm",
@@ -1193,15 +1210,7 @@
    "price": "349.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
    "role": "Forebygg",
-   "why": "Finmasket vindusnett som effektivt stenger mygg og fluer ute."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/mygg-og-knott/myggfelle-skeetervac-sv35",
-   "name": "Myggfelle Skeetervac SV35",
-   "price": "5276.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/myggfelle-skeetervac-sv35-propan-co2.jpg",
-   "role": "Bekjemp",
-   "why": "Kraftig propandrevet felle for å fange store mengder mygg utendørs."
+   "why": "Holder mygg og fluer ute av hytta når vinduer åpnes for lufting."
   }
  ],
  "tool:tett-huset": [
@@ -1211,7 +1220,7 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
    "role": "Tett",
-   "why": "Rustfri tetningsull som tetter sprekker, hull og rørgjennomføringer mot mus og rotter."
+   "why": "Tetningsull av rustfritt stål og polyfiber som stopper mus og rotter i sprekker."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/raxfoam-tetningsskum-500-ml-bundle-set",
@@ -1219,23 +1228,7 @@
    "price": "795.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxfoam-bundle-set-tetningsskum-mot-gnagere.png",
    "role": "Tett",
-   "why": "Ekspanderende tetningsskum med gnageravvisende tilsetning for tetting av hull og sprekker."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagerlist-raxit-1m-x-20mm-klar-til-bruk",
-   "name": "Gnagerlist Raxit 1M x 20mm Klar-til-bruk",
-   "price": "795.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxit-gnagerlist-klar-til-bruk-20-mm.webp",
-   "role": "Beskytt",
-   "why": "Ferdig tetningslist for dører som hindrer mus og rotter i å passere."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/tetningsplate-for-gnagere-245mm-x-95mm",
-   "name": "Tetningsplate for gnagere 245mm x 95mm",
-   "price": "329.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x95-mm.jpg",
-   "role": "Beskytt",
-   "why": "Aluminiumsplatene dekker ødelagte lufteventiler så mus og rotter stenges ute."
+   "why": "Ekspanderende tetningsskum med gnageravvisende tilsetninger for hull og gjennomføringer."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-10-meter-lengde",
@@ -1243,7 +1236,23 @@
    "price": "649.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-mot-skadedyr_4.png",
    "role": "Forebygg",
-   "why": "Rustfritt stålnett for fleksibel tetting av sprekker, åpninger og ventiler."
+   "why": "Rustfritt stålnett for varig sikring av ventiler og åpninger mot mus og rotter."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagerlist-raxit-1m-x-20mm-klar-til-bruk",
+   "name": "Gnagerlist Raxit 1M x 20mm Klar-til-bruk",
+   "price": "795.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxit-gnagerlist-klar-til-bruk-20-mm.webp",
+   "role": "Beskytt",
+   "why": "Ferdig dørlist med gummilist og aluminiumprofil som effektivt stenger gnagere ute."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/tetningsplate-for-gnagere-245mm-x-95mm",
+   "name": "Tetningsplate for gnagere 245mm x 95mm",
+   "price": "329.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x95-mm.jpg",
+   "role": "Forebygg",
+   "why": "Tetningsrist i aluminium som hindrer gnagere i å trenge gjennom lufteventiler."
   }
  ],
  "tool:fellekalkulator": [
@@ -1253,7 +1262,7 @@
    "price": "129.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefeller-klappfeller-i-hard-plast-2-stk-rentokil.jpg",
    "role": "Bekjemp",
-   "why": "Klassisk klappfelle i hard plast for rask og renslig bekjempelse av mus."
+   "why": "Klassisk mekanisk klappfelle i hardplast for rask og hygienisk avliving av mus."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/rottefeller/rottefelle-quick-snap",
@@ -1261,23 +1270,7 @@
    "price": "89.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-quick-snap-ovenfra.jpg",
    "role": "Bekjemp",
-   "why": "Kraftig og enkel klappfelle for effektiv fangst av rotter uten direkte berøring."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/utvendig-musefeller/aatestasjon-kombinert-med-musefelle-og-rottefelle",
-   "name": "Åtestasjon kombinert med musefelle og rottefelle",
-   "price": "549.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/safe-proff-aatestasjon-med-quick-snap-felle.jpg",
-   "role": "Beskytt",
-   "why": "Sikker stasjon til feller som skjermer barn og kjæledyr mot slagmekanismen."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-for-levende-fangst",
-   "name": "Musefelle for levende fangst",
-   "price": "239.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-for-levende-fangst.jpg",
-   "role": "Fang levende",
-   "why": "Galvanisert burfelle som fanger opptil tretti mus levende uten skade."
+   "why": "Kraftig klappfelle til rotter som er enkel å spenne opp og tømme."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelleboks-med-2-klappfeller-og-alarm",
@@ -1285,7 +1278,23 @@
    "price": "295.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelleboks-med-2-klappfeller-og-alarm.jpg",
    "role": "Overvåk",
-   "why": "Felleboks med to klappfeller og integrert alarm for enkel kontroll på loft og i kjeller."
+   "why": "Lukket boks med to klappfeller og integrert alarm for enkel overvåking."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/utvendig-musefeller/aatestasjon-kombinert-med-musefelle-og-rottefelle",
+   "name": "Åtestasjon kombinert med musefelle og rottefelle",
+   "price": "549.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/safe-proff-aatestasjon-med-quick-snap-felle.jpg",
+   "role": "Beskytt",
+   "why": "Låsbar sikkerhetsstasjon for mekaniske feller, trygg for barn og kjæledyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-for-levende-fangst",
+   "name": "Musefelle for levende fangst",
+   "price": "239.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-for-levende-fangst.jpg",
+   "role": "Fang levende",
+   "why": "Galvanisert felle som fanger mus levende uten bruk av giftstoffer."
   }
  ],
  "hytte:fjell": [
@@ -1295,23 +1304,15 @@
    "price": "1535.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trinol-musefelle-elektrisk-med-10-fangst-multikill.jpg",
    "role": "Bekjemp",
-   "why": "Elektrisk felle som tar opptil ti mus uten tømming mellom hver fangst."
+   "why": "Elektrisk felle som fanger inntil ti mus uten tilsyn mens hytta er tom."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/utvendig-musefeller/mus-og-rottefelle-automatisk-gassdrevet-multikill-komplett",
-   "name": "Mus- og rottefelle - Automatisk gassdrevet - Multikill - Komplett",
-   "price": "2950.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/multikill-sta25-mus-og-rottefelle-automatisk.png",
-   "role": "Bekjemp",
-   "why": "Automatisk gassdrevet felle som tar opptil 25 gnagere mens hytta står tom."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/startpakke-musesikring",
-   "name": "Startpakke Musesikring",
-   "price": "1609.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/startpakke-musesikring-raxwool-raxfoam-e-bok.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-3-m",
+   "name": "Gnagertett - Xcluder mus- og rottestopper 3 M",
+   "price": "749.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-musesperre-rull-mus-og-rotter.png",
    "role": "Tett",
-   "why": "Komplett pakke med gnagersikkert skum og stålull for å tette hull og sprekker."
+   "why": "Tetningsmateriale i rustfritt stål for tetting av sprekker, hull og rørgjennomføringer."
   }
  ],
  "hytte:sjo": [
@@ -1321,49 +1322,65 @@
    "price": "5684.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/multikill-mus-og-rottefelle-4-stk.png",
    "role": "Bekjemp",
-   "why": "Slagfelle med opptil 25 slag per patron uten tilsyn mens hytta står tom."
+   "why": "Trenger ikke tilsyn for hver fangst, ideell når hytta står tom over vinteren."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
    "name": "Luftespalte beslag 6 cm",
    "price": "49.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
+   "role": "Tett",
+   "why": "Hindrer mus, rotter og veps i å krype inn gjennom luftespalter i veggen."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnager-metallduk",
+   "name": "Gnager metallduk",
+   "price": "939.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-metallduk-5-meter.png",
    "role": "Forebygg",
-   "why": "Beslag som hindrer mus, rotter og veps i å trekke inn via luftespalter."
+   "why": "Syrefast rustfri metallduk som gir varig tetting mot gnagere i kystnære strøk."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/klesmoell/permetrin-plus-kvitt",
    "name": "Permetrin Plus - Kvitt",
    "price": "179.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/permetrin-plus-kvitt.jpg",
-   "role": "Beskytt",
-   "why": "Spray med langtidseffekt som bekjemper veps og maur inne og ute på hytta."
+   "role": "Bekjemp",
+   "why": "Insektspray med virkning i opptil seks uker mot maur og veps på hytta."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veps/econex-skadedyrskjold-flue-og-veps-felle",
    "name": "EcoNex SkadedyrSkjold - Flue Og Veps Felle",
    "price": "169.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/econex-skadedyrskjold-flue-og-veps-felle.jpg",
-   "role": "Bekjemp",
-   "why": "Felle som fanger flyvende insekter som veps utendørs uten bruk av kjemikalier."
+   "role": "Forebygg",
+   "why": "Kjemikaliefri felle som fanger veps og fluer utendørs i vår- og sommersesongen."
   }
  ],
  "art:mus-i-veggen": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/sporing-og-overvaaking/sporingspulver-rotter-og-mus-rosa",
+   "name": "Sporingspulver - Rotter Og Mus - Rosa",
+   "price": "1199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sporingspulver-rosa-fluorescerende-mus-rotter.jpg",
+   "role": "Overvåk",
+   "why": "Avslør gnagernes vandringsveier og åpninger med fluorescerende pulver og UV-lys."
+  },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
    "name": "Gnagertett -Xcluder mus- og rottestopper startkit 10 x 100 cm",
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
    "role": "Tett",
-   "why": "Stålullfiber for varig tetting av sprekker og rørgjennomføringer mot mus."
+   "why": "Tetter sprekker og rørgjennomføringer varig med rustfritt stål og polyfiber."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
-   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 5 meter lengde",
-   "price": "549.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-anbefalt.png",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/tetningsplate-for-gnagere-245mm-245mm",
+   "name": "Tetningsplate for gnagere 245mm × 245mm",
+   "price": "585.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x245-montert.png",
    "role": "Tett",
-   "why": "Rustfritt metallnett til sikring av ventiler og åpninger i fasaden."
+   "why": "Robust metallplate for sikker tildekking av lufteventiler mot gnagere."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/betong-paa-tube-soudal",
@@ -1371,7 +1388,7 @@
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudal-repair-express-betong-pa-tube.jpg",
    "role": "Tett",
-   "why": "Tetningsmasse for rask utbedring av sprekker i grunnmur og murfuger."
+   "why": "Krympefri masse på tube for enkel tetting av sprekker og hull i mur."
   }
  ],
  "art:musebaesj": [
@@ -1381,15 +1398,15 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
    "role": "Tett",
-   "why": "Tetningsmateriale som hindrer mus, rotter og flaggermus i å trenge gjennom åpninger."
+   "why": "Tetter sprekker og åpninger effektivt mot både mus, rotter og flaggermus."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/sporing-og-overvaaking/sporingspulver-rotter-og-mus-rosa",
-   "name": "Sporingspulver - Rotter Og Mus - Rosa",
-   "price": "1199.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sporingspulver-rosa-fluorescerende-mus-rotter.jpg",
-   "role": "Overvåk",
-   "why": "Fluorescerende pulver for å avdekke gnagernes faste stier og aktivitet innendørs."
+   "url": "https://skadedyrbutikken.no/produkter/andre-dyr/flaggermus/flaggermus-boerste-til-tetting-4-m-x-10-cm",
+   "name": "Flaggermus børste til tetting - 4 m x 10 cm",
+   "price": "395.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/Flaggermus_børste_til_tetting.png",
+   "role": "Forebygg",
+   "why": "Hindrer flaggermus i å trenge inn i bygningen uten å skade dyret."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/desinfisering-etter-gnagere/haand-og-overflate-antibac-wipes-50-stk-rentokil",
@@ -1397,7 +1414,7 @@
    "price": "199.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/haand-og-overflate-antibac-wipes-50-stk-rentokil.jpg",
    "role": "Beskytt",
-   "why": "Hygieniske våtservietter til desinfisering og rengjøring etter håndtering av ekskrementer og feller."
+   "why": "Hygieniske våtservietter for trygg rengjøring etter håndtering av ekskrementer og feller."
   }
  ],
  "art:rengjoring-etter-mus": [
@@ -1407,23 +1424,23 @@
    "price": "79.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/munnbind-filtrerende-moldex-ffp2.jpg",
    "role": "Beskytt",
-   "why": "FFP2-halvmaske som beskytter mot innånding av støv fra inntørket museavføring."
+   "why": "Filtrerende FFP2-maske beskytter luftveiene mot smittefarlig svevestøv under rengjøring."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/lagersalg/nitrilhansker-granberg/strl-10",
-   "name": "Nitrilhansker - Granberg Str 10",
+   "url": "https://skadedyrbutikken.no/produkter/inneklima/sopp-og-raate/nitrilhansker-granberg",
+   "name": "Nitrilhansker - Granberg",
    "price": "54.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/arbeidshansker-nitril-granberg.png",
    "role": "Beskytt",
-   "why": "Beskytter hendene mot smitte ved håndtering av museekskrementer og rengjøring."
+   "why": "Beskytter hendene mot smitte ved håndtering av museavføring og vask."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/desinfisering-etter-gnagere/desinfeksjons-tabletter-virkon-50-stk-x-5-gram",
    "name": "Desinfeksjons tabletter - Virkon - 50 Stk x 5 gram",
    "price": "995.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/virkon-desinfisering-etter-gnagere.png",
-   "role": "Beskytt",
-   "why": "Desinfiserer overflater effektivt mot virus og bakterier etter gnagerbesøk."
+   "role": "Forebygg",
+   "why": "Effektiv desinfisering som nøytraliserer virus og bakterier på vaskede overflater."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/desinfisering-etter-gnagere/haand-og-overflate-antibac-wipes-50-stk-rentokil",
@@ -1431,7 +1448,7 @@
    "price": "199.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/haand-og-overflate-antibac-wipes-50-stk-rentokil.jpg",
    "role": "Beskytt",
-   "why": "Våtservietter for hygienisk rengjøring og desinfisering av hender og flater."
+   "why": "Hygieniske våtservietter til rask rengjøring av hender og flater."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
@@ -1439,7 +1456,7 @@
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
    "role": "Tett",
-   "why": "Giftfri tetningsmasse som hindrer nye mus i å komme seg inn."
+   "why": "Giftfri tetningsmasse som hindrer nye mus i å komme inn i bygget."
   }
  ],
  "art:hvem-betaler-for-skadedyr": [
@@ -1449,7 +1466,7 @@
    "price": "425.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-elektrisk-ryom-med-mus.jpg",
    "role": "Bekjemp",
-   "why": "Elektrisk felle for rask og human bekjempelse av mus innendørs i boligen."
+   "why": "Elektrisk felle for rask og human bekjempelse av mus innendørs."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
@@ -1457,7 +1474,7 @@
    "price": "199.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
    "role": "Overvåk",
-   "why": "Enkel felle for tidlig avdekking og dokumentasjon av veggedyr i leiligheten."
+   "why": "Detektor for tidlig påvisning og kartlegging av veggedyr i boligen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/xcluder-mus-og-rottestopper-startkit-3-m",
@@ -1465,25 +1482,25 @@
    "price": "895.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-mus-og-rottestopper-startkit-3-m.png",
    "role": "Tett",
-   "why": "Tetningsmateriale for å tette rørgjennomføringer og sprekker der gnagere tar seg inn."
+   "why": "Tetter sprekker og rørgjennomføringer for å hindre at gnagere trenger inn."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-tetningsmasse-rentokil",
-   "name": "Gnagertett - tetningsmasse - Rentokil",
-   "price": "195.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagertett-tetningsmasse-rentokil_3.jpg",
-   "role": "Tett",
-   "why": "Giftfri fugemasse til tetting av sprekker og hull mot mus og rotter."
+   "url": "https://skadedyrbutikken.no/produkter/insekter/insektmiddel-insektnix-rent-naturprodukt-200-g",
+   "name": "Insektmiddel InsektNIX - rent naturprodukt - 200 g",
+   "price": "219.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektmiddel-insektenix-kiselgur-mot-skjeggkre-solvkre-maur-veggedyr-200g.jpg",
+   "role": "Bekjemp",
+   "why": "Giftfritt kiselgurpulver som bekjemper maur, veggedyr og andre krypende insekter."
   }
  ],
  "art:for-du-ringer-skadedyrfirma": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkrefelle-hvit-med-tellemoenster-3-stk",
-   "name": "Skjeggkrefelle hvit med tellemønster 3 stk",
-   "price": "59.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/30008348_6.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/hvite-enkle-feller-30-stk-nokas",
+   "name": "Hvite enkle feller 30 stk. NOKAS",
+   "price": "495.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/hvite-limfeller-skjeggkre-nokas-30-stk.png",
    "role": "Overvåk",
-   "why": "Enkle limfeller for å fange, telle og identifisere krypende insekter i boligen."
+   "why": "Rimelige limfeller for kartlegging og artsbestemmelse av krypende insekter i boligen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
@@ -1491,15 +1508,15 @@
    "price": "199.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
    "role": "Overvåk",
-   "why": "Gir tidlig varsling og bekrefter mistanke om veggedyr før tiltak iverksettes."
+   "why": "Feller for tidlig oppdagelse og bekreftelse ved mistanke om veggedyr."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakker/kakerlakk-limfelle-med-lokkemiddel-3-pk",
-   "name": "Kakerlakk limfelle  med lokkemiddel 3 pk",
-   "price": "240.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kakerlakk-limfelle-lokkemiddel-6-feller.png",
-   "role": "Overvåk",
-   "why": "Feller med lokkemiddel for å bekrefte mistanke og kartlegge omfang av kakerlakker."
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veps/vepse-skum-300-ml-rentokil",
+   "name": "Vepse skum - 300 ml - Rentokil",
+   "price": "279.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vepseskum-mot-vepsebol-rentokil-300-ml.png",
+   "role": "Bekjemp",
+   "why": "Effektivt skum for fjerning av fritthengende vepsebol på egen hånd."
   }
  ],
  "art:skadedyr-barn-og-kjaeledyr": [
@@ -1509,7 +1526,7 @@
    "price": "179.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
    "role": "Bekjemp",
-   "why": "Klappfelle i låsbar boks som hindrer at barn og husdyr kommer til."
+   "why": "Låsbar sikkerhetsboks som beskytter nysgjerrige barnefingre og kjæledyrpoter mot fellen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-sikker-for-barn-og-husdyr",
@@ -1517,7 +1534,7 @@
    "price": "99.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-sikker-for-barn-og-husdyr.png",
    "role": "Bekjemp",
-   "why": "Felle konstruert slik at den ikke utløses av barnefingre eller kjæledyrpoter."
+   "why": "Konstruert slik at den kun utløses når musen løfter på lokket."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-for-levende-fangst",
@@ -1525,7 +1542,7 @@
    "price": "239.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-for-levende-fangst.jpg",
    "role": "Fang levende",
-   "why": "Levendefelle i metall som fanger mus uten fare for slagskader på husdyr."
+   "why": "Fanger mus levende uten bruk av gift eller slag, helt trygt for husdyr."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/advion-ant-outcast-mauraatestasjon",
@@ -1533,25 +1550,33 @@
    "price": "379.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Outcast-mauråte-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Lukket åtestasjon mot maur som holder middelet utilgjengelig for barn og kjæledyr."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/insektmiddel-insektnix-rent-naturprodukt-200-g",
-   "name": "Insektmiddel InsektNIX - rent naturprodukt - 200 g",
-   "price": "219.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektmiddel-insektenix-kiselgur-mot-skjeggkre-solvkre-maur-veggedyr-200g.jpg",
-   "role": "Forebygg",
-   "why": "Naturlig kiselgur uten kjemiske nervegifter for trygg bekjempelse av krypende insekter innendørs."
+   "why": "Lukket åtestasjon mot maur som hindrer direkte kontakt for barn og kjæledyr."
   }
  ],
  "art:skadedyr-ved-boligkjop": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/woodtox-universal-sopp-og-insektmiddel",
+   "name": "WoodTox universal sopp og insektmiddel",
+   "price": "329.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/universal-insektmiddel-woodtox-5l-3.jpg",
+   "role": "Bekjemp",
+   "why": "Beskytter og bekjemper treborende insekter som stripet borebille og husbukk i treverk."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/soelvkre/superkonsentrat-mot-maur-kvitt-q",
+   "name": "Superkonsentrat mot maur - Kvitt Q",
+   "price": "139.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-q-superkonsentrat-mauraate-tube.jpg",
+   "role": "Bekjemp",
+   "why": "Effektiv mauråte som kan bekjempe maurarter, inkludert stokkmaur i bjelker og vegger."
+  },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-tetningsmasse-rentokil",
    "name": "Gnagertett - tetningsmasse - Rentokil",
    "price": "195.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagertett-tetningsmasse-rentokil_3.jpg",
    "role": "Tett",
-   "why": "Giftfri fugemasse som tetter sprekker og hindrer mus og rotter i å trenge inn."
+   "why": "Giftfri fugemasse som tetter sprekker og hindrer gnagere i å trenge inn."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkrefelle-hvit-med-tellemoenster-3-stk",
@@ -1559,41 +1584,25 @@
    "price": "59.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30008348_6.jpg",
    "role": "Overvåk",
-   "why": "Limfelle med tellemønster for kartlegging og påvisning av skjeggkre og sølvkre."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/biller/borebille-mit/woodtox-universal-sopp-og-insektmiddel",
-   "name": "WoodTox universal sopp og insektmiddel",
-   "price": "329.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/universal-insektmiddel-woodtox-5l-3.jpg",
-   "role": "Forebygg",
-   "why": "Behandling mot råtesopp og treborende insekter som stripet borebille og husbukk."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/garasje-kjelleravfukter-dh1-opptil-40-kvm",
-   "name": "Garasje - kjelleravfukter DH1 - opptil 40 kvm",
-   "price": "15990.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/avfukter-dh1-garasje-og-kjeller.png",
-   "role": "Forebygg",
-   "why": "Fjerner fukt i kjeller og krypkjeller der fuktkjære insekter og sopp trives."
+   "why": "Limfeller med tellemønster for enkel kartlegging av skjeggkre og sølvkre."
   }
  ],
  "art:veggedyr-hjemme": [
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/veggedyr-og-skjeggkre-felle-til-sengebein",
-   "name": "Veggedyr og skjeggkre felle til sengebein",
-   "price": "559.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-til-sengebein-climbup.png",
-   "role": "Overvåk",
-   "why": "Plasseres under sengeben for å avdekke aktivitet og hindre veggedyr."
-  },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/madrass-beskytter-veggedyr-90-x-200-x-30-cm",
    "name": "Madrass beskytter veggedyr - 90 x 200 x 30 cm",
    "price": "395.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/madrass-beskytter-veggedyr-90-x-200-x-30-cm_1.jpg",
    "role": "Beskytt",
-   "why": "Tett madrassbeskytter som kapsler inn veggedyr og beskytter sengen."
+   "why": "Tett beskytter som kapsler inn og skjermer madrassen mot veggedyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/veggedyr-og-skjeggkre-felle-til-sengebein",
+   "name": "Veggedyr og skjeggkre felle til sengebein",
+   "price": "559.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyrfelle-til-sengebein-climbup.png",
+   "role": "Overvåk",
+   "why": "Plasseres under sengeben for å avdekke dyr og hindre klatring opp i sengen."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/lopper/vannopploeselige-plastsekker-til-aa-putte-i-vaskemaskinen",
@@ -1601,15 +1610,15 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vannopploselige-vaskesekker-rull.jpg",
    "role": "Forebygg",
-   "why": "Hindrer spredning av veggedyr ved transport og vask av tekstiler."
+   "why": "Hindrer spredning i boligen når infiserte klær og sengetøy fraktes til vaskemaskinen."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/insektmiddel-insektnix-rent-naturprodukt-200-g",
-   "name": "Insektmiddel InsektNIX - rent naturprodukt - 200 g",
-   "price": "219.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektmiddel-insektenix-kiselgur-mot-skjeggkre-solvkre-maur-veggedyr-200g.jpg",
-   "role": "Bekjemp",
-   "why": "Naturlig kiselgur som tørker ut veggedyr mekanisk uten nervegift."
+   "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/veggedyr-detektor-2-stk-rentokil",
+   "name": "Veggedyr detektor - 2 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/veggedyr-detektor-2-stk-rentokil_1.jpg",
+   "role": "Overvåk",
+   "why": "Feller for tidlig deteksjon og kartlegging av veggedyr i soverommet."
   }
  ],
  "art:kakerlakk": [
@@ -1619,7 +1628,7 @@
    "price": "269.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kakerlakk-limfelle-hoy-hoy-trap-a-roach.png",
    "role": "Bekjemp",
-   "why": "Effektiv limfelle med lokkemiddel til fangst og bekjempelse av kakerlakker innendørs."
+   "why": "Giftfri limfelle med lokkemiddel som fanger kakerlakker på kjøkken og bad."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakkfelle-pr-30-10-pk",
@@ -1627,33 +1636,25 @@
    "price": "549.00",
    "image": "https://skadedyrbutikken.no/Files/Images/30008173_6.jpg",
    "role": "Overvåk",
-   "why": "Felle med fire innganger for deteksjon og kartlegging av kakerlakker."
+   "why": "Deteksjonsfelle med fire innganger for å kartlegge kakerlakker og spore omfanget."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-og-kakerlakk-detektor-10-pk",
-   "name": "Skjeggkre og kakerlakk detektor 10 pk",
-   "price": "395.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-og-kakerlakkfelle-trappit-suterra.png",
+   "url": "https://skadedyrbutikken.no/produkter/insekter/skjeggkre/feller-og-limruller/skjeggkre-hjoernedetektor-30-stk-feller",
+   "name": "Skjeggkre hjørnedetektor - 30 stk feller",
+   "price": "989.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/skjeggkre-hjornedetektor-trappit-suterra.png",
    "role": "Overvåk",
-   "why": "Limfeller med stor overflate for kartlegging og overvåking av kakerlakker."
+   "why": "Spesialtilpasset for plassering i hjørner for å avdekke kakerlakker langs gulvlister."
   }
  ],
  "art:melmoll-i-kjokkenskapet": [
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfelle-feromon-limplater-10-pk",
-   "name": "Melmøllfelle - feromon limplater 10 pk",
-   "price": "439.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-feromon-limplater-10-pk.png",
-   "role": "Bekjemp",
-   "why": "Feromonplater som tiltrekker og fanger voksne melmøll effektivt uten kjemikalier."
-  },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoell-felle-2-pack-silverline",
    "name": "Melmøll felle 2 pack Silverline",
    "price": "179.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Melmøllfelle_02.jpg",
    "role": "Bekjemp",
-   "why": "Diskrete feller som fanger hannmøll med feromoner for trygg bruk nær mat."
+   "why": "Giftfri felle som tiltrekker og fanger melmøll ved hjelp av naturlige feromoner."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfeller-2-stk-a-green-way",
@@ -1661,7 +1662,15 @@
    "price": "175.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-med-feromon-2-stk-green-way.png",
    "role": "Overvåk",
-   "why": "Giftfrie feromonfeller som viser om det fortsatt klekker voksne melmøll i skapet."
+   "why": "Diskrete, giftfrie feller for å avdekke om det fortsatt finnes aktive møll."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfelle-feromon-limplater-10-pk",
+   "name": "Melmøllfelle - feromon limplater 10 pk",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-feromon-limplater-10-pk.png",
+   "role": "Bekjemp",
+   "why": "Feromonlimplater for langvarig og giftfri fangst av melmøll uten kjemikalier."
   }
  ],
  "art:maur-pa-kjokkenet": [
@@ -1671,7 +1680,7 @@
    "price": "116.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kvitt-mauraate-lokkeboks-2-stk.png",
    "role": "Bekjemp",
-   "why": "Ferdig lokkeboks med mauråte, trygg og enkel å plassere på kjøkkenet."
+   "why": "Ferdig åtestasjon med imidakloprid tilpasset bruk på kjøkken og oppholdsrom."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/advion-ant-outcast-mauraatestasjon",
@@ -1679,15 +1688,7 @@
    "price": "379.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Outcast-mauråte-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Åtestasjon med lokkegel som maurene bringer med seg tilbake til reiret."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/maur-aatestasjon-1-stk",
-   "name": "Maur åtestasjon - 1 stk",
-   "price": "44.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/30009014_6.jpg",
-   "role": "Beskytt",
-   "why": "Beskytter åten mot støv og hindrer uønsket tilgang for barn og husdyr."
+   "why": "Åtestasjon med gel-åte som maurene bærer med seg tilbake til reiret."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/betong-paa-tube-soudal",
@@ -1695,7 +1696,23 @@
    "price": "219.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudal-repair-express-betong-pa-tube.jpg",
    "role": "Tett",
-   "why": "Tetter sprekker og fuger i mur så mauren ikke finner veien inn."
+   "why": "Tetter sprekker og hulrom i mur for å hindre maur i å trenge inn."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/svart-jordmaur/maur-aatestasjon-1-stk",
+   "name": "Maur åtestasjon - 1 stk",
+   "price": "44.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30009014_6.jpg",
+   "role": "Beskytt",
+   "why": "Skjermer åten mot støv og hindrer uønsket berøring fra barn og kjæledyr."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/maur/faraomaur/aatemerke-til-forgiftet-aate",
+   "name": "Åtemerke til forgiftet åte",
+   "price": "29.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/30008366_6.jpg",
+   "role": "Overvåk",
+   "why": "Merker avleggingssteder for å holde full oversikt over utlagt åte."
   }
  ],
  "art:rotter-i-huset": [
@@ -1705,41 +1722,41 @@
    "price": "279.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rottefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
    "role": "Bekjemp",
-   "why": "Klassisk rottefelle i låsbar boks som skjermer barn, fugler og husdyr."
+   "why": "Låsbar fellekasse som trygt fanger rotter ute i hagen og innendørs."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-10-meter-lengde",
-   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 10 meter lengde",
-   "price": "649.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-mot-skadedyr_4.png",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/raxwool-pro-3m-x-10-cm",
+   "name": "Raxwool PRO 3M x 10 cm",
+   "price": "829.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxwool-pro-tetningsull-pro-versjon.webp",
    "role": "Tett",
-   "why": "Rustfritt metallnett til å tette ventiler, åpninger og sprekker i fasaden."
+   "why": "Stålforsterket tetningsull som hindrer rotter i å gnage seg gjennom åpninger."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/hus-og-hage/renhold-fasade-og-sluk/betong-paa-tube-soudal",
-   "name": "Betong på tube - Soudal",
-   "price": "219.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudal-repair-express-betong-pa-tube.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/tetningsplate-for-gnagere-245mm-x-95mm",
+   "name": "Tetningsplate for gnagere 245mm x 95mm",
+   "price": "329.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/tetningsplate-for-gnagere-245x95-mm.jpg",
    "role": "Tett",
-   "why": "Ferdigbetong på tube for å tette sprekker og rørgjennomføringer i mur."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagerlist-raxit-1m-x-20mm-klar-til-bruk",
-   "name": "Gnagerlist Raxit 1M x 20mm Klar-til-bruk",
-   "price": "795.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxit-gnagerlist-klar-til-bruk-20-mm.webp",
-   "role": "Tett",
-   "why": "Stålforsterket list for montering nederst på dører for å hindre inntrenging."
+   "why": "Aluminiumrist som sikrer ventilasjonsåpninger mot at rotter gnager seg inn."
   }
  ],
  "art:internkontroll-skadedyr": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/gnagerstopp-mousestop",
-   "name": "GnagerStopp `Mousestop`",
-   "price": "189.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-mousestop.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/insekter/trinol-insect-freeze-500-ml-kuldespray-mot-insekter",
+   "name": "Trinol Insect Freeze - 500 ml kuldespray mot insekter",
+   "price": "239.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/trinol-insect-freeze-500ml-kuldespray.jpg",
+   "role": "Bekjemp",
+   "why": "Giftfri kuldespray for umiddelbar bekjempelse av insekter på matnære flater."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/rentokil-produkter/gnagertett-tetningsmasse-rentokil",
+   "name": "Gnagertett - tetningsmasse - Rentokil",
+   "price": "195.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagertett-tetningsmasse-rentokil_3.jpg",
    "role": "Tett",
-   "why": "Tetter rørgjennomføringer og sprekker så gnagere og insekter ikke slipper inn."
+   "why": "Giftfri tetningsmasse som tetter rørganger og sprekker mot mus og rotter."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/edderkopper/insektnett-vindu-130x150-cm",
@@ -1747,7 +1764,7 @@
    "price": "349.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
    "role": "Forebygg",
-   "why": "Holder insekter ute fra kjøkkenet når vinduer må stå åpne for ventilasjon."
+   "why": "Holder flyvende insekter ute når kjøkkenvinduer må åpnes for lufting."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfelle-feromon-limplater-10-pk",
@@ -1755,15 +1772,7 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-feromon-limplater-10-pk.png",
    "role": "Overvåk",
-   "why": "Feromonfelle for tidlig oppdagelse og fangst av melmøll på tørrvarelageret."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/insekter/kakerlakker/kakerlakk-limfelle-med-lokkemiddel-3-pk",
-   "name": "Kakerlakk limfelle  med lokkemiddel 3 pk",
-   "price": "240.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/kakerlakk-limfelle-lokkemiddel-6-feller.png",
-   "role": "Overvåk",
-   "why": "Limfelle med lokkemiddel for dokumentert overvåking og påvisning av kakerlakker."
+   "why": "Giftfrie feromonlimplater for overvåking og fangst av melmøll på tørrvarelager."
   }
  ],
  "art:manedens-skadedyr-desember": [
@@ -1773,7 +1782,7 @@
    "price": "137.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/swirr-mauraate-trinol-gele-25-ml.jpg",
    "role": "Bekjemp",
-   "why": "Geléåte for bekjempelse av maurstier innendørs der mauren ferdes."
+   "why": "Geléåte for målrettet bekjempelse av maur innendørs der de ferdes."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/moell/melsmalmott/melmoellfeller-2-stk-a-green-way",
@@ -1781,7 +1790,7 @@
    "price": "175.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/melmollfelle-med-feromon-2-stk-green-way.png",
    "role": "Overvåk",
-   "why": "Giftfrie feromonfeller for å oppdage og fange melmøll i matvarer."
+   "why": "Giftfri feromonfelle for å oppdage og fange melmøll i matskap."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-elektrisk-multikill-victor",
@@ -1789,15 +1798,15 @@
    "price": "1378.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/victor-multikill-elektrisk-musefelle-anbefalt.png",
    "role": "Bekjemp",
-   "why": "Elektrisk flerfangstfelle som egner seg godt til hytta når du er borte."
+   "why": "Elektrisk flerfangstfelle som fanger flere mus mens hytta står tom."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/mus-og-rotte-stopp-tetningsmasse",
-   "name": "Mus- og rotte STOPP tetningsmasse",
-   "price": "219.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-3-m",
+   "name": "Gnagertett - Xcluder mus- og rottestopper 3 M",
+   "price": "749.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-musesperre-rull-mus-og-rotter.png",
    "role": "Tett",
-   "why": "Giftfri tetningsmasse som hindrer mus i å trenge gjennom sprekker og åpninger."
+   "why": "Stålullfiber til tetting av sprekker og hull for å stenge mus ute."
   }
  ],
  "art:edderkopper-i-huset": [
@@ -1807,7 +1816,7 @@
    "price": "349.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektnett-til-vindu-130x150-silverline.jpg",
    "role": "Tett",
-   "why": "Hindrer husedderkopper i å komme inn gjennom åpne kveldsvinduer."
+   "why": "Hindrer store husedderkopper i å ta seg inn gjennom åpne vinduer om kvelden."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/baat/luftavfukter-ebac-3850e-med-smartkontroll",
@@ -1815,7 +1824,15 @@
    "price": "4499.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/avfukter-ebac-3850e-smartkontroll.jpg",
    "role": "Forebygg",
-   "why": "Senker luftfuktigheten i kjelleren og reduserer mattilgangen fra andre småkryp."
+   "why": "Fjerner fukt i kjelleren for å redusere mengden småkryp som edderkopper spiser."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/krypgrunnsavfukter-dh6-pro-opptil-250-kvm",
+   "name": "Krypgrunnsavfukter DH6 PRO - opptil 250 kvm",
+   "price": "26995.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Kjelleravfukter-DH6.png",
+   "role": "Forebygg",
+   "why": "Holder krypkjeller og råkjeller tørr for å fjerne matkilder som tiltrekker edderkopper."
   }
  ],
  "art:tusenbein-og-skrukketroll": [
@@ -1825,7 +1842,7 @@
    "price": "4499.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/avfukter-ebac-3850e-smartkontroll.jpg",
    "role": "Forebygg",
-   "why": "Effektiv luftavfukter som fjerner overflødig fukt i kjelleren så krypene ikke trives."
+   "why": "Reduserer fuktigheten i kjelleren slik at dyrene ikke trives innendørs."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/avfukter-ecoair-dd3-slimline",
@@ -1833,15 +1850,7 @@
    "price": "2959.00",
    "image": "https://skadedyrbutikken.no/Files/Images/ecoair-dd3-slimline-avfukter-3.webp",
    "role": "Forebygg",
-   "why": "Kompakt sorpsjonsavfukter som holder rå kjellere tørre hele året rundt."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/dh2-stillegaaende-sorpsjonsavfukter-for-kjeller-og-loft-150-kvm",
-   "name": "DH2 Stillegående sorpsjonsavfukter for kjeller og loft - 150 kvm",
-   "price": "21595.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sorpsjonsavfukter-dh2-loft-og-kjeller.png",
-   "role": "Forebygg",
-   "why": "Stillegående avfukter for kjeller som hindrer fuktproblemer og råte."
+   "why": "Sorpsjonsavfukter som holder kjelleren tørr og motvirker fuktproblemer."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/inneklima/avfuktere/fuktfjerner-torrbollen-mega",
@@ -1849,7 +1858,7 @@
    "price": "134.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fuktfjerner-torrbollen-mega.jpg",
    "role": "Forebygg",
-   "why": "Plasseres i mindre kjellerrom for å trekke ut fuktighet og kondens."
+   "why": "Enkel fuktfjerner som reduserer overflødig luftfuktighet i kjelleren."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/gnagerstopp-mousestop",
@@ -1857,7 +1866,15 @@
    "price": "189.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-mousestop.jpg",
    "role": "Tett",
-   "why": "Tetter sprekker og rørgjennomføringer slik at kryp hindres i å komme inn."
+   "why": "Tetningsmasse for sprekker og åpninger så krypene ikke slipper inn."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/insekter/biller/insektfeller-3-stk-a-green-way",
+   "name": "Insektfeller 3 stk - A Green Way",
+   "price": "159.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/insektfelle-med-lokkestoff-3-stk-green-way.png",
+   "role": "Overvåk",
+   "why": "Giftfrie limfeller til trygg deteksjon og kontroll av krypende insekter."
   }
  ],
  "tool:hvem-betaler": [
@@ -2067,7 +2084,7 @@
    "price": "295.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelleboks-med-2-klappfeller-og-alarm.jpg",
    "role": "Bekjemp",
-   "why": "Mekaniske klappfeller anbefales av FHI for faktisk og dokumentert fangst av mus."
+   "why": "To kraftige klappfeller i en sikker boks for mekanisk bekjempelse innendørs."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
@@ -2075,15 +2092,7 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
    "role": "Tett",
-   "why": "Fysisk tetting med stålullfiber hindrer gnagere fra å trenge gjennom sprekker."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/lokkemiddel-aate/snapem-peanoett-lokkemiddel-3-pakk-90-g-for-mus-og-rotter",
-   "name": "Snap’Em Peanøtt Lokkemiddel 3-pakk – 90 g for mus og rotter",
-   "price": "282.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/snap-em-peanott-lokkemiddel-3-pakk.png",
-   "role": "Bekjemp",
-   "why": "Effektivt lokkemiddel med peanøttduft som øker fangstsjansene i fellene."
+   "why": "Rustfritt stål og polyfiber for effektiv tetting av sprekker og gjennomføringer."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/raxstop-rodent-selant-300-ml",
@@ -2091,7 +2100,7 @@
    "price": "195.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxstop-tetningsmasse-mot-rotter-og-mus.png",
    "role": "Tett",
-   "why": "Gnageravvisende tetningsmasse som danner en mekanisk barriere mot mus og rotter."
+   "why": "Giftfri tetningsmasse som danner en solid fysisk barriere mot gnagere."
   }
  ],
  "art:musefeller": [
@@ -2101,7 +2110,7 @@
    "price": "139.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/smart-musefelle-plast-dobbel.png",
    "role": "Bekjemp",
-   "why": "Klappfeller i plast som kan settes opp to og to langs veggen."
+   "why": "Klappfelle i plast som gir rask og sikker avliving innendørs."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/elektronisk-musefelle-rentokil",
@@ -2109,15 +2118,7 @@
    "price": "399.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/elektronisk-musefelle-rentokil.jpg",
    "role": "Bekjemp",
-   "why": "Elektrisk felle for rask avliving og hygienisk tømming uten å berøre musen."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil",
-   "name": "Musefelle i låsbar sikkerhetsboks - 1 stk - Rentokil",
-   "price": "179.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
-   "role": "Beskytt",
-   "why": "Låsbar sikkerhetsboks som beskytter barn og kjæledyr mot fellen."
+   "why": "Elektrisk felle for rask avliving og hygienisk tømming uten berøring."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-for-levende-fangst",
@@ -2125,7 +2126,15 @@
    "price": "239.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-for-levende-fangst.jpg",
    "role": "Fang levende",
-   "why": "Flerfangstfelle i stål som fanger flere mus levende uten bruk av gift."
+   "why": "Flerfangstfelle som fanger mus levende uten bruk av gift."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil",
+   "name": "Musefelle i låsbar sikkerhetsboks - 1 stk - Rentokil",
+   "price": "179.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/musefelle-i-laasbar-sikkerhetsboks-1-stk-rentokil.jpg",
+   "role": "Beskytt",
+   "why": "Sikker felleboks som hindrer at barn eller kjæledyr kommer til."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/lokkemiddel-aate/snapem-peanoett-lokkemiddel-3-pakk-90-g-for-mus-og-rotter",
@@ -2133,7 +2142,7 @@
    "price": "282.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/snap-em-peanott-lokkemiddel-3-pakk.png",
    "role": "Bekjemp",
-   "why": "Lokkemiddel med peanøttduft som sitter godt fast på utløseren i fellen."
+   "why": "Attraktivt peanøttbasert lokkemiddel tilpasset feller for økt fangst."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-3-m",
@@ -2141,7 +2150,7 @@
    "price": "749.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-musesperre-rull-mus-og-rotter.png",
    "role": "Tett",
-   "why": "Tettemateriale som hindrer mus i å trenge inn i bolig og hytte."
+   "why": "Effektiv tetting av sprekker og hull for å hindre gnagere adgang."
   }
  ],
  "art:mus-i-bilen": [
@@ -2151,23 +2160,15 @@
    "price": "139.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/smart-musefelle-plast-dobbel.png",
    "role": "Bekjemp",
-   "why": "Effektive slagfeller for plassering langs veggene i garasjen der mus ferdes."
+   "why": "Klassiske klappfeller til utplassering to og to langs veggene i garasjen."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/elektrisk-musefelle-catch-and-kill",
-   "name": "Elektrisk musefelle - Catch and kill",
-   "price": "429.00",
-   "image": "https://skadedyrbutikken.no/Files/Files/elektrisk-musefelle-catch-and-kill.jpg",
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/lokkemiddel-aate/snapem-peanoett-lokkemiddel-3-pakk-90-g-for-mus-og-rotter",
+   "name": "Snap’Em Peanøtt Lokkemiddel 3-pakk – 90 g for mus og rotter",
+   "price": "282.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/snap-em-peanott-lokkemiddel-3-pakk.png",
    "role": "Bekjemp",
-   "why": "Elektrisk felle for rask og giftfri musekontroll i garasje eller bod."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/gnagerstopp-mousestop",
-   "name": "GnagerStopp `Mousestop`",
-   "price": "189.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-mousestop.jpg",
-   "role": "Tett",
-   "why": "Tetningsmasse for å tette sprekker og kabelgjennomføringer mot gnagere."
+   "why": "Peanøttlokkemiddel som gjør fellene mer attraktive for mus."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
@@ -2175,7 +2176,15 @@
    "price": "439.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
    "role": "Tett",
-   "why": "Rustfri stålull for å tette åpninger større enn seks millimeter i garasjen."
+   "why": "Stålull og polyfiber til tetting av sprekker og åpninger i garasjen."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/gnagerstopp-mousestop",
+   "name": "GnagerStopp `Mousestop`",
+   "price": "189.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-mousestop.jpg",
+   "role": "Tett",
+   "why": "Giftfri tetningsmasse for å tette sprekker og kabelgjennomføringer mot gnagere."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/luktfjerning-gnagere/lukt-absorberende-svamp",
@@ -2183,7 +2192,7 @@
    "price": "169.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/air-sponge-luktabsorberende-svamp.jpg",
    "role": "Beskytt",
-   "why": "Absorberer vond lukt og kadaverlukt i bilen eller campingvognen."
+   "why": "Absorberer vond lukt fra døde mus i bilen eller campingvognen."
   }
  ],
  "art:spissmus": [
@@ -2193,7 +2202,7 @@
    "price": "795.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxit-gnagerlist-klar-til-bruk-20-mm.webp",
    "role": "Tett",
-   "why": "Tetter gliper under dører slik at spissmus og gnagere ikke kommer inn."
+   "why": "Tetter gliper under dører så spissmus og mus ikke kommer inn."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/xcluder-mus-og-rottestopper-startkit-3-m",
@@ -2201,7 +2210,151 @@
    "price": "895.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-mus-og-rottestopper-startkit-3-m.png",
    "role": "Tett",
-   "why": "Tetter sprekker og rørgjennomføringer der smådyr kan ta seg inn i bygget."
+   "why": "Tetter sprekker og rørgjennomføringer ved grunnmuren der smådyr kan trenge inn."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/gnagerstopp-mousestop",
+   "name": "GnagerStopp `Mousestop`",
+   "price": "189.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-mousestop.jpg",
+   "role": "Tett",
+   "why": "Giftfri tetningsmasse som tetter sprekker og mindre åpninger rundt rør og sokkel."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/luftespalte-beslag-6-cm",
+   "name": "Luftespalte beslag 6 cm",
+   "price": "49.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/luftespalte-beslag-6-cm.png",
+   "role": "Tett",
+   "why": "Sikrer åpne luftespalter i mur mot inntrengning av smådyr uten å hindre ventilasjon."
+  }
+ ],
+ "art:bli-kvitt-mus": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/smart-musefelle-i-plast-4-pk",
+   "name": "SMART Musefelle i plast 4 pk",
+   "price": "139.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/smart-musefelle-plast-dobbel.png",
+   "role": "Bekjemp",
+   "why": "Slagfeller i plast som kan settes enkeltvis eller koblet sammen langs lister."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/lokkemiddel-aate/snapem-peanoett-lokkemiddel-3-pakk-90-g-for-mus-og-rotter",
+   "name": "Snap’Em Peanøtt Lokkemiddel 3-pakk – 90 g for mus og rotter",
+   "price": "282.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/snap-em-peanott-lokkemiddel-3-pakk.png",
+   "role": "Bekjemp",
+   "why": "Attraktiv peanøttåte som holder lenge og passer godt i mekaniske klappfeller."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
+   "name": "Gnagertett -Xcluder mus- og rottestopper startkit 10 x 100 cm",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
+   "role": "Tett",
+   "why": "Rustfritt stål og polyfiber for varig tetting av sprekker og rørgjennomføringer."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/sporing-og-overvaaking/sporingspulver-rotter-og-mus-rosa",
+   "name": "Sporingspulver - Rotter Og Mus - Rosa",
+   "price": "1199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sporingspulver-rosa-fluorescerende-mus-rotter.jpg",
+   "role": "Overvåk",
+   "why": "Avdekker musenes vandringsruter slik at feller og tetting kan plasseres riktig."
+  }
+ ],
+ "art:tett-huset-mot-mus": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
+   "name": "Rustfritt sikringsnett Mesh mot skadedyr - 5 meter lengde",
+   "price": "549.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rustfritt-sikringsnett-mesh-anbefalt.png",
+   "role": "Tett",
+   "why": "Fleksibelt rustfritt stålnett for sikker tildekking av lufteventiler og takåpninger."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/gnagerstopp-mousestop",
+   "name": "GnagerStopp `Mousestop`",
+   "price": "189.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagerstopp-mousestop.jpg",
+   "role": "Tett",
+   "why": "Spesialmasse for tetting rundt rør og kabler som gnagere ikke gnager gjennom."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/betong-paa-tube-soudal",
+   "name": "Betong på tube - Soudal",
+   "price": "219.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/soudal-repair-express-betong-pa-tube.jpg",
+   "role": "Tett",
+   "why": "Ferdig sparkelmasse for varig tetting av sprekker og hull i mur og betong."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/xcluder-gnagerlist-2-x-1-22-meter",
+   "name": "Xcluder gnagerlist 2 x 1,22 meter",
+   "price": "1995.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagerlist-1-22-meter.jpg",
+   "role": "Beskytt",
+   "why": "Tetningslist som hindrer gnagere i å trenge inn under dører og porter."
+  }
+ ],
+ "art:tegn-pa-mus": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/smart-musefelle-i-plast-4-pk",
+   "name": "SMART Musefelle i plast 4 pk",
+   "price": "139.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/smart-musefelle-plast-dobbel.png",
+   "role": "Bekjemp",
+   "why": "Mekanisk felle for enkel og giftfri fangst der det er observert aktivitet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/sporing-og-overvaaking/sporingspulver-rotter-og-mus-rosa",
+   "name": "Sporingspulver - Rotter Og Mus - Rosa",
+   "price": "1199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/sporingspulver-rosa-fluorescerende-mus-rotter.jpg",
+   "role": "Overvåk",
+   "why": "Fluorescerende pulver som avdekker musas løyper og oppholdssted ved mistanke om aktivitet."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
+   "name": "Gnagertett -Xcluder mus- og rottestopper startkit 10 x 100 cm",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
+   "role": "Tett",
+   "why": "Rustfritt stålullmateriale til tetting av sprekker og rørgjennomføringer der mus tar seg inn."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/desinfisering-etter-gnagere/haand-og-overflate-antibac-wipes-50-stk-rentokil",
+   "name": "Hånd og overflate antibac wipes - 50 stk - Rentokil",
+   "price": "199.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/haand-og-overflate-antibac-wipes-50-stk-rentokil.jpg",
+   "role": "Beskytt",
+   "why": "Desinfiserende våtservietter for trygg og hygienisk rengjøring av overflater med museekskrementer."
+  }
+ ],
+ "art:husrad-mot-mus": [
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musepakke-feller-lokkemiddel-og-tetting-mot-mus",
+   "name": "Musepakke – Feller, lokkemiddel og tetting mot mus",
+   "price": "661.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rentokil-musepakke-feller-lokkemiddel-tetting.png",
+   "role": "Bekjemp",
+   "why": "Komplett pakke med feller, lokkemiddel og tetningsmasse for effektiv bekjempelse."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/lokkemiddel-aate/snapem-peanoett-lokkemiddel-3-pakk-90-g-for-mus-og-rotter",
+   "name": "Snap’Em Peanøtt Lokkemiddel 3-pakk – 90 g for mus og rotter",
+   "price": "282.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/snap-em-peanott-lokkemiddel-3-pakk.png",
+   "role": "Bekjemp",
+   "why": "Peanøttbasert lokkemiddel med sterk lukt som gjør musefellene mer attraktive."
+  },
+  {
+   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
+   "name": "Gnagertett -Xcluder mus- og rottestopper startkit 10 x 100 cm",
+   "price": "439.00",
+   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
+   "role": "Tett",
+   "why": "Rustfritt stål og polyfiber for varig tetting av sprekker og rørgjennomføringer."
   },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-tetningsmasse-rentokil",
@@ -2209,7 +2362,7 @@
    "price": "195.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/gnagertett-tetningsmasse-rentokil_3.jpg",
    "role": "Tett",
-   "why": "Giftfri fugemasse for effektiv tetting av små åpninger og sprekker."
+   "why": "Giftfri fugemasse som tetter åpninger og hindrer gnagere i å trenge inn."
   }
  ]
 }
