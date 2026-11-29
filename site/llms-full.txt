@@ -1846,7 +1846,7 @@ Kilder:
 
 # Lyder i veggen, taket eller på loftet? Slik finner du ut om det er mus – og hvor de kommer inn
 URL: https://kryp.as/artikler/mus-i-veggen.html
-Oppdatert: 2026-11-24
+Oppdatert: 2026-11-29
 
 Krafsing i veggen om kvelden er som regel mus som har funnet veien inn om høsten. Først finner du ut hvilket dyr det er og hvor det holder til, så tetter du inngangen og setter feller der dyret faktisk går.
 
@@ -1918,6 +1918,18 @@ Du kommer ikke til i veggen, men hulrommene munner ut et sted. Der skal fellene 
 - Sjekk fellene så ofte du kan.
 
 Limfeller og drukningsfeller er ikke lov. Fra juni 2026 er det forbudt å selge musegift til privatpersoner, og bare skadedyrbekjempere og bønder med autorisasjon kan bekjempe gnagere med gift. I en vegg ville gift uansett vært dumt, fordi musa da gjerne dør der du ikke kommer til. Fellekalkulatoren regner ut hvor mange feller du trenger og hvor de bør stå.
+
+## Mus under gulvet og i krypkjelleren
+
+Tassing under gulvet om kvelden betyr ofte mus i krypkjelleren eller i bjelkelaget. De kommer gjerne inn gjennom lufteventilene i grunnmuren eller langs rør som går gjennom muren, og bruker hulrommene rundt rørene til å nå kjøkken og bad.
+
+- Sjekk ventilene. Lufteventiler i krypkjelleren skal ikke tettes, men dekkes med kraftig metallnetting.
+
+- Sjekk rørene. Der vann- og avløpsrør går opp gjennom gulvet under kjøkkenbenken og vasken, er det ofte en glippe. Tett den med tettemasse eller en metallplate.
+
+- Sett feller nede også. Kommer du til i krypkjelleren, sett feller langs grunnmuren og ved rørene. Bruk fellebokser hvis det er fuktig, eller hvis barn og dyr kan komme til.
+
+Hele gjennomgangen av åpninger og materialer står i Tett huset mot mus og rotter .
 
 ## Mus på loftet
 
@@ -3163,7 +3175,7 @@ Kilder:
 
 # Rotter i huset, veggen eller hagen: tegn, innganger og hva du gjør
 URL: https://kryp.as/artikler/rotter-i-huset.html
-Oppdatert: 2026-11-28
+Oppdatert: 2026-11-29
 
 Rotter i hagen er vanlig og ofte et tegn på mat og skjul. Rotter i huset er et alvorligere problem: de gnager i ledninger, rør og isolasjon og kan bære smitte. Det viktigste er å finne veien de bruker inn.
 
@@ -3201,6 +3213,18 @@ En rotte i hagen trenger ikke bety at den kommer inn, men den har funnet mat og 
 - Plukk opp nedfallsfrukt.
 
 - Rydd bort ved, materialer, paller og kratt inntil husveggen.
+
+## Rotter i komposten
+
+Komposten er et av de vanligste stedene rotter slår seg ned i hagen: den er varm, full av mat og lett å grave i. Tegn på rotter er ganger og hull på rundt 8 centimeter i bakken ved bingen, og store ekskrementer. Vil du vite om et hull er i bruk, kan du stappe det løst igjen med avispapir og se om det er fjernet neste dag.
+
+- Bruk en lukket kompostbinge med lokk, og fin metallnetting i bunnen og nederst på sidene.
+
+- Ikke legg kjøtt, fisk, meieriprodukter eller matrester med fett i en åpen hagekompost.
+
+- Plasser bingen et stykke fra husveggen, og hold gresset kort rundt den.
+
+- Har rottene allerede etablert seg, flytter du komposten, fjerner matkilden og setter feller i lukkede fellebokser. Ved større bestander bør du få hjelp.
 
 ## Slik kommer de inn
 
@@ -4005,6 +4029,418 @@ Kilder:
 - Store norske leksikon: Husspissmus: https://snl.no/husspissmus
 - Lovdata: Naturmangfoldloven § 15: https://lovdata.no/dokument/NL/lov/2009-06-19-100
 - FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+
+---
+
+# Bli kvitt mus: steg for steg, fra første tegn til siste felle
+URL: https://kryp.as/artikler/bli-kvitt-mus.html
+Oppdatert: 2026-11-29
+
+Mus i huset løses med feller og tetting, i den rekkefølgen og samtidig. Her er de fem stegene, hva du kan vente deg uke for uke, og når det er på tide å ringe en skadedyrbekjemper.
+
+Kort fortalt:
+- Sett feller langs veggene der du ser spor allerede i dag, to og to, med utløseren mot veggen.
+- Fjern all mat musene når, og tett alle åpninger større enn 6 millimeter.
+- Musene er trolig borte når fellene har stått tomme og du ikke har sett fersk musebæsj på to uker.
+
+Mus i huset er sjelden ett dyr. En husmus kan få et kull på fire til sju unger etter tre ukers drektighet, og inne i et varmt hus kan den yngle hele året. Derfor lønner det seg å ta tak med en gang, med feller og tetting samtidig. Folkehelseinstituttet skriver at klappfeller, sikring av bygningen og å fjerne mat ofte er nok til å hindre at mus og rotter etablerer seg.
+
+## De fem stegene
+
+- Bekreft at det er mus, og finn ut hvor de holder til.
+
+- Sett ut feller samme dag, mange og på riktig sted.
+
+- Fjern maten musene ellers spiser.
+
+- Finn inngangen og tett den.
+
+- Gjør rent og følg med til du har hatt to uker uten tegn.
+
+## Steg 1: Bekreft at det er mus
+
+Det sikreste tegnet er ekskrementer. Musebæsj er 3–6 millimeter lang, spiss i begge ender og blir hard etter rundt tre timer. Finner du myke, blanke ekskrementer, har det vært mus der nylig. Rottelort er mye større, 1,2–2,5 centimeter. Andre tegn er gnag på matpakker, revet papir eller isolasjon og en tydelig, sur lukt.
+
+Noter hvor du finner sporene. En husmus holder seg som regel innenfor noen få meter fra reiret, så der sporene er tettest, er reiret og ofte inngangen i nærheten. Er du usikker på hva du har funnet, les Tegn på mus i huset og Musebæsj, rottelort eller flaggermus?
+
+## Steg 2: Sett ut feller samme dag
+
+Feller virker raskt, og du ser resultatet. Det som avgjør, er plasseringen:
+
+- Langs veggen, der du har sett spor. Mus går helst langs kanter, ikke over åpne gulv.
+
+- To og to, med utløseren vendt mot veggen.
+
+- Både lavt og høyt. Husmus klatrer godt og hopper opp til 25 centimeter, så sett også feller på hyller og oppe ved taket der du ser spor.
+
+- Mange heller enn få. Det er bedre med mange feller i noen dager enn få feller i flere uker. Fellekalkulatoren gir deg et forslag.
+
+Peanøttsmør, sjokolade og nøtter er god åte. Bruk lite, og fest det godt. Les mer om typer, åte og plassering i Musefeller: hvilken type, hvor de skal stå og hvilken åte som virker .
+
+## Steg 3: Fjern maten
+
+En husmus spiser bare rundt 3 gram om dagen, men den spiser litt fra 20–30 ulike steder hver dag. Én åpen pose med frokostblanding eller en skål med kattemat er nok til å holde den mett. Da går den ikke i fella.
+
+- Flytt tørrvarer over i tette bokser av glass, metall eller hard plast.
+
+- Ikke la mat til hund og katt stå fremme om natten.
+
+- Tøm søppelet daglig, og ha lokk på bøtta.
+
+- Ute: fjern fuglemat på bakken, nedfallsfrukt og åpen kompost nær huset.
+
+## Steg 4: Finn inngangen og tett den
+
+Feller fjerner musene som er inne. Tetting hindrer at nye kommer etter. Folkehelseinstituttet anbefaler å tette alle åpninger større enn 6 millimeter, omtrent tykkelsen på en blyant. De vanligste stedene er rør- og kabelgjennomføringer, lufteventiler i grunnmuren, overgangen mellom grunnmur og kledning, og dører som ikke slutter tett.
+
+Bruk materialer musa ikke gnager gjennom: kraftig metallnetting, galvaniserte plater, betong eller egen tettemasse. Byggskum alene stopper sjelden mus. Den detaljerte gjennomgangen, sted for sted, står i Tett huset mot mus og rotter , og du kan krysse av underveis med sjekklisten Tett huset .
+
+Fange og tette samtidig Tett utvendig og sett feller innvendig parallelt. Har du mus inne i en vegg, setter du feller der de kommer ut før du tetter det innvendige hullet. Ellers kan de bli sperret inne og dø i veggen.
+
+## Steg 5: Gjør rent og følg med i to uker
+
+Ekskrementer og urin skal fjernes med fuktig rengjøring, ikke med støvsuger eller kost, fordi tørt støv fra gnagere kan smitte. Fremgangsmåten står i Rengjøring etter mus .
+
+Sjekk fellene hver dag og noter hvor du får fangst. Musene er trolig borte når fellene har stått tomme og du ikke har sett ferske ekskrementer på to uker. La gjerne et par feller stå i boden eller på loftet gjennom vinteren.
+
+## Hva du kan vente deg
+
+Når Hva som skjer Hva du gjør
+
+Dag 1 Du finner spor Sett ut feller, rydd bort mat, start på tettingen
+
+Dag 2–7 De fleste fangstene kommer ofte nå Sjekk fellene daglig, flytt dem som står urørt
+
+Uke 2–3 Fangstene stopper opp Gjør rent, fullfør tettingen
+
+Fortsatt fangst etter tre uker Nye mus kommer inn Let etter inngangen på nytt, eller få hjelp
+
+## Dette skal du ikke bruke
+
+- Musegift. Fra juni 2026 er det forbudt å selge musegift til privatpersoner. Gift brytes sakte ned, kan forgifte rovdyr og kjæledyr, og en mus som dør inne i veggen, kan gi vond lukt i lang tid.
+
+- Limfeller. Mus og rotter er vernet av dyrevelferdsloven, og limfeller er ikke tillatt å bruke mot gnagere.
+
+- Ultralyd og lukt som eneste tiltak. Det er ikke dokumentert at det holder mus borte. Les Virker ultralyd mot mus og rotter? og Husråd mot mus .
+
+## Når bør du ringe en skadedyrbekjemper?
+
+- Du fanger fortsatt mus etter tre uker, selv om du har tettet.
+
+- Du finner ikke hvor musene kommer inn.
+
+- Sporene er store, eller du ser dyr på dagtid. Da kan det være rotter.
+
+- Det lukter dødt fra en vegg eller et gulv.
+
+- Det gjelder et serveringssted, en butikk eller et annet næringslokale.
+
+Les Før du ringer et skadedyrfirma for hva du bør spørre om, og hva en befaring bør inneholde.
+
+## Vanlige spørsmål
+
+**Hva er raskeste måte å bli kvitt mus på?**
+Mange klappfeller langs veggene der du ser spor, satt ut samme dag som du oppdager musene. Rydd samtidig bort maten de spiser, så åten i fellene blir det mest fristende i rommet.
+
+**Hvor lang tid tar det å bli kvitt mus?**
+Ofte noen dager til et par uker hvis du både fanger og tetter. Kommer det stadig nye mus etter to–tre uker, er det en inngang du ikke har funnet.
+
+**Kan jeg bruke musegift?**
+Nei, ikke som privatperson. Fra juni 2026 er det forbudt å selge musegift til privatpersoner i Norge. Bare skadedyrbekjempere og bønder med autorisasjon kan bruke gift mot gnagere.
+
+**Bør jeg tette før jeg har fanget musene?**
+Gjør begge deler samtidig. Tett utvendig, og sett feller innvendig. Har du mus inne i en vegg, setter du feller der de kommer ut før du tetter det innvendige hullet, så de ikke blir sperret inne.
+
+**Hvordan vet jeg at musene er borte?**
+Når fellene har stått uten fangst og du ikke har sett ferske ekskrementer på to uker. Fersk musebæsj er myk og blank. Den blir hard etter noen timer.
+
+Kilder:
+- FHI: Bekjempelse av mus og rotter: https://www.fhi.no/sk/skadedyrbekjempelse/bekjempelse-av-mus-og-rotter/
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+- Mattilsynet: Kurshefte for skadedyrbekjempere, gnagerkontroll (april 2026): https://mattilsynet-xp7prod.enonic.cloud/_/attachment/inline/db099cd9-837a-436c-a53f-e8173b60b27e:d4e341a543f15e253073bf965f7a87a348667ca4/Kurshefte%20april%202026.pdf
+
+---
+
+# Tett huset mot mus og rotter: sted for sted, materiale for materiale
+URL: https://kryp.as/artikler/tett-huset-mot-mus.html
+Oppdatert: 2026-11-29
+
+Feller fjerner musene som er inne. Tetting stopper de neste. Her går vi gjennom huset sted for sted, med materialer som faktisk holder, og rekkefølgen som hindrer at du sperrer musene inne.
+
+Kort fortalt:
+- Tett alle åpninger større enn 6 millimeter. Da holder du både mus og rotter ute.
+- Bruk metallnetting, galvaniserte plater, betong eller tettemasse. Byggskum alene stopper sjelden mus.
+- Gå over huset hver høst, gjerne i mørket med lys på innenfra, så ser du sprekkene.
+
+De fleste hus har flere åpninger der en mus kan komme inn, og de fleste er mindre enn folk tror. Folkehelseinstituttet anbefaler å tette alle åpninger større enn 6 millimeter mot mus og større enn 12 millimeter mot rotter. Tetter du for mus, holder du dermed rottene ute også.
+
+## Slik finner du åpningene
+
+Gå rundt huset med lommelykt, ute og inne. Det beste tidspunktet er en kveld i mørket, med lyset på innenfra: da ser du lys gjennom sprekkene fra utsiden. Se etter gnagemerker, mørke striper der dyrene går ofte, og ekskrementer like innenfor. Kommer en blyant gjennom hullet, kommer en mus også gjennom.
+
+Husk at mus og rotter klatrer. Åpninger oppe ved takfoten, langs takrenner og rundt utelys må tettes like godt som de nede ved bakken.
+
+## Materialer som holder
+
+Materiale Passer til Merk
+
+Kraftig metallnetting Lufteventiler, åpninger i takfot, avløpslufting på taket Lufta slipper gjennom. Velg netting med maskevidde under 6 mm.
+
+Galvaniserte plater og beslag Rørgjennomføringer, nederst på dører, hull i kledning Skrus fast. Kan monteres nederst på dører der risikoen er stor.
+
+Betong eller sement Sprekker i grunnmur og rundt rør gjennom mur Det mest varige for mur.
+
+Tettemasse for gnagere Sprekker og rørgjennomføringer Bruk produkter laget for å tåle gnaging.
+
+Musebørste og børstelist Overgang mellom grunnmur og kledning, garasjeport, dører Tetter glipper som varierer i bredde.
+
+Stålull med fugemasse Små hull, midlertidig Dytt hardt inn og dekk til. Ruster der det er fuktig.
+
+Byggskum Ikke alene Mus gnager seg gjennom. Bare sammen med netting eller plate.
+
+## Sted for sted
+
+- Overgangen mellom grunnmur og kledning. Det vanligste stedet mus kommer inn, særlig der kledningen slutter et stykke over grunnmuren. Monter musebørste eller museband langs hele kanten.
+
+- Lufteventiler i grunnmur og krypkjeller. Dekk med kraftig metallnetting. Ikke tett dem helt, de trengs for å lufte.
+
+- Rør- og kabelgjennomføringer. Vann, avløp, strøm, fiber, utelys og røret til varmepumpa. Tett rundt med betong, tettemasse eller galvaniserte plater.
+
+- Dører, kjellerdører og garasjeport. Dørene skal slutte tett. Sett børstelist nederst på garasjeporten, og metallbeslag nederst på dører der det er mye gnagere.
+
+- Kjellervinduer. Hele ruter og tette karmer. Står de på gløtt for lufting, sett inn netting.
+
+- Takfot og tak. Sjekk lufteåpninger i takfoten. Klipp greiner som henger inn over taket, for mus og rotter klatrer over dem.
+
+- Kabler og rør utvendig. Gnagere klatrer på ledninger og rør. Plater eller trakter som stikker minst 30–45 centimeter ut fra kabelen, stopper dem.
+
+- Avløp og sluk. Gjelder mest rotter. Sluk skal ha rist. Avløpslufting på taket bør ha metallnetting, og det finnes tilbakeslagsventiler for toalett og nedløp.
+
+## Rekkefølgen: ikke sperr musene inne
+
+Tett utvendig og sett feller innvendig samtidig. Har du mus inne i en vegg eller et etasjeskille, setter du feller der de kommer ut, og venter med å tette de innvendige hullene til fellene står tomme. Tetter du hullet mens musene er inne, kan de dø i veggen. Da får du lukt som kan vare lenge. Les Bli kvitt mus: steg for steg for hele fremgangsmåten.
+
+## Gjør det mindre fristende rundt huset
+
+Tetting virker best når det er lite mat og skjul like ved veggen. Det som trekker mus og rotter til huset, er blant annet:
+
+- matavfall, nedfallsfrukt og åpen kompost
+
+- fuglemat på bakken og mat til kjæledyr ute
+
+- søppeldunker og søppelrom uten tett lokk og dør
+
+- stablede paller, dekk, esker og ved inntil veggen
+
+- høyt gress og busker helt inntil grunnmuren
+
+## Sjekk huset hver høst
+
+Mus søker inn når det blir kaldt, så en runde rundt huset i september eller oktober er den beste forsikringen. Bruk sjekklisten Tett huset før vinteren . Har du hytte, les også Hytta ved sjøen eller Fjellhytta .
+
+## Vanlige spørsmål
+
+**Hvor lite hull kan en mus komme gjennom?**
+Folkehelseinstituttet anbefaler å tette alle åpninger større enn 6 millimeter mot mus, omtrent tykkelsen på en blyant. For rotter er grensen 12 millimeter, men tetter du for mus, holder du rottene ute også.
+
+**Holder det med byggskum?**
+Nei, ikke alene. Mus og rotter gnager seg gjennom skum. Bruk skum bare sammen med metallnetting eller plate, eller velg tettemasse beregnet på gnagere.
+
+**Kan jeg bruke stålull?**
+Stålull kan dyttes hardt inn i små hull og dekkes med fugemasse eller sement. Alene kan den ruste og bli dratt ut, så den er en midlertidig løsning der det er fuktig.
+
+**Kan jeg tette lufteventilene i grunnmuren?**
+Ikke tett dem helt. Ventilene trengs for å lufte krypkjelleren. Dekk dem med kraftig metallnetting, så lufta slipper gjennom og musene ikke gjør det.
+
+**Kan rotter komme opp gjennom toalettet?**
+Ja, der det er mange rotter i avløpsnettet. Det finnes tilbakeslagsventiler som kan monteres i avløpet. Snakk med en rørlegger eller skadedyrbekjemper.
+
+Kilder:
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+- FHI Skadedyrveilederen: Brunrotte: https://www.fhi.no/sk/skadedyrveilederen/gnagere/brunrotte/
+- FHI: Bekjempelse av mus og rotter: https://www.fhi.no/sk/skadedyrbekjempelse/bekjempelse-av-mus-og-rotter/
+
+---
+
+# Tegn på mus i huset: ekskrementer, gnag, lyder, lukt og reir
+URL: https://kryp.as/artikler/tegn-pa-mus.html
+Oppdatert: 2026-11-29
+
+Mus er aktive om natten, så de fleste oppdager sporene før de ser dyret. Her er tegnene du skal se etter, hvordan du ser om de er ferske, og hvordan du skiller mus fra rotter og andre smådyr.
+
+Kort fortalt:
+- Musebæsj er 3–6 mm, spiss i begge ender og blir hard etter rundt tre timer. Myk og blank betyr ferskt.
+- Andre tegn er gnag på matpakker og ledninger, revet papir eller isolasjon, sur lukt og skraping om kvelden og natten.
+- Én mus betyr ofte flere. Sett ut feller med en gang.
+
+De fleste som får mus i huset, ser sporene lenge før de ser en mus. Husmusa er mest aktiv i skumringen og om natten, den holder seg langs vegger og inne i hulrom, og den beveger seg som regel bare noen få meter fra reiret. Lærer du deg tegnene, vet du både at det er mus, og omtrent hvor de holder til.
+
+## Ekskrementer: det sikreste tegnet
+
+Musebæsj er 3–6 millimeter lang, sylinderformet og spiss i begge ender, omtrent som et riskorn. Den er myk og blank når den er fersk og blir hard etter rundt tre timer. Du finner den langs lister, i skuffer og skap, bak kjøleskap og komfyr, og på loftet langs takfoten.
+
+Mengden sier noe om hvor lenge musene har vært der og hvor mange de er. Mye ekskrementer på ett sted betyr at de oppholder seg der, ofte med reiret i nærheten. Er du usikker på om det er mus, rotte eller flaggermus, se Musebæsj, rottelort eller flaggermus?
+
+Ikke støvsug Fjern ekskrementer med fuktig rengjøring og hansker, ikke med støvsuger eller kost. Tørt støv fra gnagere kan inneholde smitte. Se Rengjøring etter mus .
+
+## Gnag på mat, emballasje og ledninger
+
+Mus gnager hull i matpakker, poser og pappesker, gjerne nederst i hjørnene. De gnager også i isolasjon, møbler, klær, bøker og ledninger. Gnag på strømledninger øker faren for kortslutning og brann, så sjekk ledningene bak hvitevarer og i boder der du ser spor.
+
+En husmus spiser litt fra 20–30 ulike steder hver dag. Derfor finner du ofte små gnagemerker spredt på mange pakker, ikke én stor skade.
+
+## Lyder om kvelden og natten
+
+Lett tassing, skraping og gnaging i vegger, himlinger og etasjeskiller, mest om kvelden og natten, er typisk for mus. Lydene kommer gjerne der det går rør eller ledninger, fordi musene bruker hulrommene rundt dem som veier. Les Lyder i veggen, taket eller på loftet? for hvordan du skiller mus fra ekorn, mår og fugler.
+
+## Lukt
+
+Mus har en sterk, sur lukt som minner om ammoniakk, særlig i skap og boder der de har holdt til en stund. En søtlig, råtten lukt fra en vegg eller et gulv kan være et dødt dyr. Det skjer ofte etter bruk av gift, og er en av grunnene til at feller er å foretrekke.
+
+## Reir
+
+Musereir ligger inne i eller under gjenstander, i vegger, under gulv, i møbler og under esker, nær mat og varme. Reiret er en løs ball av revet papir, tekstiler, isolasjon og plantedeler. Finner du en samling revet materiale i en skuff, i en eske på loftet eller bak isolasjonen, er det trolig et reir. Ta på hansker, og legg det i en tett pose.
+
+## Spor i støv og mel
+
+Er du usikker på om det fortsatt er mus, kan du strø et tynt lag mel eller talkum langs en vegg der du mistenker aktivitet. Musespor har fire tær foran og fem bak, og bakfoten er 12–14 millimeter lang. Ofte ser du et halespor mellom fotsporene. Rottespor er mye større, med bakfot på 2–2,5 centimeter.
+
+## Mus eller rotte?
+
+Tegn Husmus Brunrotte
+
+Ekskrementer 3–6 mm, spiss i begge ender 1,2–2,5 cm, ofte butt i den ene enden
+
+Bakfot i spor 12–14 mm 2–2,5 cm
+
+Hull i bygningen Små, rundt 6 mm og oppover Ofte rundt 5 cm med taggete kanter
+
+Hvor langt fra reiret Noen få meter Som regel 8–30 meter
+
+Ser du dyr på dagtid, finner du store ekskrementer eller hull i jorda inntil grunnmuren, les Rotter i huset . Små, spisse dyr med lang snute er ofte spissmus, som ikke er gnagere. Se Spissmus i huset .
+
+## Én mus eller mange?
+
+Regn med flere. En husmus er kjønnsmoden etter rundt seks uker, er drektig i tre uker og får vanligvis fire til sju unger i kullet. Inne i et varmt hus kan den yngle hele året. Derfor bør du sette ut feller samme dag som du ser sporene, ikke vente på å se dyret.
+
+## Hva trekker mus til huset?
+
+- Mat de når: tørrvarer i papp og plast, mat til kjæledyr, fuglefrø og søppel.
+
+- Matavfall, nedfallsfrukt og åpen kompost nær huset.
+
+- Skjul: stablede paller, dekk, esker og ved inntil veggen.
+
+- Varme og ly når det blir kaldt om høsten.
+
+Har du funnet tegn på mus, følg Bli kvitt mus: steg for steg .
+
+## Vanlige spørsmål
+
+**Hvordan vet jeg om musebæsjen er fersk?**
+Fersk musebæsj er myk og blank. Den blir hard etter rundt tre timer og matt etter hvert. Fjern alt du finner med fuktig rengjøring, og se etter nye ekskrementer de neste dagene.
+
+**Kan jeg ha mus uten å se dem?**
+Ja, det er vanlig. Mus er mest aktive i skumringen og om natten og holder seg langs vegger og inne i hulrom. Ekskrementer og gnag er som regel det første du ser.
+
+**Hvor bygger mus reir?**
+Inne i eller under gjenstander, i vegger, under gulv, i møbler og under esker, nær mat og varme. Reiret lages av revet papir, tekstiler, isolasjon og plantedeler.
+
+**Hva lukter mus?**
+Mus har en sterk, sur lukt som minner om ammoniakk, særlig der det har vært mange over tid. En søtlig, vond lukt fra en vegg kan være et dødt dyr.
+
+**Er lyden i veggen mus eller rotte?**
+Lett tassing og skraping er oftest mus. Kraftigere lyder og gnaging kan være rotter, ekorn eller mår på loftet. Sjekk ekskrementene: rottelort er 1,2–2,5 centimeter, mye større enn musebæsj.
+
+Kilder:
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+- FHI Skadedyrveilederen: Brunrotte: https://www.fhi.no/sk/skadedyrveilederen/gnagere/brunrotte/
+
+---
+
+# Husråd mot mus: hva virker, og hva er bortkastet?
+URL: https://kryp.as/artikler/husrad-mot-mus.html
+Oppdatert: 2026-11-29
+
+Internett er fullt av husråd mot mus. Noen er nyttige, de fleste er det ikke, og et par er ulovlige. Her er det korte svaret på hvert av dem, og det som faktisk får musene ut.
+
+Kort fortalt:
+- Lukt som peppermynte og mynte holder ikke mus borte. Det er ikke dokumentert, og lukten forsvinner fort.
+- Det som virker, er feller langs veggene, tetting av åpninger over 6 mm og å fjerne maten.
+- Limfeller, drukningsfeller og musegift er ikke lov for privatpersoner.
+
+Husråd mot mus er populære fordi de er billige, giftfrie og ser enkle ut. Problemet er at musene ikke kommer inn fordi huset lukter feil. De kommer inn fordi det finnes en åpning, og blir fordi det finnes mat. Derfor virker husrådene som handler om tetting og rydding, mens de som handler om lukt og lyd, ikke gjør det.
+
+## Husrådene, ett for ett
+
+Husråd Virker det? Hvorfor
+
+Peppermynteolje på bomull Nei Ikke dokumentert. Lukten forsvinner på kort tid.
+
+Tørket mynte og urteposer Nei Samme som peppermynte. Fin duftpose, men ikke mot mus.
+
+Ultralydapparat Nei Folkehelseinstituttet anbefaler det ikke. Lyden går ikke gjennom vegger, og musene venner seg til den.
+
+Stålull i hull Ja, midlertidig Musene gnager ikke gjennom den, men den ruster og kan dras ut. Dekk med fugemasse eller sement.
+
+Katt Delvis Fanger noen mus, men tetter ingen hull og når ikke musene i veggene.
+
+Rydde bort mat i tette bokser Ja Uten mat går musa i fella, og den har mindre grunn til å bli.
+
+Peanøttsmør eller sjokolade som åte Ja God åte i klappfeller. Bruk lite og fest det godt.
+
+Bøtte med vann (drukningsfelle) Ulovlig Gir lang lidelse. Ikke tillatt mot mus og rotter.
+
+Limfeller Ulovlig Mus og rotter er vernet av dyrevelferdsloven, og limfeller er ikke tillatt.
+
+Musegift Ikke for privatpersoner Fra juni 2026 er det forbudt å selge musegift til privatpersoner.
+
+## Peppermynte og andre lukter
+
+Peppermynteolje er det mest delte husrådet mot mus. Det finnes likevel ingen undersøkelser som viser at det holder mus borte fra et hus, og amerikanske landbruksveiledere sier rett ut at peppermynte ikke stopper mus fra å komme inn. Det samme gjelder tørket mynte, eddik, kanel, nellik og løk. Lukten er sterk de første timene og forsvinner så. En mus som har funnet mat og et varmt reir, lar seg ikke drive ut av en duft.
+
+Liker du lukten, kan du godt bruke den. Men bruk den ikke i stedet for feller.
+
+## Ultralyd og andre skremmere
+
+Ultralydskremmere er giftfrie og enkle å sette i stikkontakten, men Folkehelseinstituttet anbefaler dem ikke, fordi det ikke er dokumentert at de holder mus og rotter borte. Lyden stoppes av vegger, møbler og fulle hyller. Les hele gjennomgangen i Virker ultralyd mot mus og rotter?
+
+## Hvorfor tror så mange at husråd virker?
+
+Mange gjør flere ting samtidig. De legger ut peppermynte, rydder i skapet, setter et par feller og tetter et hull under vasken. Når musene blir borte, får peppermynten æren. Skogmus som har søkt inn om høsten, kan dessuten flytte ut igjen av seg selv om våren.
+
+## Dette virker
+
+- Feller langs veggene, to og to, med utløseren mot veggen, der du ser spor. Se Musefeller .
+
+- Tetting av alle åpninger større enn 6 millimeter med metallnetting, galvaniserte plater, betong eller tettemasse. Se Tett huset mot mus og rotter .
+
+- Mindre mat: tørrvarer i tette bokser, ingen dyrefôr fremme om natten, og fuglemat og kompost borte fra husveggen.
+
+Folkehelseinstituttet skriver at klappfeller, sikring av bygningen og å fjerne matkilder ofte er nok til å hindre at mus og rotter etablerer seg. Hele fremgangsmåten står i Bli kvitt mus: steg for steg .
+
+## Vanlige spørsmål
+
+**Virker peppermynteolje mot mus?**
+Det finnes ingen god dokumentasjon på at peppermynteolje holder mus borte fra et hus. Lukten forsvinner raskt, og en mus som har funnet mat og ly, lar seg sjelden skremme av den.
+
+**Hva hater mus mest?**
+Det finnes ingen lukt eller lyd som sikkert holder mus borte. Det musene virkelig ikke kommer forbi, er tette åpninger og mangel på mat.
+
+**Hjelper det å ha katt?**
+En katt kan fange mus, men den tetter ingen hull. Har du mus inne i veggene, når katten dem ikke. Sett feller og tett der de kommer inn.
+
+**Kan jeg lage musefelle av en bøtte?**
+Nei. Drukningsfeller er ikke lov å bruke mot mus og rotter i Norge, fordi dyrene lider. Bruk klappfeller eller levendefeller som sjekkes hver dag.
+
+**Kan jeg bruke stålull i hull?**
+Ja, som midlertidig tetting i små hull. Dytt den hardt inn og dekk med fugemasse eller sement. Alene kan den ruste og bli dratt ut.
+
+Kilder:
+- FHI: Bekjempelse av mus og rotter: https://www.fhi.no/sk/skadedyrbekjempelse/bekjempelse-av-mus-og-rotter/
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+- Ask Extension: Is peppermint oil an effective mouse deterrent?: https://ask.extension.org/kb/faq.php?id=818750
+- Mattilsynet: Kurshefte for skadedyrbekjempere, gnagerkontroll (april 2026): https://mattilsynet-xp7prod.enonic.cloud/_/attachment/inline/db099cd9-837a-436c-a53f-e8173b60b27e:d4e341a543f15e253073bf965f7a87a348667ca4/Kurshefte%20april%202026.pdf
 
 ---
 

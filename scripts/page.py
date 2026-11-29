@@ -161,6 +161,10 @@ RELATED = {
     "musefeller": ["mus-om-hosten", "ultralyd-mot-mus", "rengjoring-etter-mus"],
     "mus-i-bilen": ["musefeller", "rengjoring-etter-mus", "ultralyd-mot-mus"],
     "spissmus": ["musebaesj", "mus-om-hosten", "edderkopper-i-huset"],
+    "bli-kvitt-mus": ["tegn-pa-mus", "musefeller", "tett-huset-mot-mus"],
+    "tett-huset-mot-mus": ["bli-kvitt-mus", "mus-om-hosten", "rotter-i-huset"],
+    "tegn-pa-mus": ["musebaesj", "bli-kvitt-mus", "mus-i-veggen"],
+    "husrad-mot-mus": ["ultralyd-mot-mus", "bli-kvitt-mus", "musefeller"],
     "manedens-skadedyr-desember": ["maur-pa-kjokkenet", "melmoll-i-kjokkenskapet", "fjellhytta"],
 }
 
@@ -180,6 +184,7 @@ ABOUT = '''<section class="band"><div class="wrap art">
 <li><b>Tall fra FHI.</b> Skadedyrstatistikken er FHIs tall for antall bekjempelser hos skadedyrfirmaer. Den gjelder 11 utvalgte skadeinsekter – mus og rotter er ikke med. Vi bruker de to siste hele årene FHI har publisert.</li>
 <li><b>Hjelp deg selv først.</b> Vi forklarer hva du kan gjøre selv, og sier tydelig fra når det er lurt å få hjelp av lege, veterinær eller godkjent skadedyrbekjemper.</li>
 <li><b>Datert og oppdatert.</b> Hver artikkel viser når den sist ble oppdatert.</li>
+<li><b>Faglig ansvar.</b> Hver artikkel har en navngitt fagforfatter med egen side, der godkjenningene og alle artiklene står. Når en artikkel er gjennomgått faglig på nytt, står det øverst i artikkelen med navn og dato.</li>
 <li><b>KI som verktøy.</b> Vi bruker KI-verktøy i skrivearbeidet og til illustrasjonsbildene. Fakta skal kunne spores til kildene som er lenket i artikkelen, og illustrasjonene er merket som KI-genererte.</li></ul>
 <h2 id="produkter">Produkter og lenker</h2>
 <p>All handel skjer hos Skadedyrbutikken. Produktene som vises i artiklene, er valgt fordi de passer til problemet artikkelen handler om, og er merket «kjøp hos Skadedyrbutikken». Vi anbefaler ikke ultralydapparater mot gnagere, og vi viser ikke musegift, som etter juni 2026 ikke kan selges til privatpersoner.</p>
@@ -222,7 +227,7 @@ BOOK_TITLES = {"book:maur": "Effektiv bekjempelse av maur", "book:mus": "Effekti
 BOOK_KICKER = {"book:solvkre": "Av Trond Evensen, skadedyrbekjemper"}  # standard: Kenneth
 BOOK_FOR = {**{k: "book:maur" for k in ("maur-pa-kjokkenet", "stokkmaur-eller-skogsmaur", "stokkmaur", "skogsmaur", "jordmaur")},
             **{k: "book:mus" for k in ("mus-i-veggen", "mus-om-hosten", "musebaesj", "rengjoring-etter-mus", "mus-pa-garden", "fjellhytta",
-                                       "hytta-ved-sjoen", "hytta-for-vinteren", "smagnagerar", "mus", "skogmus")},
+                                       "hytta-ved-sjoen", "hytta-for-vinteren", "smagnagerar", "mus", "skogmus", "bli-kvitt-mus", "tett-huset-mot-mus", "tegn-pa-mus")},
             **{k: "book:skjeggkre" for k in ("fukt-solvkre-skjeggkre", "skjeggkre")},
             **{k: "book:moll" for k in ("melmoll-i-kjokkenskapet", "klesmoll-og-pelsbille", "melmoll")},
             "solvkre": "book:solvkre"}  # Tronds bok kun på leksikonsiden for sølvkre
@@ -244,10 +249,39 @@ def author_box(base="../", book="", who="kenneth-ervik", link=True, anchor=False
     a = AUTHORS.get(who, AUTHOR)
     pic = (f'<img src="{base}assets/img/{a["slug"]}.webp" alt="Portrett av {a["name"]}" width="96" height="96" loading="lazy" decoding="async" srcset="{base}assets/img/{a["slug"]}.webp 192w, {base}assets/img/{a["slug"]}-400.webp 400w" sizes="96px">'
            if (ROOT / f'assets/img/{a["slug"]}.webp').exists() else f'<span class="aav" aria-hidden="true">{a["ini"]}</span>')
-    more = f'<a class="small" href="{base}om-kryp.html#{a["slug"]}">Mer om {a["name"].split()[0]} →</a>' if link else ""
-    return (f'<aside class="authorbox"{f' id="{a["slug"]}"' if anchor else ""} aria-label="Om forfatteren">{pic}<div><span class="kicker">{"Skrevet av" if link else "Fagforfatter"}</span>'
+    more = f'<a class="small" href="{base}forfatter/{a["slug"]}.html">Mer om {a["name"].split()[0]} og artiklene hans →</a>' if link else ""
+    return (f'<aside class="authorbox"{f' id="{a["slug"]}"' if anchor else ""} aria-label="Om {a["name"]}">{pic}<div><span class="kicker">{"Skrevet av" if link else "Fagforfatter"}</span>'
             f'<b class="aname">{a["name"]}</b><span class="atitles">{" · ".join(a["titles"])}</span>'
             f'<p>{a["bio"]}</p>{more}</div>{book}</aside>')
+
+
+def reviewed(a):
+    """«Faglig gjennomgått av …» – vises bare når artikkelen faktisk er gjennomgått (feltet "reviewed" i content-fila)."""
+    r = a.get("reviewed")
+    if not r or r.get("by") not in AUTHORS: return ""
+    who = AUTHORS[r["by"]]; d = _dt.date.fromisoformat(r["date"])
+    return (f'<span>Faglig gjennomgått av <a href="../forfatter/{who["slug"]}.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{who["name"]}</a> '
+            f'<time datetime="{r["date"]}">{d.day}. {MND[d.month - 1]} {d.year}</time></span>')
+
+
+def author_pages(head, foot, articles):
+    """Egen side per fagforfatter: godkjenninger, erfaring og alle artiklene de har skrevet eller gjennomgått."""
+    out = ROOT / "forfatter"; out.mkdir(exist_ok=True)
+    for k, a in AUTHORS.items():
+        mine = [x for x in articles if x.get("author", "kenneth-ervik") == k and x.get("title")]
+        rev = [x for x in articles if (x.get("reviewed") or {}).get("by") == k and x.get("author") != k]
+        li = lambda xs: "".join(f'<li><a href="../artikler/{x["slug"]}.html">{H.escape(x["title"])}</a></li>' for x in sorted(xs, key=lambda x: x["title"]))
+        first = a["name"].split()[0]
+        body = (f'<section class="band"><div class="wrap art"><span class="kicker">Fagforfatter</span><h1>{a["name"]}</h1>'
+                f'<p class="lead">{" · ".join(a["titles"])}</p>'
+                + author_box("../", who=k, link=False)
+                + f'<h2 id="erfaring">Godkjenninger og erfaring</h2><ul>' + "".join(f"<li>{c}</li>" for c in a["creds"]) + "</ul>"
+                + f'<h2 id="artikler">Artikler av {first} ({len(mine)})</h2><ul class="src">{li(mine)}</ul>'
+                + (f'<h2 id="gjennomgatt">Artikler {first} har gjennomgått faglig</h2><ul class="src">{li(rev)}</ul>' if rev else "")
+                + f'<h2 id="slik">Slik jobber vi</h2><p>Alle artiklene på Kryp.as skrives eller kontrolleres av en autorisert skadedyrbekjemper. Fakta bygger på kildene som er lenket i hver artikkel, og vi skriver når artikkelen sist ble oppdatert. Les mer om <a href="../om-kryp.html#kilder">hvordan vi skriver</a> og om <a href="../om-kryp.html#produkter">produkter og lenker</a>.</p>'
+                + f'<p class="small mute"><a href="{AUTHOR_PROFILE}" rel="noopener">{first} hos Skadedyrbutikken →</a></p></div></section>')
+        desc = f'{a["name"]} er {a["titles"][0].lower()} med over 25 års erfaring. Her er godkjenningene hans og alle artiklene han har skrevet på Kryp.as.'
+        (out / f"{k}.html").write_text(head(f'{a["name"]}, {a["titles"][0].lower()} – Kryp.as', desc, "../") + body + foot("../"), encoding="utf-8")
 
 
 def authors_section():
@@ -255,6 +289,7 @@ def authors_section():
     out = ""
     for k, a in AUTHORS.items():
         out += author_box("", who=k, link=False, anchor=True) + f'<h3>{a["name"].split()[0]}s godkjenninger og erfaring</h3><ul>' + "".join(f"<li>{c}</li>" for c in a["creds"]) + "</ul>"
+        out += f'<p class="small"><a href="forfatter/{k}.html">Alle artiklene til {a["name"].split()[0]} →</a></p>'
     return out + f'<p class="small mute"><a href="{AUTHOR_PROFILE}" rel="noopener">Fagfolkene hos Skadedyrbutikken →</a></p>'
 
 
@@ -427,7 +462,7 @@ def regional_pages():
         upd = a.get("updated", "2026-11-24"); d = _dt.date.fromisoformat(upd)
         alt = H.escape(a.get("alt", ""))
         body = f'''<section class="band" style="padding-bottom:0"><div class="wrap ahero">
-<div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../om-kryp.html#{AUTHORS[a.get("author", "kenneth-ervik")]["slug"]}" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHORS[a.get("author", "kenneth-ervik")]["name"]}</a>, {AUTHORS[a.get("author", "kenneth-ervik")]["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span></div>{chk}</div>
+<div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../forfatter/{AUTHORS[a.get("author", "kenneth-ervik")]["slug"]}.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHORS[a.get("author", "kenneth-ervik")]["name"]}</a>, {AUTHORS[a.get("author", "kenneth-ervik")]["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span>{reviewed(a)}</div>{chk}</div>
 <div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a["img"]}.webp" alt="{alt}" fetchpriority="high" onerror="this.parentNode.dataset.ph=1;this.remove()"></div>
 </div></section>
 <article class="band"><div class="art">{hub_link(a["slug"])}{kort}{pod}{toc}{body}
@@ -465,6 +500,7 @@ if __name__ == "__main__":
     for path, (title, desc, body) in ARTICLES.items():
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")
+    author_pages(head, foot, _ALL)
     (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
     (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")

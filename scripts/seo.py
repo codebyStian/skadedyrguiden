@@ -22,7 +22,7 @@ ORG = {"@type": "Organization", "name": NAME, "url": BASE + "/",
 
 
 def _person(slug, name, job, desc, creds, knows):
-    p = {"@type": "Person", "name": name, "url": BASE + "/om-kryp.html#" + slug, "jobTitle": job, "description": desc,
+    p = {"@type": "Person", "@id": BASE + "/forfatter/" + slug + ".html#person", "name": name, "url": BASE + "/forfatter/" + slug + ".html", "jobTitle": job, "description": desc,
          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "credentialCategory": "certification",
                             "recognizedBy": {"@type": "Organization", "name": o}} for n, o in creds],
          "sameAs": ["https://skadedyrbutikken.no/kundeservice/vaare-ansatte"], "knowsAbout": knows,
@@ -155,6 +155,13 @@ def main():
             ld += [{"@context": "https://schema.org", "@type": "AboutPage", "name": title, "url": u, "inLanguage": "nb-NO", "about": ORG},
                    {"@context": "https://schema.org", **crumbs([home, ("Om Kryp.as", u)])}]
             otype = "website"
+        elif rel.startswith("forfatter/"):
+            pslug = rel[10:-5]; per = PERSONS.get(pslug)
+            if per:
+                ld += [{"@context": "https://schema.org", "@type": "ProfilePage", "name": title.split(" – ")[0], "url": u, "inLanguage": "nb-NO", "mainEntity": per},
+                       {"@context": "https://schema.org", **crumbs([home, ("Om Kryp.as", BASE + "/om-kryp.html"), (per["name"], u)])}]
+                if per.get("image"): img = per["image"]
+            otype = "profile"
         elif rel == "podkast.html":
             ld += [{"@context": "https://schema.org", "@type": "PodcastSeries", "name": "Kryp & kunnskap", "url": u, "inLanguage": "nb-NO", "publisher": ORG,
                     "description": "Podkast om skadedyr i hus, hage og hytte. Marte og Jonas tar ett skadedyr per episode, med råd fra fagartiklene på Kryp.as.",

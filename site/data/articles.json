@@ -813,7 +813,7 @@
   "slug": "ultralyd-mot-mus",
   "title": "Virker ultralyd mot mus og rotter? Dette sier forskningen",
   "cat": "Gnagere",
-  "img": "musevegg",
+  "img": "ultralyd",
   "regions": [
    "ost",
    "sor",
@@ -835,7 +835,7 @@
   "slug": "musefeller",
   "title": "Musefeller: hvilken type, hvor de skal stå og hvilken åte som virker",
   "cat": "Gnagere",
-  "img": "mus",
+  "img": "musefelle",
   "regions": [
    "ost",
    "sor",
@@ -858,7 +858,7 @@
   "slug": "mus-i-bilen",
   "title": "Mus i bilen, bobilen og båten: slik unngår du gnagskader",
   "cat": "Gnagere",
-  "img": "kjeller",
+  "img": "bil",
   "regions": [
    "ost",
    "sor",
@@ -880,7 +880,7 @@
   "slug": "spissmus",
   "title": "Spissmus i huset: ikke en mus, og sjelden et problem",
   "cat": "Ikke skadedyr",
-  "img": "snegl",
+  "img": "spissmus",
   "regions": [
    "ost",
    "sor",
@@ -893,6 +893,96 @@
    9,
    10,
    11
+  ]
+ },
+ {
+  "slug": "bli-kvitt-mus",
+  "title": "Bli kvitt mus: steg for steg, fra første tegn til siste felle",
+  "cat": "Gnagere",
+  "img": "musefelle",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "tett-huset-mot-mus",
+  "title": "Tett huset mot mus og rotter: sted for sted, materiale for materiale",
+  "cat": "Gnagere",
+  "img": "kjellerventil",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "tegn-pa-mus",
+  "title": "Tegn på mus i huset: ekskrementer, gnag, lyder, lukt og reir",
+  "cat": "Gnagere",
+  "img": "musebaesj",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "husrad-mot-mus",
+  "title": "Husråd mot mus: hva virker, og hva er bortkastet?",
+  "cat": "Gnagere",
+  "img": "ultralyd",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
   ]
  }
 ]

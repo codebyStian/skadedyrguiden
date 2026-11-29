@@ -269,5 +269,25 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "Edge of a Norwegian garden at dusk in autumn: a wooden compost bin, fallen birch leaves and tall grass, soft blue evening light. No animals, no people."
+ },
+ "bli-kvitt-mus": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Two simple snap mouse traps placed side by side tight along a white skirting board in a bright Norwegian kitchen, a small dab of peanut butter on each trigger, cupboards in soft focus behind, calm morning light. No animals, no people."
+ },
+ "tetting": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Close-up of sturdy galvanised steel mesh screwed over a small ventilation opening in a grey concrete house foundation, dark wooden cladding above, autumn leaves on the gravel. No animals, no people."
+ },
+ "tegn-mus": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A cereal box on a pantry shelf with a small gnawed hole in the bottom corner and a few crumbs on the shelf, jars and tins around it, soft natural light, tidy Scandinavian pantry. No animals, no people, no text on packaging."
+ },
+ "husrad": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A small amber glass bottle of essential oil next to a few cotton balls and a sprig of fresh mint on a white painted windowsill, soft daylight, Scandinavian home. No text, no labels, no animals, no people."
  }
 }

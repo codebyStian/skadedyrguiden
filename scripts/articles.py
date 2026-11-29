@@ -673,6 +673,18 @@ ARTICLES += [
   "prod": ('Tetting av glipper', 'Børstelister og tettemidler som holder smådyr ute.', 'gnagere'), "sources": []},
 ]
 
+# Plan for å vinne søkene om mus (november 2026): hovedguide, tetting, tegn og husråd.
+ARTICLES += [
+ {"slug": "bli-kvitt-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3, 4], "cat": "Gnagere", "min": 6, "img": "bli-kvitt-mus", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og tetting mot mus', 'Klappfeller, fellebokser og tettemidler.', 'gnagere'), "sources": []},
+ {"slug": "tett-huset-mot-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [8, 9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 6, "img": "tetting", "title": "", "lead": "", "body": "",
+  "prod": ('Tettemidler mot gnagere', 'Musebørster, netting og tettemasse.', 'gnagere'), "sources": []},
+ {"slug": "tegn-pa-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 5, "img": "tegn-mus", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og overvåking', 'Feller og utstyr for å finne ut hvor musene går.', 'gnagere'), "sources": []},
+ {"slug": "husrad-mot-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 4, "img": "husrad", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og tetting som virker', 'Klappfeller og tettemidler i stedet for lukt og lyd.', 'gnagere'), "sources": []},
+]
+
 # --- Innhold fra content/artikler/<slug>.html ---------------------------------------------
 # Hver fil starter med en <!--meta {json} -->-blokk (seo_title, desc, lead, alt, faq, sources, updated …),
 # etterfulgt av brødteksten i HTML. Det som står i fila, overstyrer feltene over.
@@ -706,7 +718,9 @@ _WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregu
          "rengjoring": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"), "flatt": ("region-sor", "Hvite hus på svaberg ved sjøen på Sørlandet"),
          "ultralyd": ("musevegg", "Liten åpning nederst i en panelvegg på loftet, med litt isolasjon som stikker ut"),
          "musefelle": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"),
-         "bil": ("kjeller", None), "spissmus": ("snegl", None)}
+         "bil": ("kjeller", None), "spissmus": ("snegl", None),
+         "bli-kvitt-mus": ("musefelle", "Klappfelle i tre langs en hvit gulvlist på et lyst tregulv"), "tetting": ("kjellerventil", None),
+         "tegn-mus": ("musebaesj", None), "husrad": ("ultralyd", None)}
 for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
         _old, _alt = _WAIT[_a["img"]]

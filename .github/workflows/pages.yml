@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths: ["site/**", "scripts/**", "kb/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
+    inputs:
+      indexnow_all: { description: "Send alle sider til IndexNow (Bing m.fl.)", required: false, default: "false" }
 
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
@@ -45,3 +47,7 @@ jobs:
       - id: d2
         if: steps.d1.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # Si fra til Bing og de andre IndexNow-søkemotorene om nye og endrede sider.
+      - name: IndexNow
+        if: vars.PREVIEW != '1'
+        run: python scripts/indexnow.py ${{ inputs.indexnow_all == 'true' && '--all' || '' }}
