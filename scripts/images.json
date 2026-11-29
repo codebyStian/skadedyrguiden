@@ -249,5 +249,25 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "A hiker in shorts sitting on a smooth coastal rock in Southern Norway checking the lower leg for ticks, summer, tall grass and juniper in the foreground, sea in the background. Face not visible, only legs and hands in frame."
+ },
+ "ultralyd": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A small white plug-in electronic device with a round speaker grille plugged into a wall socket just above a white skirting board in a calm Scandinavian living room, soft daylight, shallow depth of field. No text, no logos, no animals."
+ },
+ "musefelle": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A simple wooden snap mouse trap with a small dab of peanut butter, placed tight along a white skirting board on a light pine floor in a Norwegian home, soft side light. No animals."
+ },
+ "bil": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Open bonnet of a modern car in a tidy Norwegian garage, a torch beam lighting up cables and hoses in the engine bay, autumn evening light from a small window. No people, no animals, no logos."
+ },
+ "spissmus": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Edge of a Norwegian garden at dusk in autumn: a wooden compost bin, fallen birch leaves and tall grass, soft blue evening light. No animals, no people."
  }
 }

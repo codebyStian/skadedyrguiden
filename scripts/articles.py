@@ -661,6 +661,18 @@ ARTICLES += [
   "prod": ('Tetting og fukt', 'Tettemidler og limfeller for kjeller.', 'insekter'), "sources": []},
 ]
 
+# Innholdsgap mot konkurrenter (november 2026): myter om skremmere, feller, kjøretøy og spissmus.
+ARTICLES += [
+ {"slug": "ultralyd-mot-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 5, "img": "ultralyd", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og tetting som virker', 'Klappfeller, fellebokser og tettemidler mot mus og rotter.', 'gnagere'), "sources": []},
+ {"slug": "musefeller", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3, 4], "cat": "Gnagere", "min": 6, "img": "musefelle", "title": "", "lead": "", "body": "",
+  "prod": ('Musefeller', 'Klappfeller, elektriske feller, flerfangstfeller og fellebokser.', 'gnagere'), "sources": []},
+ {"slug": "mus-i-bilen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 5, "img": "bil", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og tetting for garasjen', 'Feller, fellebokser og børstelister for garasje og bod.', 'gnagere'), "sources": []},
+ {"slug": "spissmus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [8, 9, 10, 11], "cat": "Ikke skadedyr", "min": 4, "img": "spissmus", "title": "", "lead": "", "body": "",
+  "prod": ('Tetting av glipper', 'Børstelister og tettemidler som holder smådyr ute.', 'gnagere'), "sources": []},
+]
+
 # --- Innhold fra content/artikler/<slug>.html ---------------------------------------------
 # Hver fil starter med en <!--meta {json} -->-blokk (seo_title, desc, lead, alt, faq, sources, updated …),
 # etterfulgt av brødteksten i HTML. Det som står i fila, overstyrer feltene over.
@@ -691,15 +703,22 @@ for _a in ARTICLES:
 # så ingen side står uten bilde i mellomtiden.
 _IMG = _pl.Path(__file__).resolve().parent.parent / "site" / "assets" / "img"
 _WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"), "musebaesj": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"),
-         "rengjoring": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"), "flatt": ("region-sor", "Hvite hus på svaberg ved sjøen på Sørlandet")}
+         "rengjoring": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"), "flatt": ("region-sor", "Hvite hus på svaberg ved sjøen på Sørlandet"),
+         "ultralyd": ("musevegg", "Liten åpning nederst i en panelvegg på loftet, med litt isolasjon som stikker ut"),
+         "musefelle": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"),
+         "bil": ("kjeller", None), "spissmus": ("snegl", None)}
 for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
-        _a["img"], _a["alt"] = _WAIT[_a["img"]]
+        _old, _alt = _WAIT[_a["img"]]
+        _a["img"] = _old
+        if _alt: _a["alt"] = _alt
+        else: _a.pop("alt", None)  # ukjent bilde: tom alt er bedre enn en alt-tekst som beskriver noe annet
 
 # Forfatter per artikkel. Kenneth skriver om maur, mus, fukt, møll, treskadedyr og bolig; Trond om resten.
 TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol", "flaggermus-pa-loftet", "hoggorm", "fluer-om-hosten",
          "brunskogsnegl", "maker-pa-taket", "humler-og-bier-i-veggen", "veggedyr-pa-reise", "veggedyr-hjemme", "kakerlakk", "rotter-i-huset",
-         "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset"}
+         "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset",
+         "mus-i-bilen", "spissmus"}
 for _a in ARTICLES:
     _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"
 

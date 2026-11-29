@@ -808,5 +808,91 @@
    8,
    9
   ]
+ },
+ {
+  "slug": "ultralyd-mot-mus",
+  "title": "Virker ultralyd mot mus og rotter? Dette sier forskningen",
+  "cat": "Gnagere",
+  "img": "musevegg",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "musefeller",
+  "title": "Musefeller: hvilken type, hvor de skal stå og hvilken åte som virker",
+  "cat": "Gnagere",
+  "img": "mus",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "mus-i-bilen",
+  "title": "Mus i bilen, bobilen og båten: slik unngår du gnagskader",
+  "cat": "Gnagere",
+  "img": "kjeller",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "spissmus",
+  "title": "Spissmus i huset: ikke en mus, og sjelden et problem",
+  "cat": "Ikke skadedyr",
+  "img": "snegl",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   8,
+   9,
+   10,
+   11
+  ]
  }
 ]

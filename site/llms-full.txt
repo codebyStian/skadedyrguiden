@@ -1043,7 +1043,7 @@ Rydd også innvendig:
 
 Og utvendig: hold gresset nede, legg veden et stykke unna veggen og fjern nedfallsfrukt og fuglemat.
 
-Ultralyd? Det finnes apparater som skal skremme bort mus med lyd eller vibrasjoner, men ifølge Folkehelseinstituttet er det ikke dokumentert at de virker. Pengene gjør mer nytte i netting og feller.
+Ultralyd? Det finnes apparater som skal skremme bort mus med lyd eller vibrasjoner, men ifølge Folkehelseinstituttet er det ikke dokumentert at de virker. Pengene gjør mer nytte i netting og feller. Les mer i Virker ultralyd mot mus og rotter?
 Vil du gå systematisk til verks, bruk sjekklisten Tett huset før vinteren , og la fellekalkulatoren regne ut hvor mange feller du trenger.
 
 ## Når du åpner – april og mai
@@ -2215,11 +2215,11 @@ Mus går helst langs vegger og beveger seg ofte bare noen få meter fra reiret. 
 
 - Sjekk ofte, og flytt fellene hvis de står urørt i flere dager.
 
-Klappfeller er det vanligste og mest effektive. Det finnes også flerfangstfeller som tar musene levende, og elektroniske feller. Limfeller og drukningsfeller er ikke lov. Fellekalkulatoren regner ut hvor mange du trenger ut fra boligen og sporene.
+Klappfeller er det vanligste og mest effektive. Det finnes også flerfangstfeller som tar musene levende, og elektroniske feller. Limfeller og drukningsfeller er ikke lov. Mer om typer, plassering og åte i Musefeller: hvilken type, hvor de skal stå og hvilken åte som virker . Fellekalkulatoren regner ut hvor mange du trenger ut fra boligen og sporene.
 
 ## Gift eller ikke?
 
-Fra juni 2026 er det forbudt å selge musegift til privatpersoner. Nå er det bare skadedyrbekjempere og bønder med autorisasjon som kan bekjempe gnagere med gift. Ifølge FHI er giftfrie tiltak som klappfeller, sikring og fjerning av matkilder ofte nok. Gift brytes sakte ned og kan forgifte rovdyr og kjæledyr. Dessuten kan musene kan hamstre åten og dø inne i veggen, og da får du et luktproblem i stedet for et museproblem. Ultralydapparater og andre skremmere har ikke vist effekt.
+Fra juni 2026 er det forbudt å selge musegift til privatpersoner. Nå er det bare skadedyrbekjempere og bønder med autorisasjon som kan bekjempe gnagere med gift. Ifølge FHI er giftfrie tiltak som klappfeller, sikring og fjerning av matkilder ofte nok. Gift brytes sakte ned og kan forgifte rovdyr og kjæledyr. Dessuten kan musene kan hamstre åten og dø inne i veggen, og da får du et luktproblem i stedet for et museproblem. Ultralydapparater og andre skremmere har ikke vist effekt. Les Virker ultralyd mot mus og rotter?
 
 ## Lukter det dødt fra veggen?
 
@@ -3630,6 +3630,381 @@ Kilder:
 - FHI Skadedyrhåndboka: Skrukketroll: https://fhi.no/sk/skadedyrhandboka/smadyr-andre/skrukketroll
 - FHI Skadedyrveilederen: Skrukketroll: https://www.fhi.no/nettpub/skadedyrveilederen/smadyr-andre/skrukketroll/
 - Finansklagenemnda 2026-547: Skrukketroll og fukt: https://publisering.finkn.no/api/statements/openPDF/2026-547
+
+---
+
+# Virker ultralyd mot mus og rotter? Dette sier forskningen
+URL: https://kryp.as/artikler/ultralyd-mot-mus.html
+Oppdatert: 2026-11-29
+
+Ultralydskremmere selges som en enkel og giftfri måte å bli kvitt mus og rotter på: sett støpselet i veggen, så forsvinner de. Det høres for godt ut til å være sant, og ifølge Folkehelseinstituttet er det nettopp det.
+
+Kort fortalt:
+- FHI anbefaler ikke ultralydapparater eller lukt-skremmere mot mus og rotter, fordi det ikke er vist at de virker.
+- Tester har vist at gnagerne reagerer de første timene og så venner seg til lyden. Lyden går heller ikke gjennom vegger og møbler.
+- Det som virker: tett åpninger større enn 6 mm, sett nok feller langs veggene og fjern maten.
+
+Det er lett å forstå hvorfor ultralydskremmere selger godt. De er giftfrie, du slipper å tømme feller, og du trenger ikke å krype rundt grunnmuren med lommelykt. Men det er nettopp tettingen og fellene som får musene ut, og et apparat i stikkontakten gjør ikke den jobben for deg.
+
+## Hva sier Folkehelseinstituttet?
+
+Folkehelseinstituttet (FHI) anbefaler ikke ultralydapparater eller kjemiske avskrekkingsmidler mot mus og rotter, fordi det ikke er vist at de virker. Rådet fra FHI er det samme som det alltid har vært: hindre at dyrene kommer inn, fjern maten og bruk feller.
+
+## Hva sier forskningen?
+
+Ultralydskremmere har vært solgt i flere tiår, og de har vært testet flere ganger:
+
+- Danske tester. Statens Skadedyrlaboratorium i Danmark testet 11 ulike apparater, også med varierende frekvenser og tilfeldige pauser. Rottene holdt seg unna i alt fra en halv time til tre timer. Etter det var det ingen varig effekt på hvordan de oppførte seg.
+
+- Advarsel fra amerikanske myndigheter. I 2001 sendte det amerikanske forbrukertilsynet FTC advarsler til over 60 produsenter og forhandlere. Påstandene om at apparatene fjerner skadedyr, måtte dokumenteres med vitenskapelige studier.
+
+- En ny svensk pilotstudie. I 2025 testet forskere fra SLU og Luleå tekniska universitet en ny type skremmer på rotter i kjelleren til et boligbygg i Göteborg. Lyden etterligner rottenes egne varselsignaler. Aktiviteten gikk tydelig ned i forsøksuken, mest i én korridor. Men det var ett bygg, tre uker og bare rotter, og forskerne skriver selv at tidligere studier viser at rotter raskt venner seg til lyd hvis det ikke kombineres med andre tiltak.
+
+Den svenske studien er interessant, men den er en pilotstudie av én ny type apparat. Den sier lite om de vanlige ultralydpluggene som selges mot mus, og ingenting om hvordan det går etter noen måneder.
+
+## Hvorfor virker det så dårlig i et hus?
+
+- Lyden stopper ved første hinder. Ultralyd går ikke gjennom vegger, gulv og møbler. Musene bor nettopp inne i vegger, under gulv og bak skap, der lyden ikke når.
+
+- Dyrene venner seg til det. En ny lyd skremmer først. Når ingenting farlig skjer, blir den en del av bakgrunnen.
+
+- Mat og varme veier tyngre. En mus som har funnet et varmt sted med mat om høsten, har gode grunner til å bli værende.
+
+## Peppermynteolje, kanel og andre kjerringråd
+
+Peppermynteolje på bomullsdotter er det rådet som går igjen oftest. Det finnes ingen god dokumentasjon på at det holder mus borte. Lukten forsvinner i løpet av kort tid, og den når ikke inn i veggene der musene holder til. Det samme gjelder kanel, nellik, kamferkuler og lignende.
+
+Stålull blir ofte nevnt som tetting. Det kan stoppe en mus midlertidig, men det ruster og smuldrer, særlig ute og i fuktige kjellere. FHI nevner metallnetting, metallbeslag, betong og tettepasta som materialer musene ikke gnager seg gjennom.
+
+## Dette virker
+
+- Tett alle åpninger større enn 6 millimeter. Kommer en blyant gjennom, kommer en mus gjennom. Se særlig etter åpninger rundt rør og kabler, ved grunnmuren og under dører. Bruk sjekklisten Tett huset før vinteren .
+
+- Sett nok feller, og på riktig sted. Langs veggene, to og to, der du har sett spor. Les Musefeller: hvilken type, hvor de skal stå og hvilken åte som virker , og la fellekalkulatoren regne ut hvor mange du trenger.
+
+- Fjern maten. Tørrvarer, fuglefrø og dyrefôr i tette bokser av metall eller hard plast. Feller med god åte virker dårlig når det ligger mat fritt.
+
+Er det rotter i huset, eller hører du dyr i veggene som du ikke finner veien inn til, bør du kontakte en godkjent skadedyrbekjemper. Les Før du ringer skadedyrfirma .
+
+## Vil du likevel prøve?
+
+Skremmere er lovlige, og noen synes det er verdt et forsøk i en bod eller garasje. Bruk det i så fall som et tillegg, aldri i stedet for tetting og feller. Følg med på sporene. Ser du fortsatt ferske ekskrementer etter en uke, virker det ikke hos deg heller.
+
+## Vanlige spørsmål
+
+**Virker ultralyd mot mus?**
+Det er ikke dokumentert. Folkehelseinstituttet anbefaler ikke ultralydapparater eller andre skremmere mot mus og rotter, fordi det ikke er vist at de virker. Eldre tester fant at dyrene bare reagerte de første timene.
+
+**Virker peppermynteolje mot mus?**
+Det finnes ingen god dokumentasjon på at peppermynteolje holder mus borte. Lukten forsvinner raskt, og en sulten mus som har funnet mat og ly, lar seg sjelden skremme av den.
+
+**Hvorfor sier noen at ultralyd virker?**
+Musene kan holde seg unna i noen timer eller dager etter at apparatet er satt i. Samtidig går bestanden ofte ned av andre grunner, for eksempel fordi du har ryddet, tettet eller satt feller. Da er det lett å gi apparatet æren.
+
+**Er det farlig for kjæledyr?**
+Hunder og katter hører frekvenser som mennesker ikke hører, og marsvin, kaniner, hamstere og andre gnagere som kjæledyr kan bli plaget av lyden. Les bruksanvisningen og følg med på dyrene dine hvis du bruker et slikt apparat.
+
+Kilder:
+- FHI: Bekjempelse av mus og rotter: https://www.fhi.no/sk/skadedyrbekjempelse/bekjempelse-av-mus-og-rotter/
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+- Rodent Pest Management: kapittel om tester av ultralydapparater ved Statens Skadedyrlaboratorium i Danmark: https://www.taylorfrancis.com/books/9781351076456/chapters/10.1201/9781351076456-26
+- Iowa State University: FTC advarer produsenter av ultralydskremmere (2001): https://yardandgarden.extension.iastate.edu/article/2001/8-24-2001/ultrasonic.html
+- SLU: Utvärdering av råttskrämma på vild population av råttor – en pilotstudie (2025): https://pub.epsilon.slu.se/id/document/20453362
+- Ask Extension: Is peppermint oil an effective mouse deterrent?: https://ask.extension.org/kb/faq.php?id=818750
+
+---
+
+# Musefeller: hvilken type, hvor de skal stå og hvilken åte som virker
+URL: https://kryp.as/artikler/musefeller.html
+Oppdatert: 2026-11-29
+
+De fleste museproblemer løses med vanlige feller. Men en felle midt på gulvet med en ostebit på gjør lite nytte. Det som avgjør, er hvor fellene står, hvor mange de er, og at du sjekker dem ofte.
+
+Kort fortalt:
+- Sett fellene langs veggene der du ser spor, to og to, med utløseren mot veggen. Mus går helst langs vegger.
+- Peanøttsmør, sjokolade, nøtter, rosiner og leverpostei er god åte. Bruk lite, og fest den godt.
+- Sjekk fellene hver dag. Limfeller og drukningsfeller er ikke lov.
+
+Feller er det tiltaket Folkehelseinstituttet anbefaler mot mus i hus og hytte, sammen med tetting. De virker raskt, du ser resultatet, og du slipper døde mus inne i veggene, slik du kan få med gift. Men en felle virker bare der musa faktisk går.
+
+## Hvilken felle skal du velge?
+
+- Klappfelle. Den vanligste og mest effektive. Billig, enkel og dreper raskt når den er satt riktig. Velg gjerne modeller i plast med stor utløser, de er lettere å spenne og tømme enn de gamle trefellene.
+
+- Elektrisk felle. Musa går inn i en boks og får et dødelig støt. Dyrere, men lettvint å tømme og fin der du ikke vil se fangsten.
+
+- Flerfangstfelle. Tar musene levende, flere om gangen. Passer i en hytte som står tom lenge, eller hvis du ikke vil avlive dyrene. Den må sjekkes ofte, for musene dør av sult og stress hvis de blir sittende.
+
+- Fellebokser. En vanlig klappfelle inne i en låsbar boks. Bruk det der det er barn eller kjæledyr. Les også Skadedyr med barn og kjæledyr i huset .
+
+Limfeller og drukningsfeller er ikke lov. De gir dyrene en langsom og plagsom død.
+
+## Hvor skal fellene stå?
+
+Dette er det viktigste rådet i hele artikkelen. Mus går helst langs vegger og beveger seg ofte bare noen få meter fra reiret. En felle ute på gulvet blir gått rundt.
+
+- Langs veggen, der du har sett ekskrementer eller gnag, med utløseren vendt mot veggen.
+
+- To og to, 2–3 centimeter fra hverandre. En mus som hopper over den første, går ofte i den andre.
+
+- Bak og under: bak kjøleskap og komfyr, i skapet under vasken, under kjøkkenbenken og langs sokkelen.
+
+- I alle etasjer der det er spor, også på loftet, i kjelleren og i boden inntil huset.
+
+- Oppe og nede. Mus klatrer godt. Ser du spor på hyller eller oppe ved taket, sett feller der også.
+
+Er du usikker på hvor musene går, kan du strø et tynt lag mel eller talkum langs veggen der du mistenker aktivitet. Dagen etter ser du fotsporene.
+
+## Åte som virker
+
+Peanøttsmør, sjokolade, nøtter, rosiner og leverpostei fungerer godt. Bruk en liten klatt som sitter godt fast på utløseren, så musa må dra i den. For mye åte gjør at musa kan spise uten å utløse fella. Ost, som i tegneseriene, tørker fort og er ikke det beste valget.
+
+Åten må konkurrere med annen mat. Rydd bort tørrvarer, fuglefrø, dyrefôr og smuler, ellers har musa ingen grunn til å gå i fella.
+
+## Hvor mange feller trenger du?
+
+Flere enn du tror. Én mus du ser, betyr ofte flere du ikke ser, og husmus formerer seg raskt. Det er bedre med mange feller noen dager enn få feller i flere uker. Fellekalkulatoren regner ut et forslag ut fra boligen og sporene du har funnet.
+
+## Sjekk fellene hver dag
+
+Gå over fellene hver dag. En felle som har slått, fanger ikke flere før den er satt opp igjen, og dyr i levendefeller må ikke bli sittende. Bruk hansker når du tømmer, og legg døde mus i en tett pose i restavfallet. Der det har vært mye mus, bør du lese Rengjøring etter mus før du begynner å rydde.
+
+Noter hvor du får fangst. Der det er flest fangster og ekskrementer, er det trolig en inngang i nærheten.
+
+## Hvorfor går ikke musa i fella?
+
+- Fellene står feil. Flytt dem helt inntil veggene der sporene er ferskest.
+
+- Det er for få feller. Sett flere, to og to.
+
+- Musa har bedre mat. Rydd bort det den ellers spiser.
+
+- Åten blir spist, men fella slår ikke. Bruk mindre åte, fest den bedre, eller juster fella så den løser ut lettere.
+
+- Musene kommer stadig inn. Da fanger du nye hele tiden. Finn veien inn og tett den. Les Mus i huset om høsten: finn hullet før musa gjør det .
+
+## Levende fangst: slipp dem langt unna
+
+Bruker du flerfangstfelle, må du slippe musene et godt stykke fra huset. Setter du dem ut i hagen, er de ofte tilbake i løpet av kort tid. Skogmus og klatremus som slippes ut midt på vinteren, har dårlige odds uansett, så tetting er den beste dyrevelferden.
+
+## Når er musene borte?
+
+En god tommelfingerregel er at fellene har stått uten fangst og at du ikke har sett ferske ekskrementer på to uker. Tett der musene kom inn før du tar fellene bort, og la gjerne et par feller stå langs veggene i boden eller på loftet gjennom vinteren.
+
+Ultralydskremmere og lukter erstatter ikke feller. Les Virker ultralyd mot mus og rotter?
+
+## Vanlige spørsmål
+
+**Hva er den beste åten i en musefelle?**
+Peanøttsmør, sjokolade, nøtter, rosiner og leverpostei fungerer godt. Bruk en liten klatt som sitter fast på utløseren, så musa må jobbe for å få den løs. Ost tørker fort og er ikke det beste valget.
+
+**Hvor skal musefella stå?**
+Langs veggen der du har sett ekskrementer eller gnag, med utløseren vendt mot veggen. Sett dem gjerne to og to, 2–3 centimeter fra hverandre. Mus klatrer godt, så sett også feller på hyller og oppe ved taket der du ser spor.
+
+**Hvor ofte skal jeg sjekke musefellene?**
+Hver dag. Det er av hensyn til dyrene, og fordi en felle som har slått, ikke fanger flere før den er satt opp igjen.
+
+**Hvorfor går ikke musa i fella?**
+Som regel står fellene feil, de er for få, eller musa har annen mat. Flytt fellene inntil veggene der sporene er ferske, sett flere, og rydd bort det musene ellers spiser.
+
+**Er limfeller lov?**
+Nei. Limfeller og drukningsfeller er ikke lov å bruke mot mus og rotter i Norge.
+
+**Hvordan vet jeg at musene er borte?**
+En god tommelfingerregel er at fellene har stått uten fangst og at du ikke har sett ferske ekskrementer på to uker. Ferske ekskrementer er myke og blanke, gamle er harde og matte. Tett der musene kom inn før du tar fellene bort.
+
+Kilder:
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+- FHI: Bekjempelse av mus og rotter: https://www.fhi.no/sk/skadedyrbekjempelse/bekjempelse-av-mus-og-rotter/
+- Huseierne: Se opp for mus: https://www.huseierne.no/hus-bolig/tema/skadedyr/se-opp-for-mus/
+
+---
+
+# Mus i bilen, bobilen og båten: slik unngår du gnagskader
+URL: https://kryp.as/artikler/mus-i-bilen.html
+Oppdatert: 2026-11-29
+
+En varm motor og en stille garasje er fristende for mus når det blir kaldt. I bilen gnager de på ledninger, isolasjon og interiør, og i bobilen og båten finner de puter og matrester. Skadene kan bli dyre, og ofte dekker ikke forsikringen dem.
+
+Kort fortalt:
+- Mus kommer oftest inn via motorrommet. Se etter muselort, gnag på ledninger og reirmateriale i motorrommet og ved kupéfilteret.
+- Fjern mat, puter og filler fra kjøretøyet, og sett feller langs veggene i garasjen.
+- Delkasko dekker som hovedregel ikke gnagskader. Sjekk forsikringen før vinteren.
+
+Ifølge forsikringsselskapet Fremtind meldes det inn rundt 1500 skader på biler hvert år som skyldes mus og andre gnagere. De fleste skjer om høsten og vinteren, når musene trekker mot varme og ly, og når bilen, bobilen eller båten står stille lenge.
+
+## Slik ser du at det har vært mus i bilen
+
+- Muselort i motorrommet, i bagasjerommet eller i kupeen. Små, mørke korn på 3–6 millimeter med spisse ender.
+
+- Gnag på ledninger, slanger, isolasjon og plast i motorrommet, eller på seter og tepper.
+
+- Reirmateriale: isolasjon, papir, gress og løv samlet i hjørner av motorrommet eller ved luftinntaket til kupeen.
+
+- Lukt fra ventilasjonen når du slår på viften, eller vond lukt som kan komme fra en død mus.
+
+- Varsellamper og elektronikk som oppfører seg rart, etter at bilen har stått.
+
+Mus kommer oftest inn via motorrommet. Derfra kan de komme videre gjennom ventiler, kabelgjennomføringer og rundt pedaler og rattstamme. De trenger bare noen få millimeter.
+
+## Hvorfor er det så dyrt?
+
+Moderne biler har mange meter med ledninger og mye elektronikk, og elbiler har enda flere kabler. En gnagd ledning kan være vanskelig å finne og dyr å reparere. I verste fall kan skadede ledninger gi kortslutning og brann. Ifølge Bytt.no kan en mus i motorrommet gjøre skade for over 100 000 kroner.
+
+## Slik holder du musene ute av bilen
+
+- Fjern all mat. Støvsug kupeen for smuler, og ta ut sjokolade, nøtter, fuglefrø og dyrefôr.
+
+- Fjern reirmateriale. Filler, polergarn, papir og tekstiler i bagasjerommet er fine reirplasser. Legg slikt i lukkede metallbokser.
+
+- Hold garasjen tett. Musene kommer til bilen via garasjen. Tett åpninger større enn 6 millimeter, og sett børstelist nederst på porten. Les Tett huset før vinteren , rådene gjelder garasjen også.
+
+- Sett feller i garasjen. Langs veggene, to og to, med utløseren mot veggen. Se Musefeller: hvilken type, hvor de skal stå og hvilken åte som virker .
+
+- Ikke ha mat og fôr i garasjen. Sekker med fuglefrø, hundefôr og hagefrø trekker mus til.
+
+- Åpne panseret og se etter. Særlig når bilen har stått noen dager. Sjekk også luftinntaket til kupeen under panseret.
+
+- Bruk bilen. En bil som kjøres jevnlig, er mindre fristende enn en som står urørt i ukevis.
+
+## Bobil og campingvogn
+
+En bobil eller campingvogn i vinteropplag har alt en mus trenger: puter, madrasser, skap og ofte litt mat. Før du setter den bort:
+
+- Ta ut all mat, også krydder, kaffe og te.
+
+- Ta ut eller pakk inn puter, dyner og tekstiler i tette poser eller kasser.
+
+- La skapdørene stå åpne, så du lettere ser spor når du sjekker.
+
+- Se etter åpninger rundt kabler, gass, vann og avløp under vogna, og tett dem med metallnetting eller tettepasta.
+
+- Sett feller inne, langs veggene og i skap, og sjekk dem når du er innom.
+
+## Båten i vinteropplag
+
+Det samme gjelder båten. Ta i land puter, tekstiler og all mat, og lukk luker og ventiler så godt det lar seg gjøre. Står båten i et naust eller en hall, sett feller langs veggene der, og sjekk båten noen ganger i løpet av vinteren.
+
+## Hjelper ultralyd i bilen?
+
+Det selges ultralydskremmere for bil, og noen bilorganisasjoner nevner dem som et mulig tiltak. Men det er ikke dokumentert at de holder mus borte over tid, verken i hus eller bil. Les Virker ultralyd mot mus og rotter? Rydding, tett garasje og feller virker bedre.
+
+## Har du funnet mus i bilen?
+
+- Fjern reir og ekskrementer med hansker og munnbind. Fukt ekskrementene før du tørker opp, og ikke støvsug tørt. Les Rengjøring etter mus .
+
+- Bytt kupéfilteret hvis det har vært mus ved luftinntaket.
+
+- Se etter gnag på ledninger og slanger. Ser du skader, eller lyser det varsellamper, få bilen sjekket på verksted før du kjører langt.
+
+- Kontakt forsikringsselskapet. Delkasko dekker som hovedregel ikke gnagskader. Med full kasko kan skaden være dekket, men vilkårene varierer.
+
+- Finn ut hvordan musene kom til bilen, og tett garasjen.
+
+## Vanlige spørsmål
+
+**Hvordan kommer mus inn i bilen?**
+Oftest via motorrommet. Derfra kan de komme videre gjennom ventiler, gjennomføringer for kabler og rundt pedaler og rattstamme. De trenger bare noen få millimeter.
+
+**Dekker forsikringen museskader på bilen?**
+Delkasko dekker som hovedregel ikke gnag på ledninger eller interiør. Med full kasko kan skaden være dekket, men vilkårene varierer. Sjekk forsikringen din før bilen settes bort for vinteren.
+
+**Hjelper ultralyd mot mus i bilen?**
+Det er ikke dokumentert at ultralydskremmere holder mus borte, verken i hus eller bil. Rydding, feller i garasjen og jevnlig sjekk av motorrommet virker bedre.
+
+**Kan mus i bilen føre til brann?**
+Ja, i verste fall. Gnagde ledninger kan gi kortslutning. Oftere fører det til feil i elektronikken og varsellamper. Ser du gnag på ledninger, bør bilen sjekkes på verksted før du kjører langt.
+
+Kilder:
+- DNB/Fremtind: Slik gjør du bilen mindre attraktiv for musa: https://www.dnb.no/dnbnyheter/no/samfunn/slik-gjor-du-bilen-mindre-attraktiv-for-musa
+- NAF: Slik kan du unngå mus i bilen: https://kommunikasjon.ntb.no/pressemelding/17896185/slik-kan-du-unnga-mus-i-bilen?publisherId=2126680
+- Tek.no: If advarer mot mus i elbil: https://www.tek.no/nyheter/nyhet/i/5EL8rX/advarer-mot-mus-i-elbil
+- Bytt.no: Museskader på bilen – dekker forsikringen?: https://www.bytt.no/forsikring/bilforsikring/a-abag/museskader-pa-bilen-dekker-forsikringen-din-regningen-pa-100-000-kroner
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
+
+---
+
+# Spissmus i huset: ikke en mus, og sjelden et problem
+URL: https://kryp.as/artikler/spissmus.html
+Oppdatert: 2026-11-29
+
+Fant du en liten, mørk «mus» med lang snute og nesten ingen øyne? Da er det trolig en spissmus. Den er ikke en gnager, den spiser insekter, og den gjør sjelden skade i huset.
+
+Kort fortalt:
+- Spissmus er ikke en mus. Den er en insektspiser med lang, spiss snute, bitte små øyne og kort, fløyelsmyk pels.
+- Den gnager ikke på huset og samler ikke mat innendørs. Ofte har den kommet inn ved et uhell.
+- Slipp den ut. Spissmus kan ikke jaktes og regnes som fredet etter naturmangfoldloven.
+
+Spissmus er blant de vanligste pattedyrene i norsk natur, men de færreste ser dem. De lever i gress, kratt, kompost og løv, og de er aktive både dag og natt. Av og til havner en inne i en kjeller, en bod eller et hus, og da blir den ofte forvekslet med en mus.
+
+## Slik kjenner du igjen en spissmus
+
+- Lang, spiss og bevegelig snute som stikker godt fram foran munnen.
+
+- Bitte små øyne og ører som nesten skjules i pelsen.
+
+- Kort, tett og fløyelsmyk pels. Krattspissmusa, som er den vanligste, er sjokoladebrun på ryggen, gråhvit på buken og har en gulbrun stripe imellom.
+
+- Liten, ofte mindre enn en mus, med kortere hale.
+
+En mus har butt snute, store, mørke øyne og tydelige ører. Er du i tvivl, se husmus og skogmus i leksikonet.
+
+## Hvilke spissmus finnes i Norge?
+
+Krattspissmus, som tidligere ble kalt vanlig spissmus, er den du oftest ser. I tillegg finnes blant annet dvergspissmus og vannspissmus. I Rogaland finnes også husspissmus, som ofte lever tett på hus og bygninger og kjennes på hvite tannspisser. Andre norske spissmus har rødbrune tannspisser.
+
+## Er spissmus et skadedyr?
+
+Nei. Spissmus spiser insekter, mark, edderkopper og snegler, ikke matvarene dine. Den gnager ikke hull i vegger, isolasjon eller ledninger slik mus gjør, og den samler ikke mat i skapene. I hagen gjør den nytte ved å spise insekter og små snegler.
+
+Spissmus har et høyt stoffskifte og må spise ofte. En spissmus som er stengt inne uten mat, overlever ikke lenge.
+
+## Hvorfor kommer den inn?
+
+Som regel ved et uhell. Den følger etter insekter, søker ly når det blir kaldt, eller kommer inn gjennom en åpen dør eller en glipe ved grunnmuren. Katten kan også bære den inn. Spissmus har kjertler med sterk lukt, og katter fanger dem gjerne uten å spise dem.
+
+## Slik får du den ut
+
+- Åpne en dør ut og gi den tid. Ofte finner den veien selv.
+
+- Vil den ikke ut, legg en boks over den og skyv et stivt ark under. Bruk hansker, den kan bite.
+
+- Slipp den ut i kratt eller høyt gress et stykke fra huset.
+
+Spissmus kan ikke jaktes. Etter naturmangfoldloven er utgangspunktet at viltlevende dyr er fredet, og det gjelder spissmus. Ikke bruk gift eller avliv den, men slipp den ut.
+
+## Kommer det stadig inn dyr?
+
+Finner du spissmus inne flere ganger, er det en glipe et sted. Den samme veien kan mus bruke. Tett åpninger større enn 6 millimeter rundt rør, ved grunnmuren og under dører, og sett børstelist nederst på kjellerdøra. Bruk sjekklisten Tett huset før vinteren .
+
+Finner du både dyr og små, mørke ekskrementer på kjøkkenbenken eller i skapene, er det mest sannsynlig mus. Les Musebæsj, rottelort eller flaggermus?
+
+## Døde spissmus om høsten
+
+Spissmus lever kort, de fleste bare rundt ett år. Om høsten dør mange av de gamle dyrene, og da finner man dem på veier, stier og trapper. Det er naturlig og ikke et tegn på gift eller sykdom i området. Bruk hansker eller en pose når du fjerner dem.
+
+## Vanlige spørsmål
+
+**Er spissmus en mus?**
+Nei. Spissmus ligner på mus, men hører til en annen gruppe pattedyr. Den er en insektspiser og ikke en gnager. Den spiser insekter, mark, edderkopper og snegler.
+
+**Er spissmus farlig?**
+Nei, men den kan bite hvis du tar i den med bare hender. Bruk hansker eller en boks hvis du må flytte den.
+
+**Hvorfor finner katten spissmus, men spiser dem ikke?**
+Spissmus har kjertler som gir en sterk lukt og smak. Katter fanger dem gjerne, men lar dem ofte ligge.
+
+**Hvorfor ligger det døde spissmus på veien om høsten?**
+Spissmus lever kort, de fleste rundt ett år. Om høsten dør mange av de gamle dyrene, og da finner man dem oftere.
+
+**Kan jeg bruke musefeller mot spissmus?**
+Det bør du ikke. Spissmus regnes som fredet. Bruker du feller mot mus, kan det likevel hende at en spissmus går i dem. Fang den heller levende og slipp den ut.
+
+Kilder:
+- Store norske leksikon: Krattspissmus: https://snl.no/krattspissmus
+- Store norske leksikon: Husspissmus: https://snl.no/husspissmus
+- Lovdata: Naturmangfoldloven § 15: https://lovdata.no/dokument/NL/lov/2009-06-19-100
+- FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
 
 ---
 
