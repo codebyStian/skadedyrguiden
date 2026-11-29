@@ -25,6 +25,9 @@ IMG = {"mus": "mus", "rotte": "rotte", "veggedyr": "veggedyr", "skjeggkre": "skj
        "jordmaur": "maur", "melmoll": "melmoll", "skogmus": "region-midt", "flatt": "region-sor"}
 
 
+ALIAS = {"veggedyr": "vegglus"}
+
+
 def build(head, foot, prod, recs=None):
     from faq import FAQ
     from articles import ARTICLES, EXTRA
@@ -64,8 +67,14 @@ summary{{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:f
         slug = SLUG[s["id"]]
         body = lexicon.page(s, kb=kb, byid=byid, slugs=SLUG, img=IMG.get(s["id"]), imgs=IMG, rel=[r for r in REL.get(s["id"], []) if r in titles], titles=titles,
                             artimg=artimg, stats=stats, shop=SHOP.format(CAT.get(s["group"], "insekter"), "leksikon-" + slug))
-        desc = f'{s["name"]} ({s["latin"]}): kjennetegn, forvekslingsarter og hva du gjør. Basert på Folkehelseinstituttets skadedyrhåndbok.'
-        (L / f"{slug}.html").write_text(head(f'{s["name"]}: kjennetegn, forveksling og råd – Kryp.as', desc, "../") + body + foot("../"), encoding="utf-8")
+        import hubs
+        hl = hubs.species_hub_link(slug)
+        if hl and "</aside>" in body:  # som eget kort nederst i sidekolonnen
+            i = body.rfind("</aside>"); body = body[:i] + hl + body[i:]
+        alias = ALIAS.get(s["id"])  # folkelige navn folk søker på, f.eks. «vegglus»
+        nm = f'{s["name"]} ({alias})' if alias else s["name"]
+        desc = f'{nm} ({s["latin"]}): kjennetegn, forvekslingsarter og hva du gjør. Basert på Folkehelseinstituttets skadedyrhåndbok.'
+        (L / f"{slug}.html").write_text(head(f'{nm}: kjennetegn, forveksling og råd – Kryp.as', desc, "../") + body + foot("../"), encoding="utf-8")
         ph = lexicon.PHOTOS.get(s["id"])
         # Første bilde er det største elementet på mobil: last det først. Resten lazy-loades.
         load = 'fetchpriority="high"' if not cards else 'loading="lazy"'
@@ -157,6 +166,7 @@ def articles_index(head, foot):
 <span class="small mute">{H.escape(a["cat"])}</span><b>{H.escape(a["title"])}</b>{f'<span class="mute" style="font-size:15px">{H.escape(a.get("lead", "")[:140])}…</span>' if a.get("lead") else ""}</a>''' for i, a in enumerate(arts))
     body = f'''<section class="band"><div class="wrap"><span class="kicker">Råd og løsninger</span><h1 style="font-size:clamp(40px,5.4vw,72px)">Hva gjør <em>jeg</em>?</h1>
 <p class="mute" style="font-size:19px;max-width:56ch">{len(arts)} artikler om hva du gjør når skadedyrene er der: slik blir du kvitt dem, slik forebygger du, og når du bør få hjelp. Basert på Folkehelseinstituttet og andre offentlige kilder. Vil du først finne ut hvilket dyr det er? Se <a href="../leksikon/index.html">Kjenn igjen</a>.</p>
+<p class="small" style="margin:6px 0 0">Temaer: {" · ".join(f'<a href="../tema/{h["slug"]}.html">{H.escape(h["name"])}</a>' for h in __import__("hubs").HUBS)}</p>
 <div class="afil" id="af"><button type="button" aria-pressed="true" data-c="">Alle</button>{"".join(f'<button type="button" aria-pressed="false" data-c="{H.escape(c)}">{H.escape(c)}</button>' for c in cats)}</div>
 <div class="agrid" id="ag">{cards}</div></div></section>
 <script>document.getElementById("af").onclick=e=>{{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#af button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("#ag a").forEach(a=>a.hidden=b.dataset.c&&a.dataset.c!==b.dataset.c)}}</script>'''

@@ -4,6 +4,9 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "site"
 SHOP = "https://skadedyrbutikken.no/produkter/{}?utm_source=kryp.as&utm_medium=referral&utm_campaign={}"
 
+from hubs import hub_link
+
+
 def head(title, desc, base):
     return f'''<!DOCTYPE html>
 <html lang="nb">
@@ -34,7 +37,7 @@ def foot(base):
 <footer class="band"><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="{base}index.html">Kryp.as<i></i></a><p>Kunnskap om skadedyr i hus, hage og bedrift. Fra Skadedyrbutikken.</p></div>
-    <div><h2>Les</h2><ul><li><a href="{base}leksikon/index.html">Kjenn igjen (leksikon)</a></li><li><a href="{base}artikler/index.html">Råd og løsninger</a></li><li><a href="{base}podkast.html">Podkast</a></li></ul></div>
+    <div><h2>Les</h2><ul><li><a href="{base}leksikon/index.html">Kjenn igjen (leksikon)</a></li><li><a href="{base}artikler/index.html">Råd og løsninger</a></li><li><a href="{base}tema/index.html">Temaer</a></li><li><a href="{base}podkast.html">Podkast</a></li></ul></div>
     <div><h2>Verktøy</h2><ul><li><a href="{base}index.html#hvadet">Hva er det?</a></li><li><a href="{base}index.html#kalender">Sesongkalender</a></li><li><a href="{base}om-kryp.html">Om Kryp.as</a></li></ul></div>
     <div><h2>Handle</h2><ul><li><a href="{SHOP.format('gnagere','footer')}">Gnagere</a></li><li><a href="{SHOP.format('insekter','footer')}">Insekter</a></li><li><a href="https://skadedyrbutikken.no/kundeservice/frakt-og-levering?utm_source=kryp.as&utm_medium=referral&utm_campaign=footer">Frakt og levering</a></li></ul></div>
   </div>
@@ -422,7 +425,7 @@ def regional_pages():
 <div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../om-kryp.html#{AUTHORS[a.get("author", "kenneth-ervik")]["slug"]}" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHORS[a.get("author", "kenneth-ervik")]["name"]}</a>, {AUTHORS[a.get("author", "kenneth-ervik")]["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span></div>{chk}</div>
 <div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a["img"]}.webp" alt="{alt}" fetchpriority="high" onerror="this.parentNode.dataset.ph=1;this.remove()"></div>
 </div></section>
-<article class="band"><div class="art">{kort}{pod}{toc}{body}
+<article class="band"><div class="art">{hub_link(a["slug"])}{kort}{pod}{toc}{body}
 {box}
 {kjenn(a["slug"])}
 {(f'<div class="box"><b>Vil du ha en trinn-for-trinn-guide?</b>Skadedyrbutikken har en egen guide til dette: <a href="{H.escape(a["guide"][1])}" rel="noopener">{H.escape(a["guide"][0])} →</a></div>') if a.get("guide") else ""}
@@ -450,6 +453,10 @@ def regional_pages():
 if __name__ == "__main__":
     regional_pages()
     import extra, lexicon; lexicon.BOOK = book_card; extra.build(head, foot, prod, recs); extra.newsletter_pages(head, foot); extra.credits_page(head, foot); extra.articles_index(head, foot)
+    import hubs, json as _json
+    from articles import ARTICLES as _ALL
+    _kb = _json.loads((ROOT.parent / "kb/species.json").read_text())["species"]
+    hubs.build(head, foot, ROOT, {x["slug"]: x for x in _ALL}, {extra.SLUG[s["id"]]: s["name"] for s in _kb})
     for path, (title, desc, body) in ARTICLES.items():
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")

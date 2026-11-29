@@ -62,6 +62,7 @@ def crumbs(items):
 
 def main():
     from articles import ARTICLES, EXTRA
+    from hubs import HUBS, HOME as HUB_HOME
     from faq import FAQ
     arts = {a["slug"]: a for a in ARTICLES + EXTRA}
     import page as _page
@@ -111,7 +112,9 @@ def main():
                 art["audio"] = {"@type": "AudioObject", "name": f"Kryp & kunnskap #{e['n']}: {e['title']}", "description": e["desc"],
                                 "contentUrl": f"{BASE}/assets/podcast/{e['slug']}.mp3", "encodingFormat": "audio/mpeg", "inLanguage": "nb-NO"}
             if a.get("about"): art["about"] = [{"@type": "Thing", "name": n} for n in a["about"]]
-            ld += [art, {"@context": "https://schema.org", **crumbs([home, ("Råd og løsninger", BASE + "/artikler/"), (a.get("title", title), u)])}]
+            hb = HUB_HOME.get(slug)  # brødsmuler via temasiden når artikkelen hører til et tema
+            mid = ("Temaer", BASE + "/tema/"), (hb["name"], f"{BASE}/tema/{hb['slug']}.html") if hb else None
+            ld += [art, {"@context": "https://schema.org", **crumbs([home, *(mid if hb else [("Råd og løsninger", BASE + "/artikler/")]), (a.get("title", title), u)])}]
             if a.get("faq"):
                 ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(ans)}} for q, ans in a["faq"]]})
@@ -160,6 +163,19 @@ def main():
                                  **({"about": {"@type": "Article", "url": f"{BASE}/artikler/{e['articles'][0]}.html"}} if e["articles"] else {})} for e in EPS]},
                    {"@context": "https://schema.org", **crumbs([home, ("Podkast", u)])}]
             img = BASE + "/assets/img/studio.webp"; otype = "website"
+        elif rel.startswith("tema/"):
+            hslug = rel[5:-5]
+            hb = next((x for x in HUBS if x["slug"] == hslug), None)
+            if hb:
+                items = [a for a in ARTICLES + EXTRA if a["slug"] in set(hb["start"] + [s for _, g in hb["groups"] for s in g])]
+                ld += [{"@context": "https://schema.org", "@type": "CollectionPage", "name": hb["h1"], "description": desc, "url": u, "inLanguage": "nb-NO",
+                        "publisher": ORG, "about": {"@type": "Thing", "name": hb["name"]},
+                        "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/artikler/{a['slug']}.html", "name": a["title"]} for i, a in enumerate(items)]}},
+                       {"@context": "https://schema.org", **crumbs([home, ("Temaer", BASE + "/tema/"), (hb["name"], u)])}]
+            else:
+                ld += [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Temaer", "description": desc, "url": u, "inLanguage": "nb-NO", "publisher": ORG},
+                       {"@context": "https://schema.org", **crumbs([home, ("Temaer", u)])}]
+            otype = "website"
         else:
             ld += [{"@context": "https://schema.org", **crumbs([home, (title.split(" – ")[0], u)])}]
             otype = "website"

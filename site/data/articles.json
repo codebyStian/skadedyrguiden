@@ -43,7 +43,7 @@
   "slug": "flatt-langs-kysten",
   "title": "Flått langs kysten: sjekk deg selv etter turen",
   "cat": "Flått",
-  "img": "region-sor",
+  "img": "flatt",
   "regions": [
    "ost",
    "sor",
@@ -401,7 +401,7 @@
   "slug": "mus-i-veggen",
   "title": "Lyder i veggen, taket eller på loftet? Slik finner du ut om det er mus – og hvor de kommer inn",
   "cat": "Gnagere",
-  "img": "mus",
+  "img": "musevegg",
   "regions": [
    "ost",
    "sor",
@@ -423,7 +423,7 @@
   "slug": "musebaesj",
   "title": "Musebæsj, rottelort eller flaggermus? Slik skiller du dem",
   "cat": "Gnagere",
-  "img": "mus",
+  "img": "musebaesj",
   "regions": [
    "ost",
    "sor",
@@ -450,7 +450,7 @@
   "slug": "rengjoring-etter-mus",
   "title": "Rengjøring etter mus: slik gjør du det uten å virvle opp smitte",
   "cat": "Gnagere",
-  "img": "mus",
+  "img": "rengjoring",
   "regions": [
    "ost",
    "sor",

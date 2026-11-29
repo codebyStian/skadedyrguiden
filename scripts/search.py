@@ -42,6 +42,8 @@ def main():
             faq = re.findall(r"<details><summary>(.*?)</summary>", h, re.S)
             if faq: e["q"] = [text(q) for q in faq]  # artikkelens egne spørsmål gjør den søkbar på hvordan folk spør
             out.append(e)
+        elif rel.startswith("tema/") and rel != "tema/index.html":
+            out.append(page_entry(rel, h, "Tema"))
         elif rel.startswith("leksikon/") and rel != "leksikon/index.html":
             e = page_entry(rel, h, "Leksikon")
             lat = first(r'<p class="lat">(.*?)</p>', h)
