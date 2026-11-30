@@ -149,7 +149,7 @@ Bildene er skalert, og noen er beskåret slik at dyret fyller bildet. Beskårne 
 <li>Skadedyrstatistikk: <a href="https://statistikk.fhi.no/skast/" rel="noopener">FHI Statistikk</a>.</li>
 <li>Vær: <a href="https://api.met.no/doc/License" rel="noopener">Data fra MET Norge</a> (CC BY 4.0), reserve: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</li>
 <li>Kart: fylkesgrenser fra <a href="https://www.kartverket.no/" rel="noopener">Kartverket</a> via <a href="https://github.com/robhop/fylker-og-kommuner" rel="noopener">robhop/fylker-og-kommuner</a> (CC BY 4.0), forenklet.</li>
-<li>Produktbilder og -navn: <a href="https://skadedyrbutikken.no/" rel="noopener">Skadedyrbutikken</a>.</li>
+<li>Produktbilder og -navn: <a href="https://skadedyrbutikken.no/?utm_source=kryp.as&amp;utm_medium=referral&amp;utm_campaign=kreditering" rel="noopener">Skadedyrbutikken</a>.</li>
 <li>Skrifter: Instrument Serif og Schibsted Grotesk (SIL Open Font License).</li>
 </ul></div></section>'''
     (ROOT / "kilder-og-lisenser.html").write_text(head("Kilder, foto og lisenser – Kryp.as", "Kreditering av artsfoto, data og fagkilder brukt på Kryp.as.", "") + body + foot(""), encoding="utf-8")

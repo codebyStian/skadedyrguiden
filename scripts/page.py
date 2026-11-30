@@ -221,7 +221,7 @@ AUTHORS = {
                     "Svarer på kundetelefonen hos Skadedyrbutikken"]},
 }
 AUTHOR = AUTHORS["kenneth-ervik"]
-AUTHOR_PROFILE = "https://skadedyrbutikken.no/kundeservice/vaare-ansatte"
+AUTHOR_PROFILE = "https://skadedyrbutikken.no/kundeservice/vaare-ansatte?utm_source=kryp.as&amp;utm_medium=referral&amp;utm_campaign=forfatter"
 
 
 # Kenneths egne bøker, vist på sidene der de passer (i forfatterboksen i artikler, i sidekolonnen i leksikonet).
@@ -321,7 +321,7 @@ PRIVACY = '''<section class="band"><div class="wrap art">
 <h2 id="nyhetsbrev">Nyhetsbrevet Skadedyrbrevet</h2>
 <p>Melder du deg på, lagrer vi e-postadressen din, datoen du bekreftet og at påmeldingen kom fra Kryp.as. Grunnlaget er samtykket ditt (personvernforordningen artikkel 6 nr. 1 bokstav a). Adressen ligger hos e-posttjenesten Brevo (Sendinblue SAS, Frankrike), som sender brevene for oss. Du må bekrefte adressen før du får brev, og du kan melde deg av med lenken i hver e-post. Da fjernes du fra listen.</p>
 <h2 id="lenker">Lenker til Skadedyrbutikken</h2>
-<p>Lenkene til nettbutikken har en kode (utm_source=kryp.as) som forteller butikken at du kom fra Kryp.as. Når du er i butikken, gjelder <a href="https://skadedyrbutikken.no/kundeservice/personvernregler" rel="noopener">personvernreglene til Skadedyrbutikken</a>.</p>
+<p>Lenkene til nettbutikken har en kode (utm_source=kryp.as) som forteller butikken at du kom fra Kryp.as. Når du er i butikken, gjelder <a href="https://skadedyrbutikken.no/kundeservice/personvernregler?utm_source=kryp.as&amp;utm_medium=referral&amp;utm_campaign=personvern" rel="noopener">personvernreglene til Skadedyrbutikken</a>.</p>
 <h2 id="rettigheter">Rettighetene dine</h2>
 <p>Du kan be om innsyn i, retting av og sletting av opplysninger om deg, og du kan trekke tilbake samtykket ditt når som helst. Skriv til <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a>. Mener du at vi behandler opplysninger i strid med reglene, kan du klage til <a href="https://www.datatilsynet.no/" rel="noopener">Datatilsynet</a>.</p>
 </div></section>
