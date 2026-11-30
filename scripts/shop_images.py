@@ -12,6 +12,27 @@ SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 RECS = SITE / "data/recs.json"
 OUT = SITE / "assets/img/p"
 MAX = 400  # kortene er ca. 210–280 px brede; 400 px dekker skjermer med høy pikseltetthet
+FYLL = 0.82  # produktets lengste side fyller 82 % av ruten, så alle produkter får omtrent lik visuell størrelse
+VERSJON = "norm2"  # endres når bildebehandlingen endres, så cachede bilder behandles på nytt
+
+
+def normaliser(im):
+    """Klipper bort hvit kant rundt produktet og plasserer det sentrert på en kvadratisk hvit rute.
+
+    Bildene fra butikken har ulik form og ulik tom kant (bred eske, høy eske, skrått rør),
+    så en ren skalering gir ulik størrelse i kortene. Her måles produktets faktiske omriss først.
+    """
+    from PIL import Image, ImageChops
+    rgb = im.convert("RGB")
+    diff = ImageChops.difference(rgb, Image.new("RGB", rgb.size, (255, 255, 255)))
+    box = diff.convert("L").point(lambda v: 255 if v > 24 else 0).getbbox()  # toleranse mot lett gråtone
+    if box:
+        rgb = rgb.crop(box)
+    skala = (MAX * FYLL) / max(rgb.size)
+    rgb = rgb.resize((max(1, round(rgb.width * skala)), max(1, round(rgb.height * skala))), Image.LANCZOS)
+    rute = Image.new("RGB", (MAX, MAX), (255, 255, 255))
+    rute.paste(rgb, ((MAX - rgb.width) // 2, (MAX - rgb.height) // 2))
+    return rute
 
 
 def main():
@@ -30,7 +51,7 @@ def main():
             url = r.get("image")
             if not url or not url.startswith("https://skadedyrbutikken.no/"):
                 continue
-            name = hashlib.sha1(url.encode()).hexdigest()[:16] + ".webp"
+            name = hashlib.sha1((VERSJON + "|" + url).encode()).hexdigest()[:16] + ".webp"
             f = OUT / name
             used.add(name)
             if not f.exists():
@@ -43,8 +64,7 @@ def main():
                         bg = Image.new("RGB", im.size, (255, 255, 255)); im = im.convert("RGBA"); bg.paste(im, mask=im.split()[-1]); im = bg
                     else:
                         im = im.convert("RGB")
-                    im.thumbnail((MAX, MAX), Image.LANCZOS)
-                    im.save(f, "WEBP", quality=80, method=6)
+                    normaliser(im).save(f, "WEBP", quality=80, method=6)
                 except Exception as e:
                     fail += 1; print("shop_images: feilet", url, e, file=sys.stderr); continue
             try:
