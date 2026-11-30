@@ -206,6 +206,21 @@ CMP_CSS = """<style>
 .cmpx tbody td:nth-of-type(2) .bar{color:var(--mute)}
 .cmpx thead{display:none}
 @media(max-width:640px){.cmpx .pics,.cmpx tr{gap:10px;column-gap:12px}.cmpx .or{width:40px;height:40px;font-size:16px;margin-top:calc((100% - 10px) / 2 * .75 / 2 - 20px)}.cmpx .pic .ph{border-radius:14px}.cmpx td{font-size:15px}.cmpx .test{padding:18px 18px;font-size:16px}}
+.rig{position:relative;height:clamp(320px,46vw,430px);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--y) 14%,var(--bg)) 0%,var(--soft) 72%);overflow:hidden;margin:0 0 18px}
+.rig .rig-poster{position:absolute;inset:0;padding:14px;transition:opacity .6s}
+.rig .rig-poster .pics{height:100%;margin:0;align-items:center}
+.rig.live .rig-poster{opacity:0;pointer-events:none}
+.rig-canvas{position:absolute;inset:0}
+.rig-canvas canvas{display:block;cursor:grab;touch-action:pan-y}
+.rig-canvas canvas:active{cursor:grabbing}
+.rig-labels{position:absolute;inset:0;pointer-events:none}
+.rig-lbl{position:absolute;left:0;top:0;width:max-content;max-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.rig-lbl b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.rig-lbl.key{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 8px 20px rgba(0,0,0,.1)}
+.rig-lbl.key b{color:#8a6a00}
+.rig-dot{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.rig-dot.key{background:var(--y)}
+.rig-name{position:absolute;left:0;top:0;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
 </style>"""
 
 
@@ -229,7 +244,23 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
-    return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
+    pics_html = f'<div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>'
+    if {A["id"], B["id"]} == {"mus", "rotte"}:
+        # 3D-visning for brunrotte og husmus. Fotoene er plakat til scenen er klar (rig.js lastes først når den er nær skjermen).
+        import json as _json
+        def lab(side, S):
+            rows = [{"t": r["trait"], "x": (r["b"] if (flip and S is A) or (not flip and S is B) else r["a"]).rstrip("."), "k": bool(r.get("key"))}
+                    for r in d["rows"] if r["trait"] in ("Kroppsstørrelse", "Snute", "Hale")]
+            return {"id": S["id"], "name": S["name"], "labels": rows}
+        payload = _json.dumps({"A": lab("A", A), "B": lab("B", B)}, ensure_ascii=False).replace("</", "<\\/")
+        rid = f'rig-{A["id"]}-{B["id"]}'
+        pics_html = (f'<div class="rig" id="{rid}"><div class="rig-poster">{pics_html}</div>'
+                     f'<div class="rig-canvas" aria-label="3D-visning: {E(A["name"])} og {E(B["name"])} i samme målestokk" role="img"></div>'
+                     f'<div class="rig-labels"></div>'
+                     f'<script type="application/json" class="rig-data">{payload}</script></div>'
+                     f'<script>(function(){{var el=document.getElementById("{rid}");if(!el||!("IntersectionObserver" in window))return;'
+                     f'var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();import("{base}assets/rig.js").then(function(m){{m.mount(el)}}).catch(function(){{}})}}}},{{rootMargin:"300px"}});io.observe(el)}})();</script>')
+    return f'''<div class="cmpx">{pics_html}{test}
 <div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
 
