@@ -11,13 +11,13 @@ import hashlib, io, json, pathlib, sys, urllib.parse, urllib.request
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 RECS = SITE / "data/recs.json"
 OUT = SITE / "assets/img/p"
-MAX = 400  # kortene er ca. 210–280 px brede; 400 px dekker skjermer med høy pikseltetthet
-FYLL = 0.82  # produktets lengste side fyller 82 % av ruten, så alle produkter får omtrent lik visuell størrelse
-VERSJON = "norm2"  # endres når bildebehandlingen endres, så cachede bilder behandles på nytt
+W, H = 480, 320  # 3:2, samme forhold som bildeboksen i kortene (kortene er ca. 210–280 px brede; 480 px dekker høy pikseltetthet)
+FYLL = 0.9  # produktet skaleres til høyst 90 % av bredden og høyden, så tom kant over og under blir liten
+VERSJON = "norm3"  # endres når bildebehandlingen endres, så cachede bilder behandles på nytt
 
 
 def normaliser(im):
-    """Klipper bort hvit kant rundt produktet og plasserer det sentrert på en kvadratisk hvit rute.
+    """Klipper bort hvit kant rundt produktet og plasserer det sentrert på en hvit rute i 3:2.
 
     Bildene fra butikken har ulik form og ulik tom kant (bred eske, høy eske, skrått rør),
     så en ren skalering gir ulik størrelse i kortene. Her måles produktets faktiske omriss først.
@@ -28,10 +28,10 @@ def normaliser(im):
     box = diff.convert("L").point(lambda v: 255 if v > 24 else 0).getbbox()  # toleranse mot lett gråtone
     if box:
         rgb = rgb.crop(box)
-    skala = (MAX * FYLL) / max(rgb.size)
+    skala = min(W * FYLL / rgb.width, H * FYLL / rgb.height)
     rgb = rgb.resize((max(1, round(rgb.width * skala)), max(1, round(rgb.height * skala))), Image.LANCZOS)
-    rute = Image.new("RGB", (MAX, MAX), (255, 255, 255))
-    rute.paste(rgb, ((MAX - rgb.width) // 2, (MAX - rgb.height) // 2))
+    rute = Image.new("RGB", (W, H), (255, 255, 255))
+    rute.paste(rgb, ((W - rgb.width) // 2, (H - rgb.height) // 2))
     return rute
 
 
