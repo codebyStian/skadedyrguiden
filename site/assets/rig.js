@@ -6,9 +6,9 @@ import * as THREE from "./vendor/three.module.min.js";
 const FOV = 30;
 const SPECIES = {
   rotte: { L: 21.5, H: 7.5, W: 6.5, legH: 2.4, head: 3.4, tail: 18, tailR: 0.42, earR: 0.55,
-           color: 0x6b4f3a, belly: 0xb19270, ear: 0xa9766c, snout: "blunt", spin: 0.32, x: 17 },
+           color: 0x8a6446, belly: 0xc9a77f, ear: 0xc08b80, snout: "blunt", spin: 0.32, x: 17 },
   mus:    { L: 8, H: 3.2, W: 3.1, legH: 0.9, head: 1.7, tail: 8.5, tailR: 0.16, earR: 1.05,
-            color: 0x9c958d, belly: 0xd6cec3, ear: 0xd7aaa2, snout: "pointy", spin: 0.42, x: -17 },
+            color: 0xb0a8a0, belly: 0xe6dfd5, ear: 0xe2b8b0, snout: "pointy", spin: 0.42, x: -17 },
 };
 
 function material(color, roughness = 0.85) {
@@ -34,7 +34,7 @@ function buildAnimal(id) {
   under.position.set(0, bodyY - s.H * 0.24, 0);
   g.add(under);
 
-  const hx = s.L / 2 + s.head * 0.3;
+  const hx = s.L / 2 + s.head * 0.55;
   const headY = bodyY + s.H * 0.12;
   const headGroup = new THREE.Group();
   headGroup.position.set(hx, headY, 0);
@@ -69,7 +69,7 @@ function buildAnimal(id) {
     ex.rotation.set(-0.25, side > 0 ? 0 : Math.PI, 0);
     headGroup.add(ex);
 
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), dark);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(id === "rotte" ? 0.3 : 0.2, 12, 10), dark);
     eye.position.set(s.head * 0.5, s.head * 0.2, side * s.head * 0.7);
     headGroup.add(eye);
   }
@@ -138,7 +138,7 @@ export function mount(stage) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 500);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a4a40, 1.25));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5a50, 1.6));
   const sun = new THREE.DirectionalLight(0xffffff, 1.35);
   sun.position.set(18, 40, 30);
   scene.add(sun);
@@ -163,26 +163,28 @@ export function mount(stage) {
     models[id] = m;
   }
 
-  // Etiketter ligger over scenen og følger figurene i skjermbildet.
+  // Etiketter: én kolonne over hver figur, med en stilk ned til kroppen.
   const layer = stage.querySelector(".rig-labels");
-  const labelEls = [];
+  const stacks = [];
   for (const side of ["A", "B"]) {
     const sp = data[side];
     const m = models[sp.id];
+    const stack = document.createElement("div");
+    stack.className = "rig-stack";
     for (const row of sp.labels) {
       const el = document.createElement("div");
       el.className = "rig-lbl" + (row.k ? " key" : "");
       el.innerHTML = `<b>${row.t}</b>${row.x}`;
-      const dot = document.createElement("i");
-      dot.className = "rig-dot" + (row.k ? " key" : "");
-      layer.append(el, dot);
-      labelEls.push({ el, dot, model: m, anchor: m.anchors[row.t] });
+      stack.append(el);
     }
+    const stem = document.createElement("i");
+    stem.className = "rig-stem";
+    stack.append(stem);
     const name = document.createElement("div");
     name.className = "rig-name";
     name.textContent = sp.name;
-    layer.append(name);
-    labelEls.push({ el: name, model: m, anchor: new THREE.Vector3(0, 0, 0), nameTag: true });
+    layer.append(stack, name);
+    stacks.push({ stack, stem, name, model: m, anchor: m.anchors.Kroppsstørrelse });
   }
 
   function fit() {
@@ -193,7 +195,7 @@ export function mount(stage) {
     renderer.domElement.style.height = h + "px";
     camera.aspect = w / h;
     const tan = Math.tan((FOV * Math.PI) / 360);
-    const byWidth = 74 / (2 * tan * camera.aspect);
+    const byWidth = 96 / (2 * tan * camera.aspect);
     const byHeight = 30 / (2 * tan);
     camera.position.set(0, 9, Math.max(byWidth, byHeight));
     camera.lookAt(0, 4, 0);
@@ -253,16 +255,13 @@ export function mount(stage) {
     }
     renderer.render(scene, camera);
 
-    const cw = canvas.clientWidth, ch = canvas.clientHeight;
-    for (const it of labelEls) {
-      const world = it.model.group;
-      const p = it.nameTag ? lblPos(new THREE.Vector3(0, -1.5, 0), world) : lblPos(it.anchor, world);
-      it.el.style.transform = it.nameTag
-        ? `translate(${p.x}px, ${p.y}px) translate(-50%, 0)`
-        : `translate(${p.x}px, ${p.y}px) translate(-50%, calc(-100% - 14px))`;
-      if (it.dot) it.dot.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
-      if (p.x < -40 || p.x > cw + 40 || p.y < -40 || p.y > ch + 40) it.el.style.opacity = 0;
-      else it.el.style.opacity = "";
+    for (const it of stacks) {
+      const top = lblPos(new THREE.Vector3(0, 0, 0), it.model.group);
+      const body = lblPos(it.anchor, it.model.group);
+      it.stack.style.transform = `translate(${top.x}px, 0) translate(-50%, 0)`;
+      const bottom = it.stack.querySelector(".rig-stem").offsetTop;
+      it.stem.style.height = Math.max(0, body.y - 12 - bottom - 8) + "px";
+      it.name.style.transform = `translate(${top.x}px, ${top.y}px) translate(-50%, 0)`;
     }
   }
   frame();

@@ -214,12 +214,12 @@ CMP_CSS = """<style>
 .rig-canvas canvas{display:block;cursor:grab;touch-action:pan-y}
 .rig-canvas canvas:active{cursor:grabbing}
 .rig-labels{position:absolute;inset:0;pointer-events:none}
-.rig-lbl{position:absolute;left:0;top:0;width:max-content;max-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.rig-stack{position:absolute;left:0;top:12px;width:max-content;max-width:190px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.rig-lbl{position:relative;width:max-content;max-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .rig-lbl b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
 .rig-lbl.key{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 8px 20px rgba(0,0,0,.1)}
 .rig-lbl.key b{color:#8a6a00}
-.rig-dot{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
-.rig-dot.key{background:var(--y)}
+.rig-stem{display:block;width:2px;height:0;margin:0 auto;background:var(--ink);opacity:.45;border-radius:2px}
 .rig-name{position:absolute;left:0;top:0;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
 </style>"""
 
