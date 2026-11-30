@@ -151,6 +151,15 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
         infoh = infoh.replace("</section>", src + "</section>")
     pest_card = (f'<div class="card sf"><h3>Utstyr mot {E(s["name"].lower())}</h3><p>Feller, åter og forebygging hos Skadedyrbutikken.</p><a class="btn arrow" href="{shop}">Se utvalget </a></div>'
                  if s["pest"] else '<div class="card sf"><h3>Ikke et skadedyr</h3><p>Denne arten gjør normalt ingen skade og trenger ikke bekjempes.</p></div>')
+    rat3d = ""
+    if s["id"] == "rotte":
+        rat3d = ('<section class="rat3d"><h2>Brunrotte i 3D</h2>'
+                 '<div class="rat3d-stage" data-src="../assets/models/brunrotte.glb" role="img" aria-label="3D-modell av brunrotte som roterer langsomt"></div>'
+                 '<p class="small mute">3D-modellen er laget med AI og er en illustrasjon, ikke et fotografi.</p>'
+                 '<style>.rat3d-stage{position:relative;height:clamp(300px,46vw,420px);margin:0 0 12px}'
+                 '.rat3d-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}'
+                 '.rat3d-stage.err::after{content:"Kunne ikke laste 3D-modellen";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}</style>'
+                 '<script>(function(){var el=document.querySelector(".rat3d-stage");var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();import("../assets/rat3d.js").then(function(m){m.mount(el)}).catch(function(){el.classList.add("err")})}},{rootMargin:"300px"});io.observe(el)})();</script></section>')
     return f'''{CSS}{CMP_CSS}<section class="sx"><div class="wrap"><div>
 <p class="crumb"><a href="index.html">Kjenn igjen</a> / {E(GROUP.get(s["group"], ""))}</p>
 <h1>{E(s["name"])}</h1><p class="lat">{E(s["latin"])}</p>
@@ -158,7 +167,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
 <div class="ctas">{f'<a class="btn y arrow" href="../artikler/{rel[0]}.html">Hva gjør jeg nå? </a><a class="btn ghost arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>' if rel else '<a class="btn y arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>'}</div>{f'<p class="small" style="margin:14px 0 0"><a href="{shop}" style="color:inherit;font-weight:600">Se utstyret i butikken →</a></p>' if s["pest"] else ""}</div>
 <figure style="margin:0"><div class="ph" data-label="{E(s["name"])}">{image}</div>{credit(s["id"]).replace('class="cred"', 'class="cred dk"')}</figure></div></section>
 <div class="wrap lxw">{tiles_h}<div class="lxb"><div>
-<section><h2>Slik kjenner du den igjen</h2><ul class="feat">{feats}</ul></section>
+{rat3d}<section><h2>Slik kjenner du den igjen</h2><ul class="feat">{feats}</ul></section>
 {infoh}
 {f'<section id="forveksling"><h2>Kan forveksles med</h2>{vs}</section>' if vs else ""}
 {where}
