@@ -187,6 +187,7 @@ CMP_CSS = """<style>
 .cmpx .test{background:var(--soft);border-radius:18px;padding:20px 24px;margin:22px 0 6px;font-size:17px;line-height:1.5}
 .cmpx .test small{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}.cmpx .test small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y)}
 .cmpx .test a{color:inherit;font-weight:600}
+.cmptb{background:var(--soft);border-radius:18px;padding:8px 22px}
 .cmpx table{width:100%;border-collapse:collapse;margin:0}.cmpx thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cmpx tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
 .cmpx th{grid-column:1/-1;text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -211,7 +212,7 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
     return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
-<table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table>
+<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
 
 
