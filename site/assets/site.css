@@ -193,8 +193,9 @@ footer .legal{margin:10px 0 0;line-height:1.7}
 .hubchips a:hover{border-color:var(--ink)}
 .hubback{font-size:15px;color:var(--mute);margin:0 0 1.4em}
 .hubback a{color:var(--ink)}
-.tblw{border:1px solid var(--line);border-radius:16px;overflow-x:auto;margin:20px 0;background:#fff}
-.tblw .tbl{margin:0;font-size:15px}
-.tblw .tbl th,.tblw .tbl td{padding:12px 14px}
-.tblw .tbl thead th{background:#f6f5f1;border-bottom:1px solid var(--line)}
+.tblw{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:6px 22px;margin:1.8em 0;overflow-x:auto}
+.tblw .tbl{margin:0;width:100%;font-size:16px;border-collapse:collapse}
+.tblw .tbl thead th{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:16px 16px 10px 0;border-bottom:0}
+.tblw .tbl th,.tblw .tbl td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.tblw .tbl tbody th{font-weight:600}
 .tblw .tbl tr:last-child>*{border-bottom:0}
