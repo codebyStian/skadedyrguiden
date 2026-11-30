@@ -220,7 +220,7 @@ CMP_CSS = """<style>
 .rig-lbl.key{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 8px 20px rgba(0,0,0,.1)}
 .rig-lbl.key b{color:#8a6a00}
 .rig-stem{display:block;width:2px;height:0;margin:0 auto;background:var(--ink);opacity:.45;border-radius:2px}
-.rig-name{position:absolute;left:0;top:0;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
+.rig-name{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.05;text-align:center;white-space:nowrap;margin:0 0 4px;pointer-events:none}
 </style>"""
 
 

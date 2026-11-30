@@ -183,7 +183,8 @@ export function mount(stage) {
     const name = document.createElement("div");
     name.className = "rig-name";
     name.textContent = sp.name;
-    layer.append(stack, name);
+    stack.prepend(name);
+    layer.append(stack);
     stacks.push({ stack, stem, name, model: m, anchor: m.anchors.Kroppsstørrelse });
   }
 
@@ -261,7 +262,6 @@ export function mount(stage) {
       it.stack.style.transform = `translate(${top.x}px, 0) translate(-50%, 0)`;
       const bottom = it.stack.querySelector(".rig-stem").offsetTop;
       it.stem.style.height = Math.max(0, body.y - 12 - bottom - 8) + "px";
-      it.name.style.transform = `translate(${top.x}px, ${top.y}px) translate(-50%, 0)`;
     }
   }
   frame();
