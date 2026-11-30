@@ -164,6 +164,10 @@ RELATED = {
     "bli-kvitt-mus": ["tegn-pa-mus", "musefeller", "tett-huset-mot-mus"],
     "tett-huset-mot-mus": ["bli-kvitt-mus", "mus-om-hosten", "rotter-i-huset"],
     "tegn-pa-mus": ["musebaesj", "bli-kvitt-mus", "mus-i-veggen"],
+    "bitt-om-natten": ["veggedyr-hjemme", "skadedyr-barn-og-kjaeledyr", "maker-pa-taket"],
+    "sma-kryp-i-huset": ["fukt-solvkre-skjeggkre", "melmoll-i-kjokkenskapet", "fluer-om-hosten"],
+    "vand-i-hagen": ["grevling-pa-tomta", "rotter-i-huset", "brunskogsnegl"],
+    "lukt-av-dod-mus": ["bli-kvitt-mus", "rengjoring-etter-mus", "fluer-om-hosten"],
     "husrad-mot-mus": ["ultralyd-mot-mus", "bli-kvitt-mus", "musefeller"],
     "manedens-skadedyr-desember": ["maur-pa-kjokkenet", "melmoll-i-kjokkenskapet", "fjellhytta"],
 }

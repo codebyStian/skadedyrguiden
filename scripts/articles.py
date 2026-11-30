@@ -683,6 +683,14 @@ ARTICLES += [
   "prod": ('Feller og overvåking', 'Feller og utstyr for å finne ut hvor musene går.', 'gnagere'), "sources": []},
  {"slug": "husrad-mot-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 4, "img": "husrad", "title": "", "lead": "", "body": "",
   "prod": ('Feller og tetting som virker', 'Klappfeller og tettemidler i stedet for lukt og lyd.', 'gnagere'), "sources": []},
+ {"slug": "bitt-om-natten", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 9, 10, 11], "cat": "Insekter", "min": 6, "img": "bitt", "title": "", "lead": "", "body": "",
+  "prod": ('Finn ut hva som biter', 'Feller og lupe for å fange og se på dyret før du behandler.', 'insekter'), "sources": []},
+ {"slug": "sma-kryp-i-huset", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Insekter", "min": 6, "img": "smakryp", "title": "", "lead": "", "body": "",
+  "prod": ('Limfeller og oppbevaring', 'Limfeller som viser hva du har, og hvor de er.', 'insekter'), "sources": []},
+ {"slug": "vand-i-hagen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 7, 8, 9, 10], "cat": "Vilt i hagen", "min": 6, "img": "vand", "title": "", "lead": "", "body": "",
+  "prod": ('Feller til hagen', 'Rottefeller og feller for bruk i ganger og ved hull.', 'gnagere'), "sources": []},
+ {"slug": "lukt-av-dod-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3], "cat": "Gnagere", "min": 5, "img": "lukt-mus", "title": "", "lead": "", "body": "",
+  "prod": ('Feller i stedet for gift', 'Klappfeller du kan sjekke og tømme, så musene ikke dør i veggen.', 'gnagere'), "sources": []},
 ]
 
 # --- Innhold fra content/artikler/<slug>.html ---------------------------------------------
@@ -720,7 +728,8 @@ _WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregu
          "musefelle": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregulv"),
          "bil": ("kjeller", None), "spissmus": ("snegl", None),
          "bli-kvitt-mus": ("musefelle", "Klappfelle i tre langs en hvit gulvlist på et lyst tregulv"), "tetting": ("kjellerventil", None),
-         "tegn-mus": ("musebaesj", None), "husrad": ("ultralyd", None)}
+         "tegn-mus": ("musebaesj", None), "husrad": ("ultralyd", None),
+         "bitt": ("veggedyr-seng", None), "smakryp": ("melmoll", None), "vand": ("region-ost", None), "lukt-mus": ("musevegg", None)}
 for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
         _old, _alt = _WAIT[_a["img"]]
@@ -732,7 +741,7 @@ for _a in ARTICLES:
 TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol", "flaggermus-pa-loftet", "hoggorm", "fluer-om-hosten",
          "brunskogsnegl", "maker-pa-taket", "humler-og-bier-i-veggen", "veggedyr-pa-reise", "veggedyr-hjemme", "kakerlakk", "rotter-i-huset",
          "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset",
-         "mus-i-bilen", "spissmus"}
+         "mus-i-bilen", "spissmus", "bitt-om-natten", "vand-i-hagen"}
 for _a in ARTICLES:
     _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"
 

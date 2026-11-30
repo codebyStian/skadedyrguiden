@@ -212,6 +212,18 @@ details p{margin:12px 0 0;color:var(--mute);max-width:62ch}
 @media(max-width:980px){.lex{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.idt,.mag,.pod,.faq,.news{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}.shopgrid{grid-template-columns:1fr 1fr}.shopgrid a:not(:nth-child(3n)){border-right:0}.shopgrid a:nth-child(odd){border-right:1.5px solid #111715}}
 @media(max-width:600px){.hero{min-height:640px}.search input{padding-right:22px}.search .btn{position:static;margin-top:10px;width:100%;justify-content:center}.hits{top:66px}.row3,.tools,.shopgrid{grid-template-columns:1fr}.lex{gap:24px 14px}.lex{grid-template-columns:1fr 1fr;gap:12px}.sp h3{font-size:24px}.sp em{display:none}.sp .cap{left:14px;bottom:12px}.shopgrid a:nth-child(odd){border-right:0}.side a{grid-template-columns:minmax(0,1fr) 96px}.facts{grid-template-columns:1fr 1fr}.res .row{grid-template-columns:6em minmax(0,1fr) 2.8em}.sheet .in{padding:24px 20px 36px}}
+.starts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.starts a{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px 20px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .2s}
+.starts a:hover{border-color:var(--ink)}
+.starts b{font-size:18px;line-height:1.3}
+.starts span{font-size:15px;color:var(--mute);line-height:1.45}
+.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px}
+.pro{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;background:var(--soft);border-radius:20px;padding:24px}
+.pro img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.pro h3{margin:0 0 4px}
+.pro .t{display:block;font-size:14.5px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.pro p{font-size:16px;margin:0 0 10px}
+@media(max-width:520px){.pro{grid-template-columns:1fr}.pro img{width:96px;height:96px}}
 </style>
 <!--seo-->
 <link rel="canonical" href="https://kryp.as/">
@@ -257,11 +269,16 @@ details p{margin:12px 0 0;color:var(--mute);max-width:62ch}
 </section>
 
 <div class="strip"><div class="wrap">
-  <div><b>Skrevet av fagfolk</b><span>Autorisert skadedyrbekjemper med over 25 års erfaring</span></div>
+  <div><b><a href="#fagfolk" style="text-decoration:none">Skrevet av fagfolk</a></b><span>To autoriserte skadedyrbekjempere, i faget siden 2001</span></div>
   <div><b>Gjør det selv – trygt</b><span>Og ærlig om når du ikke bør</span></div>
   <div><b>Samme-dags forsendelse</b><span>Når du handler hos Skadedyrbutikken</span></div>
   <div><b>Fri frakt over 1 499 kr</b><span>Faktura for bedrift og kommune</span></div>
 </div></div>
+
+<section class="band" id="start" style="padding-bottom:0"><div class="wrap">
+  <div class="head"><div><span class="kicker">Start her</span><h2>De viktigste rådene</h2></div><p class="mute">Har du nettopp oppdaget noe? Disse guidene svarer på det folk oftest lurer på.</p></div>
+  <ol class="starts"><li><a href="artikler/bli-kvitt-mus.html"><b>Bli kvitt mus i huset: steg for steg</b><span>Feller, tetting og rengjøring i riktig rekkefølge.</span></a></li><li><a href="artikler/tegn-pa-mus.html"><b>Tegn på mus i huset: slik vet du det</b><span>Bæsj, gnag, lyder og lukt: slik vet du det.</span></a></li><li><a href="artikler/bitt-om-natten.html"><b>Bitt i senga? Veggedyr, lopper eller midd</b><span>Veggedyr, lopper, midd eller mygg? Se hvor bittene sitter.</span></a></li><li><a href="artikler/sma-kryp-i-huset.html"><b>Små kryp i huset? Slik finner du ut hva det er</b><span>Støvlus, brødbiller, midd og mygg: finn ut hva det er.</span></a></li><li><a href="artikler/fukt-solvkre-skjeggkre.html"><b>Skjeggkre eller sølvkre? Forskjellen, og hva som virker</b><span>Slik skiller du dem, og hvorfor åte virker best.</span></a></li><li><a href="artikler/hvem-betaler-for-skadedyr.html"><b>Hvem betaler for skadedyr? Leie, sameie og forsikring</b><span>Leie, borettslag, sameie og forsikring.</span></a></li></ol>
+</div></section>
 
 <section class="band" id="leksikon"><div class="wrap">
   <div class="head"><div><span class="kicker">Kjenn igjen · leksikon</span><h2>Kjenn igjen gjesten</h2></div><div><p class="mute" style="margin-bottom:12px">De vanligste skadedyrene i norske hjem. Velg et dyr for kjennetegn, første tiltak og riktig utstyr.</p><a class="btn arrow" href="leksikon/">Hele leksikonet </a></div></div>
@@ -340,6 +357,15 @@ details p{margin:12px 0 0;color:var(--mute);max-width:62ch}
   <div class="row3" id="row3"></div>
   <div class="head" style="margin-top:56px"><div><h2 style="font-size:clamp(28px,3vw,40px)">Flere artikler</h2></div><div class="chips" id="artChips"></div></div>
   <div class="row3 all" id="allArts"></div>
+</div></section>
+
+<section class="band" id="fagfolk"><div class="wrap">
+  <div class="head"><div><span class="kicker">Fagfolkene bak</span><h2>Skrevet av skadedyrbekjempere</h2></div><p class="mute">Rådene på Kryp.as er skrevet av to autoriserte skadedyrbekjempere, og fakta er kontrollert mot Folkehelseinstituttet og andre offentlige kilder. Kildene står under hver artikkel.</p></div>
+  <div class="pros">
+    <article class="pro"><img src="assets/img/kenneth-ervik.webp" srcset="assets/img/kenneth-ervik.webp 192w, assets/img/kenneth-ervik-400.webp 400w" sizes="120px" width="120" height="120" alt="Portrett av Kenneth Ervik" loading="lazy" decoding="async"><div><h3>Kenneth Ervik</h3><span class="t">Autorisert skadedyrbekjemper · Inneklimaveileder · Takstmann</span><p>Autorisert skadedyrbekjemper siden 2002 og sertifisert inneklimaveileder og takstmann. Han satt i ekspertgruppen for FHIs forskningsprosjekt om skjeggkre og har skrevet boka «Effektiv bekjempelse av maur».</p><a class="small" href="forfatter/kenneth-ervik.html">Om Kenneth og artiklene hans →</a></div></article>
+    <article class="pro"><img src="assets/img/trond-evensen.webp" srcset="assets/img/trond-evensen.webp 192w, assets/img/trond-evensen-400.webp 400w" sizes="120px" width="120" height="120" alt="Portrett av Trond Evensen" loading="lazy" decoding="async"><div><h3>Trond Evensen</h3><span class="t">Autorisert skadedyrbekjemper · Gründer av Skadedyrbutikken</span><p>Autorisert skadedyrbekjemper siden 2002. Han var med på å starte Tønsberg Skadedyrkontroll i 2001 og startet Skadedyrbutikken i 2011. Han svarer på kundetelefonen og hører hver dag hva folk lurer på.</p><a class="small" href="forfatter/trond-evensen.html">Om Trond og artiklene hans →</a></div></article>
+  </div>
+  <p class="small mute" style="margin-top:22px"><a href="om-kryp.html">Slik jobber vi med kilder og faglig gjennomgang →</a></p>
 </div></section>
 
 <section class="band dark" id="podkast"><div class="wrap pod">

@@ -984,5 +984,99 @@
    2,
    3
   ]
+ },
+ {
+  "slug": "bitt-om-natten",
+  "title": "Bitt om natten? Slik skiller du veggedyr, lopper, midd og mygg",
+  "cat": "Insekter",
+  "img": "veggedyr-seng",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "slug": "sma-kryp-i-huset",
+  "title": "Små kryp i huset: slik finner du ut hva det er",
+  "cat": "Insekter",
+  "img": "melmoll",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "slug": "vand-i-hagen",
+  "title": "Vånd i hagen: slik kjenner du igjen jordrotta og blir kvitt den",
+  "cat": "Vilt i hagen",
+  "img": "region-ost",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "slug": "lukt-av-dod-mus",
+  "title": "Lukter det død mus? Slik finner du kilden og blir kvitt lukta",
+  "cat": "Gnagere",
+  "img": "musevegg",
+  "regions": [
+   "ost",
+   "sor",
+   "vest",
+   "midt",
+   "nord"
+  ],
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ]
  }
 ]

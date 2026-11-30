@@ -289,5 +289,25 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "A small amber glass bottle of essential oil next to a few cotton balls and a sprig of fresh mint on a white painted windowsill, soft daylight, Scandinavian home. No text, no labels, no animals, no people."
+ },
+ "bitt": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A neatly made bed with crisp white linen in a calm Scandinavian bedroom, a small torch lying on the bedside table, soft morning light from a window. No people, no insects, no text."
+ },
+ "smakryp": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Glass storage jars with flour, oats and rice on a light wooden kitchen shelf in a Scandinavian kitchen, soft daylight. No insects, no people, no text, no labels."
+ },
+ "vand": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A small mound of dark soil with a round hole at its edge on a green lawn beside a young apple tree in a Norwegian garden in spring, soft overcast light. No animals, no people, no text."
+ },
+ "lukt-mus": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "An open plinth under white kitchen cabinets with a torch and a pair of rubber gloves on a light wooden floor, Scandinavian kitchen, soft daylight. No animals, no people, no text."
  }
 }

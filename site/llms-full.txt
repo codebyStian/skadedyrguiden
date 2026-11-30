@@ -636,7 +636,7 @@ Kilder:
 
 # Sølvkre og skjeggkre: hva fukten betyr – og hvorfor skjeggkre er vanskeligere
 URL: https://kryp.as/artikler/fukt-solvkre-skjeggkre.html
-Oppdatert: 2026-11-24
+Oppdatert: 2026-11-30
 
 Sølvkre er en harmløs badegjest. Skjeggkre har spredt seg kraftig de siste årene og kan bli mange. Her er hva fukt har å si for hver av dem, og hvorfor tørking ikke er nok mot skjeggkre.
 
@@ -683,7 +683,7 @@ I vanskelige tilfeller kan åte i små dråper langs vegger og lister brukes, me
 
 Skjeggkre trives best ved høy fuktighet, men klarer seg også i tørre rom uten sluk eller vann. De gjemmer seg i sprekker, bak fotlister, under dørterskler, i sokler og i innbyggingskasser for kabler og rør. De finnes oftest i nyere bygninger og moderne leiligheter over hele landet.
 
-Skjeggkre utvikler seg sakte. Det tar fra 18 måneder til tre år å bli voksen, og de voksne kan leve lenge og legger rundt 50 egg i året. Aktiviteten stopper under 11 grader, og over 40 grader dør de i løpet av få timer. Det betyr at en bestand kan bygge seg opp over flere år før du merker den – og at det tar tid å få den ned igjen.
+Skjeggkre utvikler seg sakte. Det tar fra 18 måneder til tre år å bli voksen, og de voksne kan leve lenge og legger rundt 50 egg i året. Aktiviteten stopper ved 11 grader, over 26 grader blir levetiden kortere, og over 40 grader overlever de bare noen få timer. Et døgn ved minus 10 grader dreper alle stadier, så gjenstander du er redd for å ta med deg, kan fryses. Det betyr at en bestand kan bygge seg opp over flere år før du merker den – og at det tar tid å få den ned igjen.
 
 Fukt er ikke hele forklaringen Mindre fukt hjelper mot sølvkre. Mot skjeggkre er det åte som virker best – tørking alene er ikke nok.
 
@@ -691,13 +691,17 @@ Fukt er ikke hele forklaringen Mindre fukt hjelper mot sølvkre. Mot skjeggkre e
 
 - Kartlegg med limfeller. Sett ut limfeller langs vegger i alle rom og sjekk dem etter en uke. Da ser du hvor de er flest, og senere om tiltakene virker.
 
-- Legg ut åte riktig. FHI anbefaler forgiftet åte som små dråper mange steder – langs lister, i kriker og sprekker – i alle rom. Mange små punkter gir større sjanse for at dyrene finner åten enn noen få store.
+- Legg ut åte riktig. FHI anbefaler forgiftet åte som små dråper mange steder – langs lister, i kriker og sprekker – i alle rom. Mange små punkter gir større sjanse for at dyrene finner åten enn noen få store. Åten virker lenge: FHI viser til en studie der utlagt åte fortsatt virket fullt etter minst 43 måneder, så lenge den ikke ble vasket bort.
 
 - Støvsug og tørrmopp grundig for å fjerne smuler og matrester som konkurrerer med åten.
 
 - Tett sprekker, lister, kabelganger og rørgjennomføringer med fugemasse, og sett netting på luftekanaler.
 
 - Vær tålmodig. Skjeggkre kan være vanskelige å bli helt kvitt, og i en periode må du regne med å se noen få. Fyll på åte og følg med på limfellene.
+
+## Skjeggkre ved kjøp og salg av bolig
+
+Skjeggkre er noe av det kjøpere oftest spør om, og egenerklæringen ved salg spør direkte om insekter og skadedyr. Har du hatt skjeggkre, si det, og fortell hva som er gjort. Kjøper du, se etter døde, grå insekter i vinduskarmer, lamper og sluk på visningen. Les Skadedyr ved boligkjøp .
 
 ## Bor du i blokk eller rekkehus?
 
@@ -2361,7 +2365,7 @@ Kilder:
 
 # Hvem betaler for skadedyr? Leietaker, utleier, borettslag og sameie
 URL: https://kryp.as/artikler/hvem-betaler-for-skadedyr.html
-Oppdatert: 2026-11-28
+Oppdatert: 2026-11-30
 
 Mus i leiligheten eller veggedyr i oppgangen reiser alltid samme spørsmål: hvem skal ordne det, og hvem skal betale? Svaret avhenger av hvordan du bor, hvor dyrene holder til og hvordan de kom inn.
 
@@ -2413,6 +2417,8 @@ Da er ansvaret ditt. Men det betyr ikke alltid at du må betale hele regningen. 
 
 Dekningen varierer mye mellom selskapene og mellom standard og utvidet husforsikring. Noen standardforsikringer dekker bekjempelse av, og skader etter, mus og rotter. Bekjempelse av insekter som stokkmaur, skjeggkre og veggedyr ligger oftere bare i de utvidede forsikringene.
 
+Noen eksempler fra selskapenes egne sider: Gjensidige skriver at bekjempelse av skadedyr og reparasjon av skader dekkes av både standard- og plussforsikringen for hus og hytte. If skriver at Utvidet og Super dekker rådgivning og bekjempelse av skadedyr som veggedyr, skjeggkre, kakerlakker, mus og rotter, og at det er Anticimex som gjør jobben. Vilkårene endres, så sjekk alltid dine egne.
+
 Mange forsikringsselskaper har avtale med et bestemt skadedyrfirma. I Fremtinds vilkår står det for eksempel at bekjempelsen skal rekvireres av Norsk Hussopp Forsikring. I Ifs forsikring for boligselskap skal du melde fra til Anticimex. Bestiller du et annet firma på egen hånd, risikerer du å betale selv. Ring derfor forsikringsselskapet først og spør:
 
 - Dekker forsikringen bekjempelse av akkurat dette dyret?
@@ -2462,6 +2468,9 @@ Ikke på egen hånd uten videre. Varsle utleier skriftlig først, og gi rimelig 
 **Hvem betaler for veggedyr i et borettslag?**
 Det kommer an på vedtektene. Mange sier at andelseieren skal holde boligen fri for insekter og skadedyr, men veggedyr sprer seg mellom leiligheter, og bekjempelsen bør omfatte hele bygget. Varsle styret med en gang, så de kan samordne og sjekke borettslagets forsikring.
 
+**Dekker husforsikringen mus og rotter?**
+Ofte, men ikke alltid. Hos noen selskaper dekker standard husforsikring både bekjempelse av og skader etter mus og rotter, mens andre krever utvidet forsikring. Mange har avtale med et bestemt skadedyrfirma. Ring forsikringsselskapet før du bestiller noe selv.
+
 **Dekker innboforsikringen skadedyr?**
 Innboforsikringen dekker som regel ikke selve bekjempelsen i boligen, men noen dekker skader på eiendeler etter mus og rotter. Bekjempelse ligger oftere i husforsikringen eller borettslagets forsikring. Sjekk vilkårene dine.
 
@@ -2475,6 +2484,8 @@ Kilder:
 - Huseierne: Husleieloven – viktige regler du må kjenne til som utleier: https://www.huseierne.no/alt-om-bolig/utleie/husleieloven-viktige-regler-du-ma-kjenne-til-som-utleier/
 - Huseierne: Vedlikehold i borettslag: https://www.huseierne.no/alt-om-bolig/sameier-og-borettslag/borettslag/vedlikehold/
 - Huseierne: Vedlikehold i sameier – hvem har ansvaret?: https://www.huseierne.no/alt-om-bolig/sameier-og-borettslag/eierseksjoner/vedlikehold
+- Gjensidige: Nå vil musene inn (om dekning av bekjempelse og skader): https://www.gjensidige.no/godtforberedt/bolig-eiendom/musear-dette-bor-du-gjore-na
+- If: Skadedyr i hus om vinteren (om dekning i Utvidet og Super): https://www.if.no/magasinet/bolig/flytte/unnga-skadedyr
 - Fremtind: Vilkår Bygning Best (eksempel på dekning av skadedyrbekjempelse): https://dokument.fremtind.no/vilkar/tia/TBBE120_Vilkaar_Bygning_Best_1019_cl.pdf
 - If: Bekjempelse av skadedyr for boligselskap (produktark): https://www.if.no/globalassets/no/bedrift/dokumenter/boligselskap-produktark-bekjempelse-av-skadedyr.pdf
 - FHI Skadedyrhåndboka: Veggedyr: https://fhi.no/sk/skadedyrhandboka/teger/veggedyr
@@ -4441,6 +4452,407 @@ Kilder:
 - FHI Skadedyrveilederen: Husmus: https://www.fhi.no/sk/skadedyrveilederen/gnagere/husmus/
 - Ask Extension: Is peppermint oil an effective mouse deterrent?: https://ask.extension.org/kb/faq.php?id=818750
 - Mattilsynet: Kurshefte for skadedyrbekjempere, gnagerkontroll (april 2026): https://mattilsynet-xp7prod.enonic.cloud/_/attachment/inline/db099cd9-837a-436c-a53f-e8173b60b27e:d4e341a543f15e253073bf965f7a87a348667ca4/Kurshefte%20april%202026.pdf
+
+---
+
+# Bitt om natten? Slik skiller du veggedyr, lopper, midd og mygg
+URL: https://kryp.as/artikler/bitt-om-natten.html
+Oppdatert: 2026-11-30
+
+Bittmerker alene sier sjelden sikkert hva som har bitt deg. Men hvor på kroppen de sitter, når på året det skjer og hva du finner rundt senga, gir som regel svaret. Her er de vanligste synderne i Norge og hva du gjør med hver av dem.
+
+Kort fortalt:
+- Fuglelopper er den vanligste loppa som biter mennesker i Norge. Bittene sitter på beina og rundt midjen, ofte i grupper eller rekker.
+- Veggedyrbitt sitter på hud som ikke var dekket av dyna, og du finner som regel små svarte prikker i sømmer og sprekker rundt senga.
+- Finn dyret før du behandler. Ta det med teip eller i et glass og få det identifisert.
+
+Du våkner med kløende, røde prikker og lurer på hva som har vært i senga. Det første mange tenker på er veggedyr, men i Norge er det like ofte lopper fra et fuglereir, og noen ganger mygg eller midd. Bittene ligner hverandre, så du må se på helheten: hvor de sitter, når på året det skjer, og hva du finner rundt deg.
+
+## Rask oversikt
+
+Mistenkt Hvor på kroppen Når Hva du finner
+
+Veggedyr Hud som lå utenfor dyna: armer, skuldre, hals, ansikt Hele året Små svarte prikker, blodflekker, tomme huder og egg i sømmer og sprekker
+
+Fuglelopper Beina, anklene og rundt midjen, særlig i linningen Mest fra slutten av mars til begynnelsen av juni, noe september–november Fuglereir på taket, i veggen eller under takskjegget
+
+Katte- og hundelopper Som andre loppebitt: ankler, bein og midje Hele året Katt eller hund i huset, eller et dyr som nylig har flyttet ut
+
+Rød fuglemidd Varierer Ofte etter at fuglene har forlatt reiret Bittesmå midd som kryper inn fra et reir nær vindu eller vegg
+
+Mygg og knott Bar hud, ofte spredt Sommer og høst Mygg i rommet, åpne vinduer
+
+## Veggedyr: bitt på det som stakk ut av dyna
+
+Veggedyr stikker om natten og sitter på hud som ikke var dekket. Reaksjonen varierer fra kløende, røde hevelser til nesten ingenting, og den kan komme med en gang eller etter flere dager. Den blir ofte sterkere jo flere ganger du blir stukket.
+
+Bittene alene er ikke nok. Let med lommelykt i sømmene på madrassen, i sengerammen og hodegjerdet, i nattbordet og bak lister nær senga. Se etter små svarte, brune eller grå prikker, blodflekker på lakenet, tomme huder og hvite egg på rundt 1 millimeter. Finner du dette, les Veggedyr hjemme før du gjør noe annet. Feil tiltak kan spre dem til flere rom.
+
+Har du nettopp vært på reise, sjekk kofferten og les Veggedyr på reise .
+
+## Fuglelopper: bitt på beina og i linningen
+
+Fugleloppa, også kalt hønseloppe, er den klart vanligste loppa som biter mennesker i Norge. Den lever i fuglereir, og loppene hopper mot det som forstyrrer reirplassen, enten det er en fugl, en katt eller et menneske. Lopper som bommer, havner på bakken under reiret og venter på neste som går forbi. Derfor sitter bittene typisk på beina og rundt midjen, gjerne der sokker og bukselinning strammer, og ofte i grupper eller rekker.
+
+Du finner nesten aldri loppa på kroppen eller i klærne. Den biter og forsvinner raskt. Det er heller ikke uvanlig at bare noen i familien merker noe.
+
+Fuglelopper er spesielt vanlige på hytter på senvinteren og våren, gjerne i påsken, når hytta varmes opp etter en kald vinter og loppene reagerer på liv og rystelser i huset.
+
+Slik blir du kvitt dem Loppene forsvinner ikke før reiret er borte. Let etter reir under takstein, i ventiler, i veggen og under takskjegget, og fjern dem når fuglene ikke bruker dem. Bruk hansker og klær som dekker beina, og støvsug rommene etterpå. Blir du bitt på hytta hvert år, kan du sove under insektnett.
+Ekornlopper, rottelopper, grevlinglopper og piggsvinlopper kan også bite mennesker. Prinsippet er det samme: finn reiret eller hiet loppene kommer fra.
+
+## Kattelopper og hundelopper
+
+Katte- og hundelopper er 1,5–3 millimeter lange, brunsvarte og flattrykte fra siden. De fleste problemene med disse loppene hos mennesker oppstår når den loppebefengte katten eller hunden ikke lenger er i huset, for eksempel etter at dyret er flyttet eller har dødd. Da søker loppene til menneskene i stedet. Noen får også lopper når de flytter inn i en bolig der det har vært et dyr med lopper.
+
+Har du dyr, behandle dem med et loppemiddel fra veterinæren og støvsug grundig der dyret ligger og i tepper og møbler. Tøm støvsugeren utendørs. Les også Skadedyr, barn og kjæledyr .
+
+## Rød fuglemidd
+
+Rød hønsemidd, også kalt rød fuglemidd og duelus, er en blodsugende midd som lever i fuglereir som brukes år etter år, for eksempel av gråspurv, stær, bydue, svaler og tårnseiler. Når fuglene forlater reiret, kan midden søke inn i huset og stikke mennesker. Den kan ikke formere seg på blod fra mennesker, men den lever lenge. Ved 5 grader kan den overleve opptil ni måneder uten å suge blod.
+
+Fjern reiret og tett der midden kommer inn. Støvsug sprekker og vinduskarmer, og ødelegg støvsugerposen etterpå, for eksempel ved å varmebehandle den over 60 grader i noen timer.
+
+Ligner dyret i senga på et veggedyr, men er lysere og mer hårete, kan det være en svaletege. Den kommer også fra fuglereir.
+
+## Mygg, knott og andre
+
+Myggstikk sitter gjerne spredt på bar hud, og du har ofte hørt eller sett mygg i rommet. Sviknott er så små at de kommer gjennom vanlig myggnetting. Stikkene svir og kan gi små røde prikker eller kløe i noen timer, hos noen i to til tre dager.
+
+Trips er bittesmå insekter som kan stikke på bare armer, særlig ute i varmt vær når de svermer. Stikkene minner om myggstikk, men tripsene suger ikke blod.
+
+## Finner du ikke noe dyr?
+
+Har du lett grundig uten å finne veggedyr, reir eller lopper, kan kløen ha andre årsaker, som tørr hud eller en reaksjon på noe annet. Ta da kontakt med legen din i stedet for å kjøpe insektmidler. Sprøyting mot noe du ikke vet hva er, hjelper ikke og kan skade deg.
+
+## Slik får du svar
+
+- Fang et dyr. Bruk en teipbit eller et glass. Legg det i fryseren hvis det lever.
+
+- Ta bilde av bittene og dyret. Noter hvor på kroppen du ble bitt og når.
+
+- Få det identifisert. Last opp et bilde her på Kryp.as, eller send det til FHI på skadedyr@fhi.no.
+
+- Behandle kilden, ikke bittene. Fjern reiret, behandle kjæledyret eller få hjelp mot veggedyr. Les Før du ringer et skadedyrfirma .
+
+## Vanlige spørsmål
+
+**Hvordan vet jeg om bittene er fra veggedyr eller lopper?**
+Loppebitt sitter oftest på beina, rundt anklene og i linningen, der klærne strammer. Veggedyrbitt sitter på hud som lå utenfor dyna, som armer, skuldre og hals. Det sikreste er å lete i senga: veggedyr etterlater små svarte prikker, blodflekker og tomme huder i sømmer og sprekker. Lopper finner du nesten aldri på kroppen eller i sengetøyet.
+
+**Hvorfor blir bare én i familien bitt?**
+Folk reagerer svært ulikt. Både ved veggedyr og lopper er det vanlig at én person får mange kløende merker mens en annen ikke merker noe, selv om begge blir bitt.
+
+**Hvorfor blir jeg bitt på hytta i påsken?**
+Det er typisk for fuglelopper. Loppene i fuglereir på og rundt hytta blir aktive når hytta varmes opp etter vinteren og det blir liv i huset. Finn og fjern reirene, og sov gjerne under insektnett hvis det skjer hvert år.
+
+**Kan jeg få lopper selv om jeg ikke har dyr?**
+Ja. Fuglelopper kommer fra fuglereir på taket, i veggen eller under takskjegget. Kattelopper kan også dukke opp når du flytter inn i en bolig der det har bodd en katt eller hund med lopper.
+
+**Er bittene farlige?**
+Bitt fra veggedyr, fuglelopper og fuglemidd er plagsomme, men ikke farlige, og de er ikke kjent for å overføre sykdom i Norge. Klør du hull på huden, kan det bli infeksjon. Kontakt lege hvis bittene blir betente, eller hvis du klør uten at du finner noe dyr.
+
+Kilder:
+- FHI Skadedyrhåndboka: Fugleloppe/hønseloppe: https://fhi.no/sk/skadedyrhandboka/smadyr-andre/fugleloppehonseloppe
+- FHI: Loppeangrep – håndbok for helsepersonell: https://fhi.no/sm/smittevernhandboka/sykdommer-a-a/loppeinfestasjon
+- FHI Skadedyrhåndboka: Katteloppe og hundeloppe: https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/katteloppe/
+- FHI Skadedyrhåndboka: Veggedyr: https://fhi.no/sk/skadedyrhandboka/teger/veggedyr
+- FHI Skadedyrhåndboka: Rød hønsemidd: https://fhi.no/sk/skadedyrhandboka/edderkoppdyr/rod-honsemidd
+- FHI Skadedyrhåndboka: Sviknott: https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/sviknott/
+- FHI Skadedyrhåndboka: Trips: https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/trips/
+- FHI: Skadedyr – håndbok for helsepersonell: https://fhi.no/sm/smittevernhandboka/temakapitler/skadedyr
+
+---
+
+# Små kryp i huset: slik finner du ut hva det er
+URL: https://kryp.as/artikler/sma-kryp-i-huset.html
+Oppdatert: 2026-11-30
+
+De fleste små krypene i norske hjem er ufarlige, og mange forsvinner når du fjerner det de lever av, eller tørker opp fukten de trives i. Her er de vanligste, hvordan du kjenner dem igjen, og hva du gjør.
+
+Kort fortalt:
+- Bittesmå, lyse kryp i mel, gryn eller på fuktige steder er oftest støvlus. De biter ikke, og de forsvinner når luftfuktigheten går ned.
+- Små brune biller eller møll i kjøkkenvinduet kommer nesten alltid fra en tørrvare i skapet. Finn pakken og kast den.
+- Fang et eksemplar på teip og få det identifisert før du bruker gift.
+
+Små kryp som dukker opp på kjøkkenbenken, i vinduskarmen eller på badet, er noe av det vanligste folk lurer på. Svaret avhenger mest av to ting: hvor du finner dem, og hvordan de ser ut. Bruk tabellen under som et første oppslag, og les videre om den du tror det er.
+
+## Hva ser du, og hvor?
+
+Du ser Sannsynligvis
+
+Bittesmå, lyse kryp i mel, gryn, sukker eller på fuktige steder Støvlus eller boklus
+
+Små rødbrune biller som flyr mot kjøkkenvinduet Brødbille eller en annen bille fra tørrvarer
+
+Små møll som flagrer på kjøkkenet om kvelden Tørrfruktsmalmott eller melmøll. Se Melmøll i kjøkkenskapet
+
+Bittesmå fluer over fruktskåla eller søpla Fruktfluer. Se Fluer om høsten
+
+Små svarte mygg rundt potteplantene Sørgemygg
+
+Små, hårete «møll» på flisene ved sluket Sommerfuglmygg
+
+Små røde prikker som beveger seg i vinduskarmen om våren Kløverbrunmidd
+
+Grå, fiskeformede kryp på gulvet eller i badet Sølvkre eller skjeggkre. Se Sølvkre og skjeggkre
+
+Små, hårete larver langs lister og under tepper Pelsbille. Se Klesmøll og pelsbille
+
+Små maur i rekker over benken Se Maur på kjøkkenet
+
+Grå, flate dyr med skall på fuktige steder Skrukketroll. Se Tusenbein og skrukketroll
+
+## Støvlus og boklus: et tegn på fukt
+
+Støvlus er 1–5 millimeter lange insekter med lange, tynne antenner og en tydelig fortykkelse i pannen. De innendørs artene er ofte vingeløse. De kan ikke stikke eller suge blod. I Norge har vi i overkant av 50 arter, og støvlus er blant de vanligste insektene folk sender inn til Folkehelseinstituttet for identifisering.
+
+De lever av mikroskopiske muggsopper og kan også spise direkte på tørre matvarer som mel, sukker og kornblandinger. Derfor finner du dem både på fuktige steder som bad og kjeller og i kjøkkenskapet. Nybygde hus kan ha mange støvlus de første par årene, fordi det er fukt i betong og treverk. De forsvinner når bygget tørker.
+
+Boklus er en vanlig støvlus i norske hjem. Den er bare rundt 1 millimeter lang, vingeløs og har brede baklår. FHI skriver at boklusene forsvinner om luftfuktigheten kommer under 60 prosent, og at antallet holdes lavt om romtemperaturen er under 20 grader. Brun støvlus, en annen vanlig art, tåler ikke at luftfuktigheten går under 70 prosent.
+
+Slik blir du kvitt støvlus Kast angrepne matvarer, støvsug skap og kriker, og oppbevar tørrvarer i tette bokser. Luft godt, bruk avtrekksviften og få ned fuktigheten. Insektmidler hjelper lite når fukten er der.
+
+## Små biller i kjøkkenvinduet
+
+Brødbillen er 2–3 millimeter lang, rødbrun og kledd med korte, gylne hår. Larvene lever skjult inne i tørre varer som brødprodukter, krydder, nøtter, frø og kakao. Ofte merker du ingenting før de voksne billene begynner å fly mot kjøkkenvinduet. En hunn legger rundt 100 egg på tre uker, gjerne i den samme varen hun selv klekket i.
+
+Tobakksbillen ligner, men har sagtakkede antenner og glatt rygg. Den kan leve i chili, paprika, ris, rosiner og dyrefôr. Flekket tyvbille er en annen vanlig gjest, som spiser det meste som er tørt.
+
+Fremgangsmåten er den samme for alle: Gå gjennom tørrvarene, særlig gamle krydderglass og pakker som har stått lenge. Kast det som er angrepet, støvsug skapene og oppbevar varene i tette bokser. FHI fraråder insektspray på kjøkkenet fordi midlene kan havne på maten.
+
+## Sørgemygg i potteplantene
+
+Sørgemygg er 1–7 millimeter store, mørke mygg med lange bein og perlesnorlignende antenner. Innendørs har de nesten alltid kommet inn med en ny potteplante. De er dårlige flygere, så du finner dem nær plantene, sittende på bladene eller i jorda. De kan skade plantene, men gjør ingen skade på huset. Sjekk jorda før du tar nye planter inn.
+
+## Sommerfuglmygg ved sluket
+
+Sommerfuglmygg er små mygg med hårete vinger som ligger som et tak over kroppen. De norske artene biter ikke. Ser du mange på badet eller i kjelleren, kan det være en lekkasje fra avløp eller kloakk der larvene utvikler seg. Rengjør slukene, og få sjekket rørene hvis de ikke blir borte. FHI anbefaler å unngå insektmidler, fordi det å fjerne kilden som regel er nok.
+
+## Kløverbrunmidd i vinduskarmen
+
+Kløverbrunmidd er bare 0,7 millimeter og ser ut som små røde prikker som beveger seg. Den kommer inn fra plenen gjennom sprekker i vindus- og dørkarmer, mest om våren og forsommeren. Den gjør liten skade, men klemmer du den, setter den små rødbrune flekker. Støvsug dem opp, og kast støvsugerposen ute eller frys den. Tett sprekker i karmene for å holde dem ute.
+
+## Usikker? Få det identifisert
+
+Fang et eksemplar med en teipbit eller i et glass, og ta et skarpt bilde, gjerne med en mynt eller linjal ved siden av. Last opp bildet her på Kryp.as, eller send spørsmål til Folkehelseinstituttet på skadedyr@fhi.no. Det er bedre å vite hva det er før du kjøper noe, for tiltakene er helt forskjellige fra art til art.
+
+## Vanlige spørsmål
+
+**Hva er de bittesmå hvite krypene i melet?**
+Oftest støvlus, som er 1–5 millimeter lange, ofte vingeløse og lyse. Boklus er bare rundt 1 millimeter. Kast pakken, støvsug skapet og oppbevar tørrvarer i tette bokser. Støvlus biter ikke og kan ikke suge blod.
+
+**Hvorfor har jeg så mange små kryp i det nye huset?**
+Nybygde hus av tre og betong kan ha mange støvlus de første par årene, fordi det er fukt i bygningsmaterialene. De forsvinner når bygget tørker. Luft godt og hold luftfuktigheten nede.
+
+**Hva er de små røde prikkene som kryper i vinduskarmen?**
+Mest sannsynlig kløverbrunmidd. De er bare 0,7 millimeter, kommer inn fra plenen gjennom sprekker i vindus- og dørkarmer, og er vanligst om våren og forsommeren. Støvsug dem opp i stedet for å klemme dem, for de setter røde flekker.
+
+**Hva er de små svarte fluene rundt potteplantene?**
+Som regel sørgemygg, som har kommet inn med nye potteplanter. De er dårlige flygere og holder seg nær plantene. De kan skade plantene, men gjør ingen skade på huset.
+
+**Hvordan får jeg identifisert et insekt?**
+Fang det med en teipbit eller i et glass, og ta et skarpt bilde. Du kan laste opp bildet her på Kryp.as, eller sende spørsmål til Folkehelseinstituttet på skadedyr@fhi.no.
+
+Kilder:
+- FHI Skadedyrhåndboka: Støvlus: https://fhi.no/sk/skadedyrhandboka/smadyr-andre/stovlus
+- FHI Skadedyrhåndboka: Boklus: https://fhi.no/sk/skadedyrhandboka/smadyr-andre/boklus
+- FHI Skadedyrhåndboka: Brun støvlus: https://fhi.no/sk/skadedyrhandboka/smadyr-andre/brun-stovlus
+- FHI Skadedyrhåndboka: Brødbille: https://fhi.no/sk/skadedyrhandboka/biller/brodbille
+- FHI Skadedyrhåndboka: Tørrfruktsmalmott: https://fhi.no/sk/skadedyrhandboka/moll-og-sommerfugler/torrfruktmoll
+- FHI Skadedyrhåndboka: Kløverbrunmidd: https://fhi.no/sk/skadedyrhandboka/edderkoppdyr/kloverbrunmidd
+- FHI Skadedyrhåndboka: Sørgemygg (hærmygg): https://fhi.no/sk/skadedyrhandboka/fluer-og-mygg/harmygg-sorgemygg
+- FHI Skadedyrhåndboka: Sommerfuglmygg: https://fhi.no/sk/skadedyrhandboka/fluer-og-mygg/sommerfuglmygg
+- FHI Skadedyrhåndboka: Fruktfluer, eddikfluer: https://fhi.no/sk/skadedyrhandboka/fluer-og-mygg/fruktfluer-eddikfluer
+- FHI Skadedyrhåndboka: Oversikt over skadedyr i matvarer: https://fhi.no/sk/skadedyrhandboka/oversikter/naringsmiddelskadedyr
+
+---
+
+# Vånd i hagen: slik kjenner du igjen jordrotta og blir kvitt den
+URL: https://kryp.as/artikler/vand-i-hagen.html
+Oppdatert: 2026-11-30
+
+Vånd kalles ofte jordrotte eller vannrotte, men er ingen rotte. Den går ikke inn i hus, men den kan gnage røttene av frukttrær og busker og gjøre plenen ujevn. Her er hvordan du kjenner den igjen og hva som faktisk virker.
+
+Kort fortalt:
+- Vånd lager jordhauger med utgangshull på 5–8 cm i kanten, ofte med gress blandet i jorda.
+- Det finnes ingen godkjent gift mot vånd for private. Ultralyd og vibrasjon har ikke vist effekt.
+- Start tidlig om våren med mange feller i gangene, og samarbeid med naboene.
+
+En vår ser du jordhauger i plenen, eller et ungt epletre begynner å helle og kan løftes rett opp av bakken fordi røttene er borte. Da er det ofte vånd. Den er en planteeter som lever i store gangsystemer under bakken, og den er vanskelig å bli helt kvitt. Med riktige feller til riktig tid kan du likevel holde den nede.
+
+## Slik kjenner du igjen vånd
+
+Vånd har en rund, butt kropp, kort snute, små øyne og korte bein. Ørene er godt skjult i pelsen. Kroppen er 12–20 centimeter, halen 5–11 centimeter og hårete, og en voksen vånd veier opptil rundt 200 gram. Pelsen varierer fra lys grå til mørk brun og nesten svart.
+
+Mange forveksler vånd med brunrotte. Brunrotta er slankere, har tydelige ører og en lang, nesten naken hale. Er du i tvil, se på ekskrementene: vånd legger 7–10 millimeter lange lorter, mens rottelort er 1,2–2,5 centimeter. Se også Rotter i huset og Musebæsj, rottelort eller flaggermus?
+
+## Tegnene i hagen
+
+- Jordhauger med hull i kanten. Utgangshullene er oftest 5–8 centimeter i diameter og munner ut i ytterkanten av haugen. Jorda er ofte blandet med gress.
+
+- Ovale ganger. Gangene er høyovale i tverrsnitt, og de fleste ligger rett under overflaten. Dypere grener går ned til reir og matlagre.
+
+- Jordpølser om våren. Når snøen smelter, kan du se «pølser» av jord og gress som vånden har dyttet inn i gangene sine under snøen.
+
+- Gnagde røtter. Frukttrær, prydbusker, grønnsaker og rotknoller får røttene gnagd av. Vånden kan også gnage på kabler i bakken.
+
+Vånd går ikke inn i hus. Hører du gnaging i veggen, er det noe annet. Se Lyder i veggen, taket eller på loftet?
+
+## Dette virker ikke
+
+- Gift. Det finnes ingen godkjente plantevernmidler eller giftåter mot vånd.
+
+- Eksos, karbid og møllkuler. Ingen av dem er godkjent til bruk mot vånd.
+
+- Ultralyd og vibrasjon. Det er ikke vist at slike apparater skremmer bort vånd. Les mer i Virker ultralyd mot mus og rotter?
+
+- Vann i gangene. Vånden er en god svømmer og drukner ikke.
+
+- Bare katten. Noen katter og hunder tar vånd, men det holder sjelden. Vånden formerer seg raskt, og nye dyr flytter inn fra naboområdene.
+
+Det finnes én gassmetode, men den kan bare brukes av godkjente skadedyrbekjempere med et eget tilleggskurs, og bare når vånden gjør mekanisk skade.
+
+## Slik bruker du feller
+
+Bekjempelsen bør starte tidlig om våren, før ungene kommer. En hunn er drektig i rundt tre uker, kan pare seg igjen like etter fødselen og få flere kull i løpet av sesongen. Ungene kan selv formere seg når de er to måneder gamle.
+
+- Finn aktive ganger. Trå ned hullene og se hvilke som er åpnet igjen etter et døgn. Aktive ganger åpnes raskt.
+
+- Sett feller inne i gangene. Grav forsiktig opp gangen og sett to rottefeller (klappfeller) etter hverandre, med utløseren mot hver sin ende. Muldvarpsakser kan også brukes. Agn med eple eller gulrot.
+
+- Eller sett feller ved hullene. En rottefelle kan stå ved et utgangshull hvis du dekker den med en kasse eller bøtte, så andre dyr og barn ikke kommer til.
+
+- Bruk mange feller. Jo flere feller, jo større sjanse.
+
+- Ødelegg gangene etterpå, så nye dyr ikke tar dem i bruk.
+
+Levendefeller kan også brukes. De settes over aktive hull, gjerne i tett vegetasjon, og dekkes med halm eller gress. Fellen må ha vann og skjul, og den må sjekkes hver dag. Dyret skal enten slippes et annet sted eller avlives på en human måte etter dyrevelferdsloven.
+
+Bruk hansker Vånd kan bære bakterien som gir harepest (tularemi). Smitte til mennesker er sjelden i Norge og har vært knyttet til drikkevann forurenset av gnagere. Bruk hansker når du håndterer feller og døde dyr, og vask hendene etterpå.
+
+## Forebygg og samarbeid med naboene
+
+FHI skriver at det ikke finnes noen praktisk måte å sikre en eiendom helt mot vånd. Men du kan gjøre hagen mindre attraktiv:
+
+- Hold gresset kort og trå ned aktive hull.
+
+- Gjerde rundt verdifulle bed. Netting som går 20–50 centimeter ned i bakken og står 30–50 centimeter over, har vært brukt til å beskytte for eksempel urtehager.
+
+- Snakk med naboene. Vånden er territoriell, og ungene sprer seg til naboområdene. Behandler bare én hage, kommer nye dyr inn fra de andre. Ubrukt jordbruksmark i nærheten er ofte en stor kilde.
+
+- Beskytt kabler i bakken der det er mye vånd.
+
+Har du også grevling eller snegler i hagen, se Grevling på tomta og Brunskogsnegl .
+
+## Vanlige spørsmål
+
+**Er jordrotte og vånd det samme?**
+Ja. Vånd (Arvicola amphibius) kalles ofte jordrotte eller vannrotte. Den er en gnager med samme fortenner som rotter og mus, men den er ingen rotte, og den går ikke inn i bygninger slik rotter og mus gjør.
+
+**Kan jeg bruke rottegift mot vånd?**
+Nei. Det finnes ingen godkjente plantevernmidler eller giftåte mot vånd. Eksos, karbid og møllkuler i gangene er heller ikke lovlig. Bare godkjente skadedyrbekjempere med eget tilleggskurs kan bruke gass, og bare når vånden gjør mekanisk skade.
+
+**Virker ultralyd eller vibrasjonsstaver mot vånd?**
+Det er ikke vist at ultralyd, lavfrekvent lyd eller vibrasjon skremmer bort vånd. Å fylle gangene med vann virker heller ikke. Vånden er en god svømmer.
+
+**Når er det best å bekjempe vånd?**
+Tidlig om våren, før ungene kommer og bestanden vokser. Ungene fødes fra sen vår og utover sommeren, og en hunn kan få flere kull i året.
+
+**Hvordan skiller jeg vånd fra brunrotte?**
+Vånden har rund, butt kropp, små øyne, ørene skjult i pelsen og en kort, hårete hale på 5–11 cm. Ekskrementene er 7–10 mm. Brunrotta er slankere, har tydelige ører og en lang, nesten naken hale, og rottelort er 1,2–2,5 cm.
+
+Kilder:
+- FHI Skadedyrhåndboka: Vånd: https://fhi.no/sk/skadedyrhandboka/gnagere/vand
+- FHI Skadedyrhåndboka: Brunrotte: https://fhi.no/sk/skadedyrhandboka/gnagere/brunrotte
+
+---
+
+# Lukter det død mus? Slik finner du kilden og blir kvitt lukta
+URL: https://kryp.as/artikler/lukt-av-dod-mus.html
+Oppdatert: 2026-11-30
+
+En søtlig, råtten lukt som kommer plutselig og blir sterkere de neste dagene, er ofte et dødt dyr i en vegg, et gulv eller et hulrom. Lukta forsvinner av seg selv etter hvert, men det går raskest om du finner og fjerner kilden.
+
+Kort fortalt:
+- Levende mus lukter surt, som ammoniakk. Døde mus lukter søtlig og råttent.
+- Plutselig mange store spyfluer inne kan bety et dødt dyr i veggen eller i en ventilasjonskanal.
+- Fjern dyret med hansker, fukt det med rengjøringsmiddel før du tar det opp, og tett der musene kom inn.
+
+Det starter gjerne som en svak, rar lukt i ett rom, og i løpet av noen dager blir den umulig å overse. Har du hatt mus i huset, særlig hvis noen har brukt gift, er det sannsynlig at en mus har dødd et sted du ikke ser. Her er hvordan du finner ut om det stemmer, og hva du gjør.
+
+## Død mus eller levende mus?
+
+Lukta forteller mye. Levende mus har en sterk, sur lukt som minner om ammoniakk, særlig i skap og boder der de har holdt til en stund. Et dødt dyr lukter søtlig og råttent, og lukta kommer ofte brått og blir sterkere de første dagene.
+
+Et aktivt reir fornyer lukta hele tiden, så den forsvinner ikke av seg selv. Ser du fortsatt ferske ekskrementer, hører skraping om natten eller finner nye gnagemerker, har du levende mus. Les da Tegn på mus i huset og Bli kvitt mus .
+
+## Fluer kan vise vei
+
+Dukker det plutselig opp mange store, blanke spyfluer inne, kan det være et dødt dyr i nærheten. FHI skriver at døde fugler, rotter og mus inne i vegger eller ventilasjonskanaler er en vanlig årsak til spyfluer innendørs. Eggene klekker som regel innen et døgn, og under gode forhold kan nye fluer komme etter rundt tre uker. Fluer som samler seg ved en ventil, en list eller et lampepunkt, peker ofte mot kilden. Se også Fluer om høsten .
+
+## Slik finner du kilden
+
+Lukta er sterkest nær dyret. Gå rolig gjennom rommet og lukt langs lister, ved stikkontakter og ventiler, og på gulvet foran sokler. Mus dør ofte der de har holdt til, så se først på steder der du har sett spor:
+
+- Under kjøkkenbenken, bak sokkelen.
+
+- Bak kjøleskap, oppvaskmaskin og komfyr.
+
+- I boder, skap og kott med rør og ledninger.
+
+- På loftet langs takfoten og i krypkjelleren.
+
+- I ventilasjonskanaler og rundt rørgjennomføringer.
+
+Mørke flekker på panel, himling eller gulv kan også vise hvor et dyr ligger, fordi væske fra kroppen kan trekke inn i treverket.
+
+## Slik fjerner du dyret trygt
+
+- Ta på hansker og gjerne munnbind hvis det er mye ekskrementer.
+
+- Fukt dyret og området med vann og vanlig rengjøringsmiddel før du tar på noe. Ikke støvsug eller fei tørt. Det virvler opp støv som kan inneholde smitte.
+
+- Legg dyret i en tett pose, knyt igjen, og legg den i en ny pose. Kast i restavfallet.
+
+- Vask og tørk av der dyret lå, og vask hendene godt etterpå.
+
+Les Rengjøring etter mus hvis det også er reir og mye ekskrementer.
+
+## Ligger den inne i veggen?
+
+Ligger dyret i et hulrom du ikke kommer til, har du to valg. Det ene er å åpne et lite inspeksjonshull der lukta er sterkest, for eksempel bak en sokkel eller en list som enkelt kan settes på igjen. Det andre er å vente. Lukta gir seg når restene har tørket inn eller er spist opp av insekter. En mus går raskere enn en rotte, og tørr, varm luft går raskere enn fukt og kulde. Luft godt i mellomtiden. Luktfjernere og duftlys dekker bare over.
+
+Lukter det fortsatt etter lang tid, kan det være flere dyr, levende dyr eller et fuktproblem. Da kan det lønne seg å få en skadedyrbekjemper til å se på det. Les Før du ringer et skadedyrfirma .
+
+## Hindre at det skjer igjen
+
+Den vanligste grunnen til døde mus i veggene er gift. Musene spiser åten, trekker seg tilbake til reiret og dør der. Fra juni 2026 er musegift dessuten forbudt å selge til privatpersoner. Bruk klappfeller som du kan sjekke og tømme, og tett inngangene når det har vært stille noen dager. Se Musefeller og Tett huset mot mus .
+
+Har lukta satt seg i isolasjon eller treverk, kan det bli en større jobb. Sjekk om husforsikringen dekker skader etter mus. Les Hvem betaler for skadedyr?
+
+## Vanlige spørsmål
+
+**Hvor lenge lukter en død mus?**
+Det avhenger av hvor stort dyret er, hvor varmt og fuktig det er, og hvor mye luft som kommer til. Lukta gir seg når restene har tørket inn eller er spist opp av insekter. En mus går raskere enn en rotte. Lukter det fortsatt etter flere uker, kan det være flere dyr, eller levende dyr som fornyer lukta.
+
+**Hvordan finner jeg en død mus i veggen?**
+Følg lukta. Den er sterkest nær kilden, ofte ved stikkontakter, lister, ventiler, sokler under kjøkkenbenken eller bak kjøleskap og komfyr. Fluer som samler seg ett sted og flekker på panel eller himling er også tegn.
+
+**Hjelper det med luktfjerner?**
+Luktfjernere og duftlys dekker bare over lukta. Det som virker, er å fjerne kilden. Klarer du ikke det, luft godt og vent til restene har tørket inn.
+
+**Er det farlig å ta i en død mus?**
+Gnagere kan bære smitte, og avføring og urin rundt dyret kan inneholde virus. Bruk hansker, fukt dyret og området med rengjøringsmiddel før du tar det opp, og ikke støvsug eller fei tørt. Legg dyret i en tett pose og kast den i restavfallet.
+
+**Dekker forsikringen lukt etter mus?**
+Noen husforsikringer dekker skader og følgeskader etter mus og rotter. Det varierer mye mellom selskapene og mellom standard og utvidet forsikring. Les vilkårene eller ring forsikringsselskapet før du river opp vegger.
+
+Kilder:
+- FHI Skadedyrhåndboka: Spyfluer: https://fhi.no/sk/skadedyrhandboka/fluer-og-mygg/spyfluer
+- FHI Skadedyrhåndboka: Husmus: https://fhi.no/sk/skadedyrhandboka/gnagere/husmus
+- FHI Smittevernhåndboka: Nephropathia epidemica (musepest): https://fhi.no/sm/smittevernhandboka/sykdommer-a-a/nephropathia-epidemica
+- Ask Extension: Odor from dead rodents in a wall: https://ask.extension.org/kb/faq.php?id=537293
 
 ---
 
