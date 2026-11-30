@@ -194,6 +194,17 @@ CMP_CSS = """<style>
 .cmpx td{padding:0 2px;font-size:16px;line-height:1.45;vertical-align:top}
 .cmpx tr.key th{color:var(--ink)}.cmpx tr.key th span{font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--y) 28%,var(--bg));color:var(--ink);border-radius:999px;padding:3px 10px}
 .cmpx .cr{font-size:12px;color:var(--mute);margin-top:12px}.cmpx .cr a{color:inherit}
+.cmptb{background:none;border-radius:0;padding:0}
+.cmpx tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:16px 16px 14px;margin:0 0 10px;position:relative}
+.cmpx tbody tr.key{border-color:color-mix(in srgb,var(--y) 55%,var(--line));box-shadow:inset 4px 0 0 var(--y)}
+.cmpx tbody th{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--ink);padding:0}
+.cmpx tbody td{border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.4}
+.cmpx tbody td:nth-of-type(1){background:color-mix(in srgb,#b5652e 13%,var(--bg))}
+.cmpx tbody td:nth-of-type(2){background:color-mix(in srgb,var(--mute) 13%,var(--bg))}
+.cmpx .bar{display:block;height:8px;border-radius:99px;margin-top:10px;width:var(--w);background:currentColor;opacity:.45}
+.cmpx tbody td:nth-of-type(1) .bar{color:#b5652e}
+.cmpx tbody td:nth-of-type(2) .bar{color:var(--mute)}
+.cmpx thead{display:none}
 @media(max-width:640px){.cmpx .pics,.cmpx tr{gap:10px;column-gap:12px}.cmpx .or{width:40px;height:40px;font-size:16px;margin-top:calc((100% - 10px) / 2 * .75 / 2 - 20px)}.cmpx .pic .ph{border-radius:14px}.cmpx td{font-size:15px}.cmpx .test{padding:18px 18px;font-size:16px}}
 </style>"""
 
@@ -208,7 +219,14 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
         img = f'<img src="{base}assets/img/foto-{s["id"]}.webp" alt="{E(s["name"])}" loading="lazy">' if s["id"] in PHOTOS else ""
         nm = f'<a href="{base}leksikon/{slugs[s["id"]]}.html">{E(s["name"])}</a>' if link else E(s["name"])
         return f'<figure class="pic"><div class="ph" data-label="{E(s["name"])}"{"" if img else " data-ph=1"}>{img}</div><figcaption><b>{nm}</b><em>{E(s["latin"])}</em></figcaption></figure>'
-    rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}</td><td>{E(cap(r["a"] if flip else r["b"]))}</td></tr>' for r in d["rows"])
+    def bar(r, left):
+        bv = r.get("bar")
+        if not bv: return ""
+        vals = (bv["b"], bv["a"]) if flip else (bv["a"], bv["b"])
+        v = vals[0] if left else vals[1]
+        top = max(bv["a"], bv["b"])
+        return f'<span class="bar" style="--w:{round(100 * v / top)}%" aria-hidden="true"></span>'
+    rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
     return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}

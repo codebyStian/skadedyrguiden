@@ -75,7 +75,8 @@
     "trait": "Kroppsstørrelse",
     "a": "Liten kropp på 6–10 cm, vekt 12–28 g.",
     "b": "Mye større kropp på 18–25 cm, vekt 200–500 g.",
-    "key": true
+    "key": true,
+   "bar": {"a": 8, "b": 21.5, "unit": "cm"}
    },
    {
     "trait": "Ekskrementer",
