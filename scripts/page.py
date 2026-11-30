@@ -54,13 +54,14 @@ _RECS = None
 
 def tables_a11y(h):
     """Tabeller i artiklene: kolonneoverskrifter med scope, og første celle i hver rad som radoverskrift.
-    Radoverskriftene vises halvfete (se .tbl i site.css)."""
+    Radoverskriftene vises halvfete (se .tbl i site.css). Tabeller uten klasse får samme stil i en ramme (.tblw)."""
     import re
+    h = re.sub(r"<table>(?=.*?</table>)", '<table class="tbl">', h, flags=re.S)
     def one(t):
         head, sep, body = t.partition("<tbody>")
         head = re.sub(r"<th>(?=[^<]*</th>)", '<th scope="col">', head.replace("<thead><tr><th></th>", "<thead><tr><td></td>"))
         return head + sep + re.sub(r"<tr><td>(.*?)</td>", r'<tr><th scope="row">\1</th>', body)
-    return re.sub(r'<table class="tbl">.*?</table>', lambda m: one(m.group(0)), h, flags=re.S)
+    return re.sub(r'<table class="tbl">.*?</table>', lambda m: '<div class="tblw">' + one(m.group(0)) + '</div>', h, flags=re.S)
 
 
 def kjenn(slug):
