@@ -1,0 +1,22 @@
+name: Podcast voice casting (Gemini)
+
+# Lager stemmeprøver når grenen voice-casting pushes. Resultatet lastes opp som artefakt, ikke til nettstedet.
+on:
+  push:
+    branches: [voice-casting]
+
+permissions: { contents: read }
+
+jobs:
+  casting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+      - name: Generate samples
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python scripts/voice_casting.py
+      - uses: actions/upload-artifact@v4
+        with: { name: casting, path: casting/, retention-days: 14 }
