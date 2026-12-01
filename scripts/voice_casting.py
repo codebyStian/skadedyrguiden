@@ -94,8 +94,36 @@ def list_norwegian():
                 if vid: found[vid] = v
             token = j.get("nextPageToken")
             if not token: break
+    # Bredt søk uten filter: plukk alt som ser norsk ut
+    token = None
+    for _ in range(30):
+        params = {"pageSize": 100}
+        if token: params["pageToken"] = token
+        try:
+            j = call("GET", "voices", params=params)
+        except Exception as e:
+            raw.append({"unfiltered_error": str(e)}); break
+        raw.append({"lang": "alle", "count": len(j.get("voices", [])), "first": j.get("voices", [])[:3]})
+        for v in j.get("voices", []):
+            t = json.dumps(v, ensure_ascii=False).lower()
+            if any(k in t for k in ('"nb', '"no-', '"nn', 'norw', 'norsk', 'norge')):
+                vid = v.get("id") or v.get("name", "").split("/")[-1]
+                if vid: found[vid] = v
+        token = j.get("nextPageToken")
+        if not token: break
     (OUT / "voices_raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1))
     return found
+
+
+def cleanup_old_designs():
+    try:
+        j = call("GET", "voices", params={"type": "prompted", "pageSize": 100})
+        for v in j.get("voices", []):
+            if str(v.get("display_name", "")).startswith("Kryp "):
+                vid = v.get("id") or v.get("name", "").split("/")[-1]
+                call("DELETE", f"voices/{vid}"); print("slettet gammel", vid)
+    except Exception as e:
+        print("opprydding", e)
 
 
 def gender_of(v):
@@ -104,6 +132,7 @@ def gender_of(v):
 
 
 def main():
+    cleanup_old_designs()
     # 1) Utvidet bibliotek, norske stemmer
     lib = list_norwegian()
     print("norske bibliotekstemmer:", len(lib))

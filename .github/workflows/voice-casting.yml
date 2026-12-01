@@ -5,7 +5,7 @@ on:
   push:
     branches: [voice-casting]
 
-permissions: { contents: read }
+permissions: { contents: write }
 
 jobs:
   casting:
@@ -18,5 +18,8 @@ jobs:
       - name: Generate samples
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python scripts/voice_casting.py
-      - uses: actions/upload-artifact@v4
-        with: { name: casting, path: casting/, retention-days: 14 }
+      - name: Commit samples to this branch
+        run: |
+          git config user.name "skadedyrguiden-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add casting && git commit -m "Voice casting samples [skip ci]" && git push
