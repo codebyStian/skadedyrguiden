@@ -146,7 +146,8 @@
   function season() {
     if (M === 11 || M <= 1) return "winter"; if (M <= 4) return "spring"; if (M <= 7) return "summer"; return "autumn";
   }
-  const FX = { winter: "snow", spring: "rain", summer: "motes", autumn: "leaves" };
+  const FX = { winter: "snow", spring: "none", summer: "insects", autumn: "leaves" };
+  const LEAF_COL = { 8: ["#c9b23a", "#dcc24a", "#9bb04a"], 9: ["#e0692f", "#f2b53a", "#d98a2b"], 10: ["#8c4a2b", "#a8643a", "#c98a2b"] };
   let fxKind = FX[season()];
   function startFX(force) {
     const cv = $("#fx"); if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -162,20 +163,21 @@
     // fra start, tegnes forsiden opptil 2 s senere på trege mobiler (målt i PageSpeed).
     cv.classList.add("on");
     const ctx = cv.getContext("2d"); let W, H, parts = [], vis = true, raf;
-    const tint = { snow: "rgba(200,220,235,.04)", rain: "rgba(120,150,170,.04)", motes: "rgba(255,210,120,.03)", leaves: "rgba(210,120,40,.03)" };
+    const tint = { snow: "rgba(200,220,235,.04)", rain: "rgba(120,150,170,.04)", insects: "none", none: "none", leaves: "rgba(210,120,40,.03)" };
     function size() { W = cv.width = cv.clientWidth * devicePixelRatio; H = cv.height = cv.clientHeight * devicePixelRatio; }
     function make() {
-      const n = { snow: 55, rain: 45, motes: 22, leaves: 9 }[fxKind]; parts = [];
-      for (let i = 0; i < n; i++) parts.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random(), a: Math.random() * 6.28, s: 0.4 + Math.random() });
+      const n = { snow: 40, rain: 30, insects: 4, none: 0, leaves: 5 }[fxKind] || 0; parts = [];
+      for (let i = 0; i < n; i++) parts.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random(), a: Math.random() * 6.28, s: 0.4 + Math.random(), ax: W * (0.12 + 0.76 * Math.random()), ay: H * (0.5 + 0.3 * Math.random()) });
       cv.style.background = tint[fxKind];
     }
     function step() {
       ctx.clearRect(0, 0, W, H); const d = devicePixelRatio;
       for (const p of parts) {
         if (fxKind === "snow") { p.y += (0.25 + p.s * 0.5) * d; p.x += Math.sin((p.a += 0.008)) * 0.35 * d; ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.arc(p.x, p.y, (0.8 + p.r * 1.6) * d, 0, 6.28); ctx.fill(); }
-        else if (fxKind === "rain") { p.y += (7 + p.s * 4) * d; p.x -= 0.8 * d; ctx.strokeStyle = "rgba(220,235,245,.18)"; ctx.lineWidth = d; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2 * d, p.y - 14 * d); ctx.stroke(); }
-        else if (fxKind === "motes") { p.y -= 0.15 * p.s * d; p.x += Math.sin((p.a += 0.008)) * 0.3 * d; ctx.fillStyle = `rgba(255,236,170,${0.12 + 0.2 * Math.abs(Math.sin(p.a))})`; ctx.beginPath(); ctx.arc(p.x, p.y, (1 + p.r * 2) * d, 0, 6.28); ctx.fill(); }
-        else { p.y += (0.35 + p.s * 0.45) * d; p.x += Math.sin((p.a += 0.012)) * 0.9 * d; ctx.save(); ctx.globalAlpha = 0.55; ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = ["#c9672b", "#d99a2b", "#a4472a", "#e0b041"][p.r * 4 | 0]; ctx.beginPath(); ctx.ellipse(0, 0, 5 * d * (0.6 + p.r), 2.4 * d * (0.6 + p.r), 0, 0, 6.28); ctx.fill(); ctx.restore(); }
+        else if (fxKind === "rain") { p.y += (7 + p.s * 4) * d; p.x -= 0.3 * d; ctx.strokeStyle = "rgba(220,235,245,.14)"; ctx.lineWidth = 0.8 * d; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.4 * d, p.y - 8 * d); ctx.stroke(); }
+        else if (fxKind === "insects") { p.a += 0.02; const x = p.ax + Math.sin(p.a) * 24 * d, y = p.ay + Math.cos(p.a * 1.3) * 12 * d; ctx.fillStyle = "rgba(30,30,36,.55)"; ctx.beginPath(); ctx.arc(x, y, (0.7 + p.r * 0.6) * d, 0, 6.28); ctx.fill(); continue; }
+        else if (fxKind === "none") break;
+        else { p.y += (0.35 + p.s * 0.45) * d; p.x += Math.sin((p.a += 0.012)) * 0.9 * d; const cols = LEAF_COL[M] || ["#c9672b", "#d99a2b", "#a4472a", "#e0b041"]; ctx.save(); ctx.globalAlpha = 0.5; ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = cols[p.r * cols.length | 0]; ctx.beginPath(); ctx.ellipse(0, 0, 4.5 * d * (0.6 + p.r), 2.2 * d * (0.6 + p.r), 0, 0, 6.28); ctx.fill(); ctx.restore(); }
         if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; } if (p.y < -20) p.y = H + 10; if (p.x < -20) p.x = W + 10; if (p.x > W + 20) p.x = -10;
       }
       if (vis) raf = requestAnimationFrame(step);
@@ -193,6 +195,81 @@
     const s = w.sym || "";
     startFX.set(/snow|sleet/.test(s) ? "snow" : /rain|drizzle/.test(s) ? "rain" : FX[season()]);
   }
+
+  /* ---------- hero: sol, årstid og vinduer ----------
+     Startbildet (hero.webp, 1536×864) legges i en SVG med samme utsnitt som object-fit: cover, så vinduer,
+     løvkrone og bakke ligger riktig på alle skjermer. By- og regionbilder og mobilutsnittet får bare
+     sol-, farge- og nattlaget. Solhøyden regnes ut fra stedet som er valgt (ellers Oslo). */
+  const HW = 1536, HH = 864, NS = "http://www.w3.org/2000/svg";
+  const HERO_WIN = [[913, 307, 42, 63, 1], [829, 438, 37, 60, 1], [915, 434, 42, 65, 0], [1015, 430, 50, 69, 0], [1191, 437, 28, 63, 0], [1270, 441, 22, 57, 0]];
+  const CANOPY_FX = { spring: { sat: 1.2, hue: 22 }, summer: { sat: 1.25, hue: 42 } };
+  const GROUND_FX = { winter: { sat: 0.3, hue: 0, op: 0.55 }, spring: { sat: 0.7, hue: 90, op: 0.55 }, summer: { sat: 0.7, hue: 95, op: 0.5 } };
+  const SKY_TINT = { winter: "#c8dcea", spring: "#b8e6a8", summer: "#ffd978", autumn: "#ff9a4a" };
+  const TINT_OP = { winter: 0.16, spring: 0.14, summer: 0.14, autumn: 0.16 };
+  let heroSvg = null, heroEls = null;
+  const heroWinOn = HERO_WIN.map((w) => w[4] !== 0);
+  function elevationAt(date, lat, lon) {
+    const jd = date.getTime() / 86400000 + 2440587.5, n = jd - 2451545.0;
+    const L = (280.46 + 0.9856474 * n) % 360, g = ((357.528 + 0.9856003 * n) % 360) * Math.PI / 180;
+    const lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * Math.PI / 180, eps = (23.439 - 0.0000004 * n) * Math.PI / 180;
+    const dec = Math.asin(Math.sin(eps) * Math.sin(lam)), ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam));
+    const gmst = (18.697374558 + 24.06570982441908 * n) % 24, lst = (((gmst * 15 + lon) % 360) + 360) % 360 * Math.PI / 180;
+    const H = lst - ra, latR = lat * Math.PI / 180;
+    return Math.asin(Math.sin(latR) * Math.sin(dec) + Math.cos(latR) * Math.cos(dec) * Math.cos(H)) * 180 / Math.PI;
+  }
+  function dayFactor() {
+    const p = loc && Number.isFinite(loc.lat) ? loc : { lat: 59.91, lon: 10.75 };
+    return Math.max(0, Math.min(1, (elevationAt(new Date(), p.lat, p.lon) + 6) / 14));
+  }
+  function buildHeroSvg() {
+    if (!hero || !heroImg || heroSvg) return;
+    const svg = document.createElementNS(NS, "svg");
+    const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+    svg.setAttribute("viewBox", `0 0 ${HW} ${HH}`); svg.setAttribute("preserveAspectRatio", "xMidYMid slice"); svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1";
+    const defs = mk("defs", {});
+    const mask = (id, href) => { const m = mk("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: HW, height: HH }, defs); mk("image", { href, x: 0, y: 0, width: HW, height: HH }, m); };
+    mask("hmCanopy", "assets/img/hero-canopy.webp"); mask("hmGround", "assets/img/hero-ground.webp");
+    const filt = (id) => { const f = mk("filter", { id, x: 0, y: 0, width: "100%", height: "100%", "color-interpolation-filters": "sRGB" }, defs); return { s: mk("feColorMatrix", { type: "saturate", values: "1", result: "s" }, f), h: mk("feColorMatrix", { type: "hueRotate", values: "0", in: "s" }, f) }; };
+    const fCan = filt("hfCan"), fGr = filt("hfGr");
+    const snowG = mk("linearGradient", { id: "hfSnow", x1: 0, y1: 1, x2: 0, y2: 0 }, defs);
+    mk("stop", { offset: "0", "stop-color": "#f2f7fa", "stop-opacity": "0.5" }, snowG); mk("stop", { offset: "0.2", "stop-color": "#f2f7fa", "stop-opacity": "0" }, snowG);
+    const winG = mk("linearGradient", { id: "hfWin", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    mk("stop", { offset: "0", "stop-color": "#ffd696", "stop-opacity": "0.5" }, winG); mk("stop", { offset: "1", "stop-color": "#ffaa5a", "stop-opacity": "0.22" }, winG);
+    const sunG = mk("radialGradient", { id: "hfSun" }, defs);
+    mk("stop", { offset: "0", "stop-color": "#fff2c4", "stop-opacity": "1" }, sunG); mk("stop", { offset: "1", "stop-color": "#fff2c4", "stop-opacity": "0" }, sunG);
+    const canopy = mk("g", {}); mk("image", { href: "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfCan)", mask: "url(#hmCanopy)" }, canopy);
+    const ground = mk("g", {}); mk("image", { href: "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfGr)", mask: "url(#hmGround)" }, ground);
+    const snow = mk("rect", { x: 0, y: 560, width: HW, height: 304, fill: "url(#hfSnow)", opacity: 0 });
+    const tint = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#000", opacity: 0 });
+    const sun = mk("circle", { cx: 1380, cy: 90, r: 620, fill: "url(#hfSun)", opacity: 0 });
+    const night = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#0c1c46", opacity: 0 });
+    const wins = mk("g", {});
+    const winEls = HERO_WIN.map(([x, y, w, h]) => mk("rect", { x, y, width: w, height: h, rx: 2, fill: "url(#hfWin)", opacity: 0 }, wins));
+    heroImg.closest("picture").after(svg);
+    heroSvg = svg; heroEls = { fCan, fGr, canopy, ground, snow, tint, sun, night, wins, winEls };
+  }
+  function heroLight() {
+    if (!heroSvg) return;
+    const s = season(), dayF = dayFactor(), E = heroEls;
+    const cur = heroImg.currentSrc || heroImg.src || "";
+    const aligned = !/-m\.webp$/.test(cur) && (!heroImg.dataset.n || heroImg.dataset.n === "hero");
+    const cf = CANOPY_FX[s], gf = GROUND_FX[s];
+    E.canopy.style.display = aligned && cf ? "" : "none";
+    E.ground.style.display = aligned && gf ? "" : "none";
+    if (cf) { E.fCan.s.setAttribute("values", String(cf.sat)); E.fCan.h.setAttribute("values", String(cf.hue)); }
+    if (gf) { E.fGr.s.setAttribute("values", String(gf.sat)); E.fGr.h.setAttribute("values", String(gf.hue)); E.ground.setAttribute("opacity", String(gf.op)); }
+    E.snow.setAttribute("opacity", s === "winter" ? "1" : "0");
+    E.tint.setAttribute("fill", SKY_TINT[s]); E.tint.setAttribute("opacity", String(TINT_OP[s]));
+    E.sun.setAttribute("opacity", (0.45 * dayF).toFixed(3));
+    E.night.setAttribute("opacity", ((1 - dayF) * 0.42).toFixed(3));
+    E.wins.style.display = aligned ? "" : "none";
+    E.winEls.forEach((w, i) => w.setAttribute("opacity", aligned && heroWinOn[i] ? ((1 - dayF) * (HERO_WIN[i][4] ? 0.5 : 0.35)).toFixed(3) : "0"));
+  }
+  buildHeroSvg(); heroLight();
+  setInterval(heroLight, 60000);
+  setInterval(() => { if (dayFactor() < 0.5) { const i = Math.random() * heroWinOn.length | 0; heroWinOn[i] = !heroWinOn[i]; heroLight(); } }, 40000);
+  heroImg?.addEventListener("load", heroLight);
 
   /* ---------- kart ---------- */
   let svg, vb, cur = null;
