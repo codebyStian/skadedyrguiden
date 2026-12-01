@@ -87,7 +87,7 @@ RECS = None
 BOOK = None  # settes av page.py: book_card(nøkkel, kampanje, base, cls)
 
 
-SLIDER_CSS = """<style>.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}.slider .track::-webkit-scrollbar{display:none}.slider .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}.slider .sctl{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.slider .sctl button{font:inherit;border:1px solid #d7ddd9;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:18px}.slider .sctl button:focus-visible{outline:2px solid #0a3d2e;outline-offset:2px}.slider .hint{font-size:14px;color:#5a6561}</style>"""
+SLIDER_CSS = """<style>.slider{position:relative}.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}.slider .track::-webkit-scrollbar{display:none}.slider .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}.slider .arr{position:absolute;top:45%;transform:translateY(-50%);z-index:2;font:inherit;width:46px;height:46px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid #d7ddd9;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;font-size:20px;line-height:1;color:#0a3d2e}.slider .prev{left:10px}.slider .next{right:10px}.slider .arr:focus-visible{outline:2px solid #0a3d2e;outline-offset:2px}.slider .sctl{display:flex;justify-content:center;margin-top:10px}.slider .hint{font-size:14px;color:#5a6561}</style>"""
 
 
 def slider(slides):
@@ -97,9 +97,9 @@ def slider(slides):
     items = "".join(f'<div class="slide">{x}</div>' for x in slides)
     return (SLIDER_CSS + '<div class="slider" role="region" aria-label="Dyr som kan forveksles med">'
             f'<div class="track" tabindex="0">{items}</div>'
-            '<div class="sctl"><button type="button" class="prev" aria-label="Forrige">←</button>'
-            f'<span class="hint">Sveip eller bruk pilene · 1 av {len(slides)}</span>'
-            '<button type="button" class="next" aria-label="Neste">→</button></div>'
+            '<button type="button" class="arr prev" aria-label="Forrige">←</button>'
+            '<button type="button" class="arr next" aria-label="Neste">→</button>'
+            f'<div class="sctl"><span class="hint">Sveip eller bruk pilene · {len(slides)} dyr</span></div>'
             '<script>(function(){var r=document.currentScript.parentNode,t=r.querySelector(".track");'
             'r.querySelector(".prev").onclick=function(){t.scrollBy({left:-t.clientWidth,behavior:"smooth"})};'
             'r.querySelector(".next").onclick=function(){t.scrollBy({left:t.clientWidth,behavior:"smooth"})};})();</script></div>')
