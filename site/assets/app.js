@@ -25,6 +25,10 @@
     ["stavanger", "Stavanger", 58.97, 5.733], ["kristiansand", "Kristiansand", 58.146, 7.996], ["tonsberg", "Tønsberg", 59.267, 10.407],
     ["tromso", "Tromsø", 69.649, 18.955], ["bodo", "Bodø", 67.28, 14.405]];
 
+  // Bildet velges etter geografi (kyst, fjell, by, innland), ikke etter by. Overskriften viser fortsatt bynavnet.
+  const CITY_IMG = { oslo: "by-oslo", bergen: "by-bergen", trondheim: "by-trondheim", tonsberg: "by-tonsberg",
+    stavanger: "by-tonsberg", kristiansand: "by-tonsberg", tromso: "by-tromso", bodo: "by-bodo" };
+
   const REGION = {
     ost: { name: "Østlandet", arts: [
       ["Gnagere", "Rotter i byene rundt Oslofjorden: hva kommunen gjør, og hva som er ditt ansvar"],
@@ -390,7 +394,7 @@
     if (!f) { alertMsg("Posisjonen ser ut til å være utenfor Norge. Velg et fylke i kartet."); return; }
     loc.fylke = f.id; loc.region = f.region; const c = nearestCity(l.lat, l.lon); loc.city = c ? c.name : null;
     store.set("sg-loc", { lat: +l.lat.toFixed(2), lon: +l.lon.toFixed(2) });
-    setHeroImage(c ? ["by-" + c.id, "region-" + f.region] : ["region-" + f.region], `${c ? c.name : f.name} · ${MONTHS[M]}`);
+    setHeroImage(c ? [CITY_IMG[c.id] || "by-" + c.id, "region-" + f.region] : ["region-" + f.region], `${c ? c.name : f.name} · ${MONTHS[M]}`);
     $("#locChip") && ($("#locChip").innerHTML = `Viser ${esc(c ? c.name : f.name)} · <button type="button" data-forget>Glem</button>`);
     if (svg) { select(f.id, false); drawMe(l.lat, l.lon); }
     season2();
