@@ -207,7 +207,7 @@ CMP_CSS = """<style>
 .cmpx thead{display:none}
 @media(max-width:640px){.cmpx .pics,.cmpx tr{gap:10px;column-gap:12px}.cmpx .or{width:40px;height:40px;font-size:16px;margin-top:calc((100% - 10px) / 2 * .75 / 2 - 20px)}.cmpx .pic .ph{border-radius:14px}.cmpx td{font-size:15px}.cmpx .test{padding:18px 18px;font-size:16px}}
 .scale{margin:0 0 1.5rem}.scale img{display:block;width:100%;height:auto;border-radius:12px}
-.tagged{position:relative}.tags{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none}.tag{position:absolute;top:2%;transform:translateX(-50%);text-align:center;width:max(30%,140px);font-size:14px;line-height:1.3}.tag b{display:block;font-weight:600}.tag em{display:block;font-style:normal;color:#5a6561;font-size:13px}
+.tagged{position:relative}.tags{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none}.tag{position:absolute;top:2%;transform:translateX(-50%);text-align:center;width:max(30%,140px);font-size:14px;line-height:1.3}.tag b{display:block;font-weight:600}.scale-m3{grid-template-columns:repeat(3,1fr)}
 .scale-m{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.75rem}
 .scale-m div{display:flex;flex-direction:column;gap:.2rem}.scale-m b{font-weight:600}.scale-m span{color:#5a6561;font-size:.95rem}
 @media(max-width:560px){.scale-m{grid-template-columns:1fr}}
@@ -237,9 +237,11 @@ POS = {
 def scale_block(key, kb_by_id, base):
     l, r, img, alt, ml, mr = SCALES[key]
     xl, xr = POS[img]
-    tag = lambda i, x, m: f'<span class="tag" style="left:{x}%"><b>{E(kb_by_id[i]["name"])}</b><em>{E(m)}</em></span>'
+    tag = lambda i, x: f'<span class="tag" style="left:{x}%"><b>{E(kb_by_id[i]["name"])}</b></span>'
+    legend = f'<div><b>{E(kb_by_id[l]["name"])}</b><span>{E(ml)}</span></div><div><b>{E(kb_by_id[r]["name"])}</b><span>{E(mr)}</span></div>'
     return (f'<figure class="scale"><div class="tagged"><img src="{base}assets/img/{img}.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
-            f'<div class="tags" aria-hidden="true">{tag(l, xl, ml)}{tag(r, xr, mr)}</div></div>'
+            f'<div class="tags" aria-hidden="true">{tag(l, xl)}{tag(r, xr)}</div></div>'
+            f'<div class="scale-m">{legend}</div>'
             f'<figcaption class="small mute">Begge figurene er tegnet i samme målestokk.</figcaption></figure>')
 
 def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
@@ -278,11 +280,13 @@ def trio_block(byid, base="../"):
              ("skogmus", "Småskogmus: kropp 7–10 cm · Storskogmus: kropp 8–13 cm, hale 9–13 cm", 37),
              ("rotte", "Kropp 18–25 cm · Hale 15–21 cm", 72)]
     alt = "Husmus, skogmus og brunrotte tegnet i samme målestokk, med linjal fra 0 til 40 cm. Fra venstre: husmus, skogmus og brunrotte."
-    tags = "".join(f'<span class="tag" style="left:{x}%"><b>{E(byid[i]["name"])}</b><em>{E(m)}</em></span>' for i, m, x in items)
+    tags = "".join(f'<span class="tag" style="left:{x}%"><b>{E(byid[i]["name"])}</b></span>' for i, m, x in items)
+    legend = "".join(f'<div><b>{E(byid[i]["name"])}</b><span>{E(m)}</span></div>' for i, m, x in items)
     d = COMPARE.get("mus|rotte") or COMPARE.get("rotte|mus") or {}
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
     return (f'<figure class="scale"><div class="tagged"><img src="{base}assets/img/husmus-skogmus-brunrotte-storrelse.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
             f'<div class="tags" aria-hidden="true">{tags}</div></div>'
+            f'<div class="scale-m scale-m3">{legend}</div>'
             f'<figcaption class="small mute">Alle tre figurene er tegnet i samme målestokk.</figcaption></figure>{test}')
 
 def load(repo):
