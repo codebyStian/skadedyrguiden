@@ -99,7 +99,7 @@ def husmus_block(byid, base="../"):
             f'<figcaption class="small mute">Tegnet i samme målestokk som brunrotte, med linjalen over. <a href="husmus.html">Se husmus-siden</a></figcaption></figure></div>')
 
 
-STORRELSE_CSS = """<style>.stage{margin:0 0 1.5rem}.stage-ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px;font-size:14px;color:#5a6561}.stage-ctl label{display:flex;align-items:center;gap:10px}.stage-ctl input{width:200px}.stage-view{container-type:inline-size;position:relative;overflow:hidden;border:1px solid #e3e8e5;border-radius:14px;background:#fff;padding:16px 16px 6px}.stage-canvas{width:calc(100cqw * var(--z));transform:translateX(calc((100cqw - 100cqw * var(--z)) * var(--p)))}.stage-row{margin-bottom:18px}.stage-row b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.stage-row img{display:block;width:calc(var(--w) * 100% / 420);height:auto}.stage-ruler{position:relative;height:34px;margin-top:4px;border-top:1px solid #111}.stage-tick{position:absolute;top:0;width:1px;height:5px;background:#111}.stage-tick.l{height:12px}.stage-lbl{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;color:#5a6561;white-space:nowrap}</style>"""
+STORRELSE_CSS = """<style>.stage{margin:0 0 1.5rem}.stage-ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px;font-size:14px;color:#5a6561}.stage-ctl label{display:flex;align-items:center;gap:10px}.stage-ctl input{width:200px}.stage-view{position:relative;overflow-x:auto;border:1px solid #e3e8e5;border-radius:14px;background:#fff;padding:16px 16px 6px}.stage-canvas{width:420mm;max-width:none}.stage-row{margin-bottom:18px}.stage-row b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.stage-row img{display:block;width:calc(var(--w) * 1mm);height:auto}.stage-ruler{position:relative;height:34px;margin-top:4px;border-top:1px solid #111}.stage-tick{position:absolute;top:0;width:1px;height:5px;background:#111}.stage-tick.l{height:12px}.stage-lbl{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;color:#5a6561;white-space:nowrap}</style>"""
 
 
 STAGE_NAMES = {"brunrotte": "Brunrotte", "husmus": "Husmus", "skogmus": "Skogmus", "jordmaur": "Jordmaur", "veps": "Veps", "kjempetreveps": "Kjempetreveps"}
@@ -122,13 +122,13 @@ def stage_block(ids, byid, base="../"):
     import json, pathlib
     data = json.loads((pathlib.Path(__file__).resolve().parent.parent / "kb/storrelse.json").read_text(encoding="utf-8"))
     rows = []
-    TICKS_ALL = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 100% / 420)"></span>' for m in range(0, 421, 10))
-    LABELS_ALL = "".join(f'<span class="stage-lbl" style="left:calc({m} * 100% / 420)">{m // 10} cm</span>' for m in range(0, 421, 50))
+    TICKS_ALL = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 1mm)"></span>' for m in range(0, 421, 10))
+    LABELS_ALL = "".join(f'<span class="stage-lbl" style="left:calc({m} * 1mm)">{m // 10} cm</span>' for m in range(0, 421, 50))
     for i in ids:
         d = data.get(i)
         if not d: continue
-        ticks = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 100% / 420)"></span>' for m in range(0, 421, 10))
-        labels = "".join(f'<span class="stage-lbl" style="left:calc({m} * 100% / 420)">{m // 10} cm</span>' for m in range(0, 421, 50))
+        ticks = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 1mm)"></span>' for m in range(0, 421, 10))
+        labels = "".join(f'<span class="stage-lbl" style="left:calc({m} * 1mm)">{m // 10} cm</span>' for m in range(0, 421, 50))
         rows.append(f'<div class="stage-row" style="--w:{round(d["w_mm"],1)}"><b>{E(STAGE_NAMES.get(i, i))} · kropp ca. {d["body_mm"]:g} mm</b>'
                     f'<img src="{base}{d["file"]}" alt="{E(STAGE_NAMES.get(i, i))} i målestokk" loading="lazy" decoding="async">'
                     '</div>')
