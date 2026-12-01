@@ -1,16 +1,17 @@
-// 3D-modell med gjennomsiktig bakgrunn, med etiketter festet til de kjennetegnene som skiller arten.
-// Lastes først når figuren er nær skjermen. Overskrift og nøkkelverdier står i HTML rundt.
+// 3D-visning av brunrotte og husmus side om side, i samme målestokk.
+// Modellene er GLB-filer med gjennomsiktig bakgrunn. Etikettene festes til kjennetegnene på hver figur.
+// Lastes først når visningen er nær skjermen.
 import * as THREE from "./vendor/three.module.min.js";
 import { GLTFLoader } from "./vendor/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/meshopt_decoder.module.js";
 
 export function mount(stage) {
-  const src = stage.dataset.src;
-  const labels = JSON.parse(stage.dataset.labels || "[]");
+  const models = JSON.parse(stage.dataset.models || "[]");
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -20,107 +21,132 @@ export function mount(stage) {
   scene.add(sun);
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
-  const holder = new THREE.Group();
-  scene.add(holder);
-  const LENGTH = 40; // cm, totallengde (snute til halespiss)
-  let size = LENGTH;
-
+  const SIZE = 64; // cm, bredden som må få plass i visningen
+  const HH = SIZE * 0.7; // halv høyde av synsfeltet i cm, litt over midten
   const fit = () => {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    const d = (size * 1.2) / (2 * Math.tan((30 * Math.PI) / 360));
-    camera.position.set(0, size * 0.3, d);
-    camera.lookAt(0, size * 0.12, 0);
+    const d = HH / Math.tan((30 * Math.PI) / 360);
+    // Figurene plasseres i nedre del av visningen, så etikettene får plass over dem.
+    camera.position.set(0, HH * 0.4, d);
+    camera.lookAt(0, HH * 0.4, 0);
   };
   new ResizeObserver(fit).observe(stage);
   fit();
 
-  // Etikettene legges over scenen og flyttes hver ramme til festepunktet på figuren.
   const layer = document.createElement("div");
   layer.className = "rat3d-labels";
   stage.appendChild(layer);
-  const chips = labels.map((L) => {
-    const el = document.createElement("div");
-    el.className = "rat3d-lbl";
-    el.innerHTML = `<b>${L.k}</b>${L.v}`;
-    layer.appendChild(el);
-    return { el, L, anchor: null };
-  });
+
+  const Y = new THREE.Vector3(0, 1, 0);
+  const pieces = []; // { holder, x, labels: [{el, L, anchor}] }
 
   const anchorsFrom = (model) => {
     model.updateMatrixWorld(true);
     const pts = [];
+    const v = new THREE.Vector3();
     model.traverse((o) => {
       if (!o.isMesh) return;
       const p = o.geometry.attributes.position;
-      const v = new THREE.Vector3();
       for (let i = 0; i < p.count; i += 4) pts.push(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).clone());
     });
     if (!pts.length) return {};
+    // Modellen ligger langs Z-aksen før vi roterer den: finn endene og den tynneste enden (halen).
     const minZ = Math.min(...pts.map((p) => p.z)), maxZ = Math.max(...pts.map((p) => p.z));
     const minY = Math.min(...pts.map((p) => p.y)), maxY = Math.max(...pts.map((p) => p.y));
-    const span = maxZ - minZ, tip = span * 0.1;
-    // Halen er den tynneste enden: se på gjennomsnittlig avstand fra midtlinjen nær hver ende.
+    const span = maxZ - minZ, tip = span * 0.1, cy = (minY + maxY) / 2;
     const spread = (zFrom, zTo) => {
       const s = pts.filter((p) => p.z >= zFrom && p.z <= zTo);
-      if (!s.length) return { avg: Infinity, s };
-      return { avg: s.reduce((a, p) => a + Math.hypot(p.x, p.y - (minY + maxY) / 2), 0) / s.length, s };
+      return { avg: s.length ? s.reduce((a, p) => a + Math.hypot(p.x, p.y - cy), 0) / s.length : Infinity, s };
     };
     const lo = spread(minZ, minZ + tip), hi = spread(maxZ - tip, maxZ);
-    const tailIsLow = lo.avg < hi.avg;
-    const tailPts = tailIsLow ? lo.s : hi.s, headPts = tailIsLow ? hi.s : lo.s;
-    const mean = (arr) => arr.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / Math.max(1, arr.length));
+    const tailLow = lo.avg < hi.avg;
+    const tailPts = tailLow ? lo.s : hi.s, headPts = tailLow ? hi.s : lo.s;
+    const mean = (arr, fallback) => {
+      const a = arr.length ? arr : fallback;
+      return a.reduce((acc, p) => acc.add(p), new THREE.Vector3()).multiplyScalar(1 / Math.max(1, a.length));
+    };
     const zMid = (minZ + maxZ) / 2;
-    const bodyPts = pts.filter((p) => Math.abs(p.z - zMid) < span * 0.12);
-    const tailHalf = pts.filter((p) => (tailIsLow ? p.z < zMid : p.z > zMid));
-    const footPts = tailHalf.filter((p) => p.y < minY + (maxY - minY) * 0.12);
+    const body = pts.filter((p) => Math.abs(p.z - zMid) < span * 0.12);
+    const tailHalf = pts.filter((p) => (tailLow ? p.z < zMid : p.z > zMid));
+    const foot = tailHalf.filter((p) => p.y < minY + (maxY - minY) * 0.12);
+    const top = body.filter((p) => p.y > maxY - (maxY - minY) * 0.1);
+    const floor = body.filter((p) => p.y < minY + (maxY - minY) * 0.06);
     return {
-      body: mean(bodyPts.length ? bodyPts : pts),
-      head: mean(headPts),
-      tail: mean(tailPts),
-      foot: mean(footPts.length ? footPts : tailHalf),
+      body: mean(body, pts),
+      top: mean(top, body.length ? body : pts),
+      head: mean(headPts, pts),
+      tail: mean(tailPts, pts),
+      foot: mean(foot, tailHalf.length ? tailHalf : pts),
+      floor: mean(floor, body.length ? body : pts),
     };
   };
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.load(src, (gltf) => {
-    const model = gltf.scene;
-    const box = new THREE.Box3().setFromObject(model);
-    const dim = new THREE.Vector3();
-    box.getSize(dim);
-    const s = LENGTH / Math.max(dim.x, dim.y, dim.z);
-    model.scale.setScalar(s);
-    const c = new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3());
-    model.position.sub(c);
-    holder.add(model);
-    holder.rotation.y = 0;
-    const anchors = anchorsFrom(model);
-    chips.forEach((ch) => { ch.anchor = anchors[ch.L.at] || null; });
-    stage.classList.add("live");
-  }, undefined, () => stage.classList.add("err"));
+  let pending = models.length;
+  const done = () => { if (--pending === 0) stage.classList.add("live"); };
+
+  for (const M of models) {
+    const holder = new THREE.Group();
+    holder.position.x = M.x || 0;
+    scene.add(holder);
+    const chips = (M.labels || []).map((L) => {
+      const el = document.createElement("div");
+      el.className = "rat3d-lbl" + (L.name ? " name" : "");
+      el.innerHTML = L.name ? `<b>${L.name}</b>` : `<b>${L.k}</b>${L.v}`;
+      layer.appendChild(el);
+      const dot = document.createElement("div");
+      dot.className = "rat3d-dot";
+      if (L.name) dot.style.display = "none";
+      layer.appendChild(dot);
+      return { el, dot, L, anchor: null };
+    });
+    pieces.push({ holder, chips, a: 0 });
+    loader.load(M.src, (gltf) => {
+      const model = gltf.scene;
+      const box = new THREE.Box3().setFromObject(model);
+      const dim = new THREE.Vector3();
+      box.getSize(dim);
+      const s = (M.len || 40) / Math.max(dim.x, dim.y, dim.z);
+      model.scale.setScalar(s);
+      const c = new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3());
+      model.position.sub(c);
+      const anchors = anchorsFrom(model);
+      // Legg figuren langs X-aksen, så de to kan stå side om side.
+      model.rotation.y = Math.PI / 2;
+      holder.add(model);
+      for (const k in anchors) anchors[k].applyAxisAngle(Y, Math.PI / 2);
+      chips.forEach((ch) => { ch.anchor = anchors[ch.L.at] || null; });
+      done();
+    }, undefined, () => { stage.classList.add("err"); done(); });
+  }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const t0 = performance.now();
   let visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(stage);
-  const Y = new THREE.Vector3(0, 1, 0);
   const w = new THREE.Vector3();
   (function loop() {
     requestAnimationFrame(loop);
     if (!visible) return;
     const a = reduce ? 0.5 : ((performance.now() - t0) / 1000) * 0.32;
-    holder.rotation.y = a;
-    renderer.render(scene, camera);
-    const cw = stage.clientWidth, ch2 = stage.clientHeight;
-    for (const c of chips) {
-      if (!c.anchor) { c.el.style.opacity = 0; continue; }
-      w.copy(c.anchor).applyAxisAngle(Y, a).project(camera);
-      const x = (w.x * 0.5 + 0.5) * cw, y = (-w.y * 0.5 + 0.5) * ch2;
-      c.el.style.opacity = w.z < 1 ? 1 : 0;
-      c.el.style.transform = `translate(${x + (c.L.dx || 0)}px, ${y + (c.L.dy || 0)}px) translate(-50%, -50%)`;
+    const cw = stage.clientWidth, chh = stage.clientHeight;
+    for (const p of pieces) {
+      p.holder.rotation.y = a;
+      for (const c of p.chips) {
+        if (!c.anchor) { c.el.style.opacity = 0; c.dot.style.opacity = 0; continue; }
+        w.copy(c.anchor).applyAxisAngle(Y, a).add(new THREE.Vector3(p.holder.position.x, 0, 0)).project(camera);
+        const x = (w.x * 0.5 + 0.5) * cw, y = (-w.y * 0.5 + 0.5) * chh;
+        const vis = w.z < 1 ? 1 : 0;
+        c.el.style.opacity = vis;
+        c.dot.style.opacity = vis;
+        c.dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+        c.el.style.transform = `translate(${x + (c.L.dx || 0)}px, ${y + (c.L.dy || 0)}px) translate(-50%, -50%)`;
+      }
     }
+    renderer.render(scene, camera);
   })();
 }
