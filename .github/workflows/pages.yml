@@ -26,8 +26,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: site/assets/img/p
-          key: shopimg-${{ hashFiles('site/data/recs.json') }}
-          restore-keys: shopimg-
+          key: shopimg-norm4-${{ hashFiles('site/data/recs.json') }}
+          restore-keys: shopimg-norm4-
       - name: Product images
         run: python scripts/shop_images.py || true
       - name: Build pages + SEO + performance
