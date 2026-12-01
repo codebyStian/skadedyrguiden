@@ -225,13 +225,22 @@ SCALES = {
 FIGURE_PAIRS = {frozenset({"mus", "skogmus"})}
 
 
+# Midtpunkt for hvert dyr i bildet, i prosent av bredden (venstre, høyre). Målt fra bildene.
+POS = {
+    "jordmaur-stokkmaur-storrelse": (20, 63),
+    "kjempetreveps-veps-storrelse": (31, 83),
+    "mus-skogmus-storrelse": (24, 72),
+    "skjeggkre-solvkre-storrelse": (34, 60),
+}
+
+
 def scale_block(key, kb_by_id, base):
     l, r, img, alt, ml, mr = SCALES[key]
-    return (f'<figure class="scale"><img src="{base}assets/img/{img}.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
-            f'<div class="scale-m"><div><b>{E(kb_by_id[l]["name"])}</b><span>{E(ml)}</span></div>'
-            f'<div><b>{E(kb_by_id[r]["name"])}</b><span>{E(mr)}</span></div></div>'
+    xl, xr = POS[img]
+    tag = lambda i, x, m: f'<span class="tag" style="left:{x}%"><b>{E(kb_by_id[i]["name"])}</b><em>{E(m)}</em></span>'
+    return (f'<figure class="scale"><div class="tagged"><img src="{base}assets/img/{img}.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
+            f'<div class="tags" aria-hidden="true">{tag(l, xl, ml)}{tag(r, xr, mr)}</div></div>'
             f'<figcaption class="small mute">Begge figurene er tegnet i samme målestokk.</figcaption></figure>')
-
 
 def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     d = COMPARE.get(f"{a}|{b}") or COMPARE.get(f"{b}|{a}")
