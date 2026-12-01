@@ -50,12 +50,12 @@
   "body_mm": 15.0
  },
  "kjempetreveps": {
-  "w_mm": 43.8,
-  "h_mm": 8.94,
+  "w_mm": 45.43,
+  "h_mm": 19.34,
   "file": "assets/img/storrelse/kjempetreveps.webp",
   "px": [
-   1314,
-   268
+   1363,
+   580
   ],
   "body_mm": 34.0
  }

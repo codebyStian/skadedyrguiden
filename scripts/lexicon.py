@@ -122,6 +122,8 @@ def stage_block(ids, byid, base="../"):
     import json, pathlib
     data = json.loads((pathlib.Path(__file__).resolve().parent.parent / "kb/storrelse.json").read_text(encoding="utf-8"))
     rows = []
+    TICKS_ALL = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 100% / 420)"></span>' for m in range(0, 421, 10))
+    LABELS_ALL = "".join(f'<span class="stage-lbl" style="left:calc({m} * 100% / 420)">{m // 10} cm</span>' for m in range(0, 421, 50))
     for i in ids:
         d = data.get(i)
         if not d: continue
@@ -129,9 +131,10 @@ def stage_block(ids, byid, base="../"):
         labels = "".join(f'<span class="stage-lbl" style="left:calc({m} * 100% / 420)">{m // 10} cm</span>' for m in range(0, 421, 50))
         rows.append(f'<div class="stage-row" style="--w:{round(d["w_mm"],1)}"><b>{E(STAGE_NAMES.get(i, i))} · kropp ca. {d["body_mm"]:g} mm</b>'
                     f'<img src="{base}{d["file"]}" alt="{E(STAGE_NAMES.get(i, i))} i målestokk" loading="lazy" decoding="async">'
-                    f'<div class="stage-ruler">{ticks}{labels}</div></div>')
+                    '</div>')
     return (STORRELSE_CSS + '<div class="stage" style="--z:1;--p:0">'
-            f'<div class="stage-view"><div class="stage-canvas">{"".join(rows)}</div></div>'
+            f'<div class="stage-view"><div class="stage-canvas">{"".join(rows)}'
+            f'<div class="stage-ruler">{TICKS_ALL}{LABELS_ALL}</div></div></div>'
             '<figcaption class="small mute">Alle dyrene er tegnet i samme målestokk.</figcaption>'
             '</div>')
 
