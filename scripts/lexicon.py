@@ -110,10 +110,11 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
         bars = ("<h3 class='lbl'>Når den er mest aktiv</h3><div class='bars' role='img' aria-label='Andel oppdrag per måned'>" +
                 "".join(f"<div class='{'top' if i == top else ''}' style='height:{max(4, v / mx * 100):.0f}%' title='{MN[i]}: {v} %'><span>{MN[i]}</span></div>" for i, v in enumerate(mon)) +
                 f"</div><p class='small mute'>Andel av skadedyrfirmaenes oppdrag per måned, snitt {stats.get('years', 'siste to år')}. Kilde: FHI Statistikk, skadedyrstatistikken.</p>")
-    cmp = (rotte_block(byid) if s["id"] == "rotte" else trio_block(byid) if s["id"] == "mus" and any(c["id"] in ("mus", "rotte") for c in s["confusable"]) else "") + "".join(compare_block(s["id"], c["id"], byid, slugs) for c in s["confusable"] if c["id"] in byid)
-    vs = cmp or "".join(f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
+    cmp = (trio_block(byid) if s["id"] == "mus" and any(c["id"] in ("mus", "rotte") for c in s["confusable"]) else "") + "".join(compare_block(s["id"], c["id"], byid, slugs) for c in s["confusable"] if c["id"] in byid)
+    vs_cards = "".join(f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
                  f'<div><a href="{slugs[c["id"]]}.html" style="display:block">{thumb(c["id"], (imgs or {}).get(c["id"]), byid[c["id"]]["name"])}</a><b><a href="{slugs[c["id"]]}.html">{E(byid[c["id"]]["name"])}</a></b><em>{E(byid[c["id"]]["latin"])}</em><p>{E(cap(c["how"]))}.</p></div></div>'
                  for c in s["confusable"] if c["id"] in byid)
+    vs = (rotte_block(byid) + vs_cards) if s["id"] == "rotte" else (cmp or vs_cards)
     relh = "".join(f'<a href="../artikler/{r}.html"><div class="ph" data-label="Artikkel">' +
                    (f'<img src="../assets/img/{artimg[r]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()">' if artimg.get(r) else "") +
                    f'</div><b>{E(titles[r])}</b></a>' for r in rel)
