@@ -298,7 +298,6 @@ CMP_CSS = """<style>
 # Størrelsesfigurer i samme målestokk: (venstre id, høyre id, bildefil, alt, mål venstre, mål høyre)
 SCALES = {
     frozenset({"kjempetreveps", "veps"}): ("kjempetreveps", "veps", "kjempetreveps-veps-storrelse", "Kjempetreveps og veps tegnet i samme målestokk, med linjal fra 0 til 5 cm", "Hunn 2,4–4,4 cm", "Arbeidere 11–19 mm"),
-    frozenset({"jordmaur", "stokkmaur"}): ("jordmaur", "stokkmaur", "jordmaur-stokkmaur-storrelse", "Jordmaur og stokkmaur tegnet i samme målestokk, med linjal fra 0 til 20 mm", "Arbeidere 3–5 mm", "Arbeidere 5–14 mm · dronninger opptil 18 mm"),
 }
 
 
