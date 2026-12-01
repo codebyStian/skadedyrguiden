@@ -99,35 +99,30 @@ def husmus_block(byid, base="../"):
             f'<figcaption class="small mute">Tegnet i samme målestokk som brunrotte, med linjalen over. <a href="husmus.html">Se husmus-siden</a></figcaption></figure></div>')
 
 
-STORRELSE_CSS = """<style>.stage{position:relative;margin:0 0 1.5rem}.stage-ctl{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:#5a6561}.stage-ctl input{flex:1;max-width:320px}.stage-view{overflow-x:auto;overflow-y:hidden;border-radius:14px;background:#fff;border:1px solid #e3e8e5;padding:16px 0 0}.stage-canvas{position:relative;height:var(--h,260px);width:calc(var(--W) * 3px * var(--z));min-width:100%}.stage-item{position:absolute;bottom:56px;left:calc(var(--x) * 3px * var(--z));width:calc(var(--w) * 3px * var(--z))}.stage-item img{display:block;width:100%;height:auto}.stage-item b{position:absolute;bottom:calc(100% + 6px);left:0;white-space:nowrap;font-size:14px;font-weight:600}.stage-ruler{position:absolute;left:0;right:0;bottom:30px;height:26px;border-top:1px solid #111}.stage-tick{position:absolute;bottom:0;width:1px;height:6px;background:#111}.stage-tick.l{height:14px}.stage-lbl{position:absolute;bottom:-22px;transform:translateX(-50%);font-size:12px;color:#5a6561;white-space:nowrap}</style>"""
+STORRELSE_CSS = """<style>.stage{margin:0 0 1.5rem}.stage-ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px;font-size:14px;color:#5a6561}.stage-ctl label{display:flex;align-items:center;gap:10px}.stage-ctl input{width:200px}.stage-view{container-type:inline-size;position:relative;overflow:hidden;border:1px solid #e3e8e5;border-radius:14px;background:#fff;padding:16px 16px 6px}.stage-canvas{width:calc(100cqw * var(--z));transform:translateX(calc((100cqw - 100cqw * var(--z)) * var(--p)))}.stage-row{margin-bottom:18px}.stage-row b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.stage-row img{display:block;width:calc(var(--w) * 100% / 420);height:auto}.stage-ruler{position:relative;height:34px;margin-top:4px;border-top:1px solid #111}.stage-tick{position:absolute;top:0;width:1px;height:5px;background:#111}.stage-tick.l{height:12px}.stage-lbl{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;color:#5a6561;white-space:nowrap}</style>"""
 
 
 STAGE_NAMES = {"brunrotte": "Brunrotte", "husmus": "Husmus", "skogmus": "Skogmus", "jordmaur": "Jordmaur", "veps": "Veps", "kjempetreveps": "Kjempetreveps"}
 
 
 def stage_block(ids, byid, base="../"):
-    """Felles skala for dyr: alle bildene står på samme linjal (mm), med zoom. Kilde: kb/storrelse.json."""
+    """Felles målestokk for dyrene: 1 rad per dyr, samme linjal (0–420 mm) på alle rader. Zoom og posisjon, ingen horisontal scroll."""
     import json, pathlib
     data = json.loads((pathlib.Path(__file__).resolve().parent.parent / "kb/storrelse.json").read_text(encoding="utf-8"))
-    items, x, W, H = [], 0.0, 0.0, 0.0
+    rows = []
     for i in ids:
         d = data.get(i)
         if not d: continue
-        items.append((i, x, d))
-        x += d["w_mm"] + 40
-        H = max(H, d["h_mm"] * 3)
-    W = max(x, 400)
-    html = "".join(f'<div class="stage-item" style="--x:{round(xx,1)};--w:{round(d["w_mm"],1)}"><b>{E(STAGE_NAMES.get(i, i))} · kropp ca. {d["body_mm"]:g} mm</b><img src="{base}{d["file"]}" alt="{E(STAGE_NAMES.get(i, i))} i målestokk" loading="lazy" decoding="async"></div>' for i, xx, d in items)
-    ticks = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 3px * var(--z))"></span>' for m in range(0, int(W) + 1, 10))
-    labels = "".join(f'<span class="stage-lbl" style="left:calc({m} * 3px * var(--z))">{m // 10} cm</span>' for m in range(0, int(W) + 1, 50))
-    return (STORRELSE_CSS + f'<div class="stage" style="--W:{round(W)};--h:{max(200, round(H*3)+80)}px;--z:1" id="stage-{"-".join(ids)}">'
-            '<div class="stage-ctl"><span>Zoom</span><input type="range" min="1" max="10" step="0.5" value="1" aria-label="Zoom"><span class="zv">1×</span></div>'
-            f'<div class="stage-view"><div class="stage-canvas">{html}<div class="stage-ruler">{ticks}{labels}</div></div></div>'
-            '<figcaption class="small mute">Alle dyrene er tegnet i samme målestokk. Bruk glidebryteren for å zoome inn på små dyr.</figcaption>'
-            '<script>(function(){var s=document.currentScript.previousElementSibling;'
-            'var r=s.querySelector("input"),v=s.querySelector(".zv");'
-            'r.oninput=function(){s.style.setProperty("--z",r.value);v.textContent=r.value+"×"};})();</script>'
+        ticks = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 100% / 420)"></span>' for m in range(0, 421, 10))
+        labels = "".join(f'<span class="stage-lbl" style="left:calc({m} * 100% / 420)">{m // 10} cm</span>' for m in range(0, 421, 50))
+        rows.append(f'<div class="stage-row" style="--w:{round(d["w_mm"],1)}"><b>{E(STAGE_NAMES.get(i, i))} · kropp ca. {d["body_mm"]:g} mm</b>'
+                    f'<img src="{base}{d["file"]}" alt="{E(STAGE_NAMES.get(i, i))} i målestokk" loading="lazy" decoding="async">'
+                    f'<div class="stage-ruler">{ticks}{labels}</div></div>')
+    return (STORRELSE_CSS + '<div class="stage" style="--z:1;--p:0">'
+            f'<div class="stage-view"><div class="stage-canvas">{"".join(rows)}</div></div>'
+            '<figcaption class="small mute">Alle dyrene er tegnet i samme målestokk.</figcaption>'
             '</div>')
+
 
 def slider(slides):
     """Sveip mellom dyrene som kan forveksles. Ett slide per dyr; piler og sveip på mobil."""
