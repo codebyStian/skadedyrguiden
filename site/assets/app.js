@@ -210,8 +210,15 @@
   const GROUND_FX = { winter: { sat: 0.3, hue: 0, op: 0.55 }, spring: { sat: 0.7, hue: 90, op: 0.55 }, summer: { sat: 0.7, hue: 95, op: 0.5 } };
   const SKY_TINT = { winter: "#c8dcea", spring: "#b8e6a8", summer: "#ffd978", autumn: "#ff9a4a" };
   const TINT_OP = { winter: 0.16, spring: 0.14, summer: 0.14, autumn: 0.16 };
-  let heroSvg = null, heroEls = null;
-  const heroWinOn = HERO_WIN.map((w) => w[4] !== 0);
+  // Lyse vinduer på de lokale bildene. Bare bilder der vinduene er synlige får en liste.
+  const WINDOWS = {
+    hero: HERO_WIN,
+    "by-trondheim": [[958, 350, 14, 34, 1], [808, 448, 14, 24, 1], [836, 448, 14, 26, 1], [930, 446, 14, 24, 1], [985, 446, 16, 24, 1], [1152, 448, 16, 20, 1]],
+    "by-oslo": [[146, 218, 26, 62, 1]],
+    "by-bergen": [[168, 412, 16, 28, 1], [204, 418, 14, 30, 1]],
+    "region-ost": [[212, 496, 16, 26, 1], [282, 494, 14, 24, 1], [1162, 456, 14, 22, 1], [1212, 506, 16, 22, 1], [1318, 494, 14, 22, 1]]
+  };
+  let heroSvg = null, heroEls = null, heroWinOn = [];
   function elevationAt(date, lat, lon) {
     const jd = date.getTime() / 86400000 + 2440587.5, n = jd - 2451545.0;
     const L = (280.46 + 0.9856474 * n) % 360, g = ((357.528 + 0.9856003 * n) % 360) * Math.PI / 180;
@@ -249,30 +256,36 @@
     const sun = mk("circle", { cx: 1380, cy: 90, r: 620, fill: "url(#hfSun)", opacity: 0 });
     const night = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#0c1c46", opacity: 0 });
     const wins = mk("g", {});
-    const winEls = HERO_WIN.map(([x, y, w, h]) => mk("rect", { x, y, width: w, height: h, rx: 2, fill: "url(#hfWin)", opacity: 0 }, wins));
     heroImg.closest("picture").after(svg);
-    heroSvg = svg; heroEls = { fCan, fGr, canopy, ground, snow, tint, sun, night, wins, winEls };
+    heroSvg = svg; heroEls = { fCan, fGr, canopy, ground, snow, tint, sun, night, wins, winEls: [], winName: null };
   }
   function heroLight() {
     if (!heroSvg) return;
     const s = season(), dayF = dayFactor(), E = heroEls;
     const cur = heroImg.currentSrc || heroImg.src || "";
-    const aligned = !/-m\.webp$/.test(cur) && (!heroImg.dataset.n || heroImg.dataset.n === "hero");
+    const name = heroImg.dataset.n || "hero";
+    const aligned = !/-m\.webp$/.test(cur);   // telefonutsnittet er et annet utsnitt, så der legges ingenting over
     const cf = CANOPY_FX[s], gf = GROUND_FX[s];
-    E.canopy.style.display = aligned && cf ? "" : "none";
-    E.ground.style.display = aligned && gf ? "" : "none";
+    E.canopy.style.display = aligned && name === "hero" && cf ? "" : "none";
+    E.ground.style.display = aligned && name === "hero" && gf ? "" : "none";
     if (cf) { E.fCan.s.setAttribute("values", String(cf.sat)); E.fCan.h.setAttribute("values", String(cf.hue)); }
     if (gf) { E.fGr.s.setAttribute("values", String(gf.sat)); E.fGr.h.setAttribute("values", String(gf.hue)); E.ground.setAttribute("opacity", String(gf.op)); }
     E.snow.setAttribute("opacity", s === "winter" ? "1" : "0");
     E.tint.setAttribute("fill", SKY_TINT[s]); E.tint.setAttribute("opacity", String(TINT_OP[s]));
     E.sun.setAttribute("opacity", (0.45 * dayF).toFixed(3));
-    E.night.setAttribute("opacity", ((1 - dayF) * 0.42).toFixed(3));
-    E.wins.style.display = aligned ? "" : "none";
-    E.winEls.forEach((w, i) => w.setAttribute("opacity", aligned && heroWinOn[i] ? ((1 - dayF) * (HERO_WIN[i][4] ? 0.5 : 0.35)).toFixed(3) : "0"));
+    E.night.setAttribute("opacity", ((1 - dayF) * 0.66).toFixed(3));
+    const list = WINDOWS[name] || [];
+    if (E.winName !== name) {
+      E.winName = name; E.wins.replaceChildren();
+      E.winEls = list.map(([x, y, w, h]) => { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", w); r.setAttribute("height", h); r.setAttribute("rx", 2); r.setAttribute("fill", "url(#hfWin)"); r.setAttribute("opacity", 0); E.wins.appendChild(r); return r; });
+      heroWinOn = list.map((w) => w[4] !== 0);
+    }
+    E.wins.style.display = aligned && list.length ? "" : "none";
+    E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.5).toFixed(3) : "0"));
   }
   buildHeroSvg(); heroLight();
   setInterval(heroLight, 60000);
-  setInterval(() => { if (dayFactor() < 0.5) { const i = Math.random() * heroWinOn.length | 0; heroWinOn[i] = !heroWinOn[i]; heroLight(); } }, 40000);
+  setInterval(() => { if (heroWinOn.length && dayFactor() < 0.5) { const i = Math.random() * heroWinOn.length | 0; heroWinOn[i] = !heroWinOn[i]; heroLight(); } }, 40000);
   heroImg?.addEventListener("load", heroLight);
 
   /* ---------- kart ---------- */
