@@ -11,9 +11,9 @@ import hashlib, io, json, pathlib, sys, urllib.parse, urllib.request
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 RECS = SITE / "data/recs.json"
 OUT = SITE / "assets/img/p"
-W, H = 480, 320  # 3:2, samme forhold som bildeboksen i kortene (kortene er ca. 210–280 px brede; 480 px dekker høy pikseltetthet)
-FYLL = 0.9  # produktet skaleres til høyst 90 % av bredden og høyden, så tom kant over og under blir liten
-VERSJON = "norm3"  # endres når bildebehandlingen endres, så cachede bilder behandles på nytt
+W, H = 480, 480  # 1:1, samme form som bildeboksen i produktkortene på forsiden (480 px dekker høy pikseltetthet)
+FYLL = 0.92  # produktet skaleres til høyst 92 % av bredden og høyden, så produktet fyller kortet ("smart zoom")
+VERSJON = "norm4"  # endres når bildebehandlingen endres, så cachede bilder behandles på nytt
 
 
 def normaliser(im):
