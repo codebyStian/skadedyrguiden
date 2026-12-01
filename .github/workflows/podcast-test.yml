@@ -1,0 +1,25 @@
+name: Podcast test episode (Gemini)
+
+# Lager én testepisode på grenen podcast-test og legger mp3-en i grenen. Ikke publisert.
+on:
+  push:
+    branches: [podcast-test]
+
+permissions: { contents: write }
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+      - name: Generate
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", ONLY: "09-manedens-skadedyr-desember" }
+        run: python scripts/podcast_tts.py
+      - name: Commit to this branch
+        run: |
+          git config user.name "skadedyrguiden-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/assets/podcast && git commit -m "Test episode audio [skip ci]" && git push

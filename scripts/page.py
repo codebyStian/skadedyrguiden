@@ -370,6 +370,12 @@ PODCAST_T = '''<section class="band dark"><div class="wrap ahero">
 </div></section>
 '''
 
+def _untag(t):
+    """Fjerner TTS-tagger som <breath> og <laugh> fra teksten på nettsiden."""
+    import re
+    return re.sub(r"\s*<[a-z ]+>\s*", " ", t).strip()
+
+
 def episodes():
     import html
     eps = []
@@ -380,7 +386,7 @@ def episodes():
         eps.append({"n": int(f.stem[:2]), "slug": f.stem, "title": meta.get("title", f.stem), "desc": meta.get("desc", ""),
                     "articles": [x.strip() for x in meta.get("article", "").split(",") if x.strip()],
                     "audio": (ROOT / "assets/podcast" / (f.stem + ".mp3")).exists(),
-                    "tr": "".join(f'<p><b>{html.escape(n)}</b> {html.escape(t.strip())}</p>' for n, t in rows)})
+                    "tr": "".join(f'<p><b>{html.escape(n)}</b> {html.escape(_untag(t))}</p>' for n, t in rows)})
     return eps
 
 
