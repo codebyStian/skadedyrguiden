@@ -25,10 +25,6 @@
     ["stavanger", "Stavanger", 58.97, 5.733], ["kristiansand", "Kristiansand", 58.146, 7.996], ["tonsberg", "Tønsberg", 59.267, 10.407],
     ["tromso", "Tromsø", 69.649, 18.955], ["bodo", "Bodø", 67.28, 14.405]];
 
-  // Bildet velges etter geografi (kyst, fjell, by, innland), ikke etter by. Overskriften viser fortsatt bynavnet.
-  const CITY_IMG = { oslo: "by-oslo", bergen: "by-bergen", trondheim: "by-trondheim", tonsberg: "by-tonsberg",
-    stavanger: "by-tonsberg", kristiansand: "by-tonsberg", tromso: "by-tromso", bodo: "by-bodo" };
-
   const REGION = {
     ost: { name: "Østlandet", arts: [
       ["Gnagere", "Rotter i byene rundt Oslofjorden: hva kommunen gjør, og hva som er ditt ansvar"],
@@ -123,28 +119,8 @@
 
   /* ---------- hero: lokalt bilde + årstids-/væreffekt ---------- */
   const hero = $(".hero"), heroImg = hero && hero.querySelector("img");
-  function setHeroImage(names, label) {
-    if (!heroImg) return;
-    const list = [].concat(names), source = heroImg.closest("picture")?.querySelector("source:not([type])");
-    const phone = source && matchMedia(source.media).matches;
-    const tryNext = () => {
-      const name = list.shift(); if (!name) return;
-      const full = `assets/img/${name}.webp`, crop = `assets/img/r/${name}-m.webp`, test = new Image();
-      // Bytt uten å tone ut: det gamle bildet ligger som bakgrunn til det nye er tegnet (ingen mørk blink).
-      // Valget huskes, så neste besøk starter med riktig bilde (se skriptet etter hero-bildet i index.html).
-      test.onload = () => {
-        store.set("sg-hero", name);
-        if (heroImg.dataset.n === name) return;
-        heroImg.style.background = `url("${heroImg.currentSrc}") center/cover`;
-        heroImg.closest("picture")?.querySelectorAll("source[type]").forEach((s) => s.remove()); // AVIF-kildene gjelder bare startbildet
-        if (source) source.srcset = phone ? test.src : crop;
-        heroImg.removeAttribute("srcset"); heroImg.src = full; heroImg.dataset.n = name;
-        heroImg.decode?.().catch(() => {}).finally(() => { heroImg.style.background = ""; });
-      };
-      test.onerror = () => { if (test.src.endsWith(crop) || test.src.endsWith("-m.webp")) { test.onerror = tryNext; test.src = full; } else tryNext(); };
-      test.src = phone ? crop : full;
-    };
-    tryNext();
+  // Alltid hovedbildet (hero.webp) for å holde siden rask. Stedet styrer overskriften, sol, sesong og vær.
+  function setHeroImage(_names, label) {
     const k = $("#heroKicker"); if (k && label) k.textContent = label;
   }
   function season() {
@@ -160,7 +136,7 @@
     let btn = $("#fxbtn");
     if (!btn) { btn = document.createElement("button"); btn.id = "fxbtn"; btn.type = "button"; btn.className = "fxbtn"; cv.after(btn); }
     const label = (on) => { btn.textContent = on ? "Stopp animasjonen" : "Vis animasjonen"; btn.setAttribute("aria-pressed", on ? "false" : "true"); };
-    btn.onclick = () => { const on = cv.classList.contains("on"); if (on) { cv.classList.remove("on"); startFX.stop?.(); store.set("sg-fx", "off"); label(false); } else { store.del("sg-fx"); cv.classList.add("on"); startFX.go?.(); label(true); } };
+    btn.onclick = () => { const on = cv.classList.contains("on"); if (on) { cv.classList.remove("on"); startFX.stop?.(); store.set("sg-fx", "off"); label(false); } else { store.del("sg-fx"); cv.classList.add("on"); startFX.go?.(); label(true); } heroLight(); };
     label(!off);
     if (off && !force) { startFX.go = () => startFX(true); return; }
     // Lerretet er skjult (display:none) til effekten starter: ligger det over hero-bildet med mix-blend-mode
@@ -210,14 +186,9 @@
   const GROUND_FX = { winter: { sat: 0.3, hue: 0, op: 0.55 }, spring: { sat: 0.7, hue: 90, op: 0.55 }, summer: { sat: 0.7, hue: 95, op: 0.5 } };
   const SKY_TINT = { winter: "#c8dcea", spring: "#b8e6a8", summer: "#ffd978", autumn: "#ff9a4a" };
   const TINT_OP = { winter: 0.16, spring: 0.14, summer: 0.14, autumn: 0.16 };
-  // Lyse vinduer på de lokale bildene. Bare bilder der vinduene er synlige får en liste.
   const WINDOWS = {
     hero: HERO_WIN,
     "by-trondheim": [[958, 350, 14, 34, 1], [808, 448, 14, 24, 1], [836, 448, 14, 26, 1], [930, 446, 14, 24, 1], [985, 446, 16, 24, 1], [1152, 448, 16, 20, 1]],
-    // Oslo-fasaden står skrått i bildet, så vinduet er et parallellogram og ikke et rektangel.
-    "by-oslo": [{ poly: "147,198 176,203 176,334 147,329", on: 1 }],
-    "by-bergen": [[168, 412, 16, 28, 1], [204, 418, 14, 30, 1]],
-    "region-ost": [[212, 496, 16, 26, 1], [282, 494, 14, 24, 1], [1162, 456, 14, 22, 1], [1212, 506, 16, 22, 1], [1318, 494, 14, 22, 1]]
   };
   let heroSvg = null, heroEls = null, heroWinOn = [];
   function elevationAt(date, lat, lon) {
@@ -228,6 +199,24 @@
     const gmst = (18.697374558 + 24.06570982441908 * n) % 24, lst = (((gmst * 15 + lon) % 360) + 360) % 360 * Math.PI / 180;
     const H = lst - ra, latR = lat * Math.PI / 180;
     return Math.asin(Math.sin(latR) * Math.sin(dec) + Math.cos(latR) * Math.cos(dec) * Math.cos(H)) * 180 / Math.PI;
+  }
+  // Soloppgang og solnedgang for dagen i dag (lokal tid), ut fra solhøyden på stedet. null i polarnatt/-dag.
+  function sunTimes(date, lat, lon) {
+    const day = new Date(date); day.setHours(0, 0, 0, 0);
+    let rise = null, set = null, prev = elevationAt(day, lat, lon);
+    for (let m = 5; m <= 1440; m += 5) {
+      const t = new Date(day.getTime() + m * 60000), e = elevationAt(t, lat, lon);
+      if (prev < -0.833 && e >= -0.833 && !rise) rise = t;
+      if (prev >= -0.833 && e < -0.833) set = t;
+      prev = e;
+    }
+    return { rise, set };
+  }
+  function heroClock() {
+    const el = $("#locClock"); if (!el || !loc || !Number.isFinite(loc.lat)) return;
+    const now = new Date(), { rise, set } = sunTimes(now, loc.lat, loc.lon);
+    const hm = (d) => d ? d.toTimeString().slice(0, 5) : "–";
+    el.textContent = `Klokka er ${hm(now)} · sol opp ${hm(rise)} · sol ned ${hm(set)}`;
   }
   function dayFactor() {
     const p = loc && Number.isFinite(loc.lat) ? loc : { lat: 59.91, lon: 10.75 };
@@ -264,7 +253,10 @@
     heroSvg = svg; heroEls = { fCan, fGr, canopy, ground, snow, tint, sun, night, wins, winEls: [], winName: null };
   }
   function heroLight() {
+    heroClock();
     if (!heroSvg) return;
+    heroSvg.style.display = store.get("sg-fx") === "off" ? "none" : "";   // stoppet animasjon: vanlig bilde, uten farge og lys
+    if (store.get("sg-fx") === "off") return;
     const s = season(), dayF = dayFactor(), E = heroEls;
     const cur = heroImg.currentSrc || heroImg.src || "";
     const name = heroImg.dataset.n || "hero";
@@ -277,7 +269,7 @@
     E.snow.setAttribute("opacity", s === "winter" ? "1" : "0");
     E.tint.setAttribute("fill", SKY_TINT[s]); E.tint.setAttribute("opacity", String(TINT_OP[s]));
     E.sun.setAttribute("opacity", (0.45 * dayF).toFixed(3));
-    E.night.setAttribute("opacity", ((1 - dayF) * 0.66).toFixed(3));
+    E.night.setAttribute("opacity", ((1 - dayF) * 0.8).toFixed(3));
     const list = WINDOWS[name] || [];
     if (E.winName !== name) {
       E.winName = name; E.wins.replaceChildren();
@@ -422,7 +414,7 @@
     if (!f) { alertMsg("Posisjonen ser ut til å være utenfor Norge. Velg et fylke i kartet."); return; }
     loc.fylke = f.id; loc.region = f.region; const c = nearestCity(l.lat, l.lon); loc.city = c ? c.name : null;
     store.set("sg-loc", { lat: +l.lat.toFixed(2), lon: +l.lon.toFixed(2) });
-    setHeroImage(c ? [CITY_IMG[c.id] || "by-" + c.id, "region-" + f.region] : ["region-" + f.region], `${c ? c.name : f.name} · ${MONTHS[M]}`);
+    setHeroImage(null, `${c ? c.name : f.name} · ${MONTHS[M]}`);
     $("#locChip") && ($("#locChip").innerHTML = `Viser ${esc(c ? c.name : f.name)} · <button type="button" data-forget>Glem</button>`);
     if (svg) { select(f.id, false); drawMe(l.lat, l.lon); }
     season2();
@@ -436,7 +428,7 @@
   }
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-locate]")) locate();
-    if (e.target.closest("[data-forget]")) { store.del("sg-loc"); store.del("sg-hero"); loc = null; location.reload(); }
+    if (e.target.closest("[data-forget]")) { store.del("sg-loc"); loc = null; location.reload(); }
   });
 
   /* ---------- sesongkalender fra FHI ---------- */
