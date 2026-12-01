@@ -98,6 +98,37 @@ def husmus_block(byid, base="../"):
             f'<div class="scale-m" style="grid-template-columns:1fr"><div><b>{E(byid["mus"]["name"])}</b><span>Kropp ca. 8 cm · Hale ca. 7,5 cm (FHI: kropp 6–10 cm, hale oftest like lang som kroppen)</span></div></div>'
             f'<figcaption class="small mute">Tegnet i samme målestokk som brunrotte, med linjalen over. <a href="husmus.html">Se husmus-siden</a></figcaption></figure></div>')
 
+
+STORRELSE_CSS = """<style>.stage{position:relative;margin:0 0 1.5rem}.stage-ctl{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:#5a6561}.stage-ctl input{flex:1;max-width:320px}.stage-view{overflow-x:auto;overflow-y:hidden;border-radius:14px;background:#fff;border:1px solid #e3e8e5;padding:16px 0 0}.stage-canvas{position:relative;height:var(--h,260px);width:calc(var(--W) * 3px * var(--z));min-width:100%}.stage-item{position:absolute;bottom:56px;left:calc(var(--x) * 3px * var(--z));width:calc(var(--w) * 3px * var(--z))}.stage-item img{display:block;width:100%;height:auto}.stage-item b{position:absolute;bottom:calc(100% + 6px);left:0;white-space:nowrap;font-size:14px;font-weight:600}.stage-ruler{position:absolute;left:0;right:0;bottom:30px;height:26px;border-top:1px solid #111}.stage-tick{position:absolute;bottom:0;width:1px;height:6px;background:#111}.stage-tick.l{height:14px}.stage-lbl{position:absolute;bottom:-22px;transform:translateX(-50%);font-size:12px;color:#5a6561;white-space:nowrap}</style>"""
+
+
+STAGE_NAMES = {"brunrotte": "Brunrotte", "husmus": "Husmus", "skogmus": "Skogmus", "jordmaur": "Jordmaur", "veps": "Veps", "kjempetreveps": "Kjempetreveps"}
+
+
+def stage_block(ids, byid, base="../"):
+    """Felles skala for dyr: alle bildene står på samme linjal (mm), med zoom. Kilde: kb/storrelse.json."""
+    import json, pathlib
+    data = json.loads((pathlib.Path(__file__).resolve().parent.parent / "kb/storrelse.json").read_text(encoding="utf-8"))
+    items, x, W, H = [], 0.0, 0.0, 0.0
+    for i in ids:
+        d = data.get(i)
+        if not d: continue
+        items.append((i, x, d))
+        x += d["w_mm"] + 40
+        H = max(H, d["h_mm"] * 3)
+    W = max(x, 400)
+    html = "".join(f'<div class="stage-item" style="--x:{round(xx,1)};--w:{round(d["w_mm"],1)}"><b>{E(STAGE_NAMES.get(i, i))} · kropp ca. {d["body_mm"]:g} mm</b><img src="{base}{d["file"]}" alt="{E(STAGE_NAMES.get(i, i))} i målestokk" loading="lazy" decoding="async"></div>' for i, xx, d in items)
+    ticks = "".join(f'<span class="stage-tick{" l" if m % 50 == 0 else ""}" style="left:calc({m} * 3px * var(--z))"></span>' for m in range(0, int(W) + 1, 10))
+    labels = "".join(f'<span class="stage-lbl" style="left:calc({m} * 3px * var(--z))">{m // 10} cm</span>' for m in range(0, int(W) + 1, 50))
+    return (STORRELSE_CSS + f'<div class="stage" style="--W:{round(W)};--h:{max(200, round(H*3)+80)}px;--z:1" id="stage-{"-".join(ids)}">'
+            '<div class="stage-ctl"><span>Zoom</span><input type="range" min="1" max="10" step="0.5" value="1" aria-label="Zoom"><span class="zv">1×</span></div>'
+            f'<div class="stage-view"><div class="stage-canvas">{html}<div class="stage-ruler">{ticks}{labels}</div></div></div>'
+            '<figcaption class="small mute">Alle dyrene er tegnet i samme målestokk. Bruk glidebryteren for å zoome inn på små dyr.</figcaption>'
+            '<script>(function(){var s=document.currentScript.previousElementSibling;'
+            'var r=s.querySelector("input"),v=s.querySelector(".zv");'
+            'r.oninput=function(){s.style.setProperty("--z",r.value);v.textContent=r.value+"×"};})();</script>'
+            '</div>')
+
 def slider(slides):
     """Sveip mellom dyrene som kan forveksles. Ett slide per dyr; piler og sveip på mobil."""
     if len(slides) < 2:
@@ -140,7 +171,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
     vs_cards = [f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
                  f'<div><a href="{slugs[c["id"]]}.html" style="display:block">{thumb(c["id"], (imgs or {}).get(c["id"]), byid[c["id"]]["name"])}</a><b><a href="{slugs[c["id"]]}.html">{E(byid[c["id"]]["name"])}</a></b><em>{E(byid[c["id"]]["latin"])}</em><p>{E(cap(c["how"]))}.</p></div></div>'
                  for c in s["confusable"] if c["id"] in byid]
-    vs = slider([rotte_block(byid)] + vs_cards) if s["id"] == "rotte" else (cmp or "".join(vs_cards))
+    vs = stage_block(["brunrotte", "husmus"], byid) if s["id"] == "rotte" else (cmp or "".join(vs_cards))
     relh = "".join(f'<a href="../artikler/{r}.html"><div class="ph" data-label="Artikkel">' +
                    (f'<img src="../assets/img/{artimg[r]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()">' if artimg.get(r) else "") +
                    f'</div><b>{E(titles[r])}</b></a>' for r in rel)

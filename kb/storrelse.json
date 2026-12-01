@@ -1,0 +1,62 @@
+{
+ "brunrotte": {
+  "w_mm": 400.26,
+  "h_mm": 96.83,
+  "file": "assets/img/storrelse/brunrotte.webp",
+  "px": [
+   1600,
+   387
+  ],
+  "body_mm": 220.0
+ },
+ "husmus": {
+  "w_mm": 183.55,
+  "h_mm": 56.56,
+  "file": "assets/img/storrelse/husmus.webp",
+  "px": [
+   1600,
+   493
+  ],
+  "body_mm": 80.0
+ },
+ "skogmus": {
+  "w_mm": 154.03,
+  "h_mm": 50.6,
+  "file": "assets/img/storrelse/skogmus.webp",
+  "px": [
+   1600,
+   526
+  ],
+  "body_mm": 85.0
+ },
+ "jordmaur": {
+  "w_mm": 5.18,
+  "h_mm": 1.94,
+  "file": "assets/img/storrelse/jordmaur.webp",
+  "px": [
+   155,
+   58
+  ],
+  "body_mm": 4.0
+ },
+ "veps": {
+  "w_mm": 20.92,
+  "h_mm": 8.19,
+  "file": "assets/img/storrelse/veps.webp",
+  "px": [
+   627,
+   246
+  ],
+  "body_mm": 15.0
+ },
+ "kjempetreveps": {
+  "w_mm": 43.8,
+  "h_mm": 8.94,
+  "file": "assets/img/storrelse/kjempetreveps.webp",
+  "px": [
+   1314,
+   268
+  ],
+  "body_mm": 34.0
+ }
+}
