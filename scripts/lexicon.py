@@ -213,11 +213,22 @@ CMP_CSS = """<style>
 </style>"""
 
 
-SCALE = """<figure class="scale"><img src="{base}assets/img/skala-brunrotte-husmus.webp" width="1280" height="640" alt="Brunrotte og husmus tegnet i samme målestokk, med linjal fra 0 til 40 cm" loading="lazy">
-<div class="scale-m">
-<div><b>Brunrotte</b><span>Kropp 18–25 cm · Hale 15–21 cm</span></div>
-<div><b>Husmus</b><span>Kropp 6–10 cm · Hale 7–10 cm</span></div>
-</div><figcaption class="small mute">Begge figurene er tegnet i samme målestokk.</figcaption></figure>"""
+# Størrelsesfigurer i samme målestokk: (venstre id, høyre id, bildefil, alt, mål venstre, mål høyre)
+SCALES = {
+    frozenset({"rotte", "mus"}): ("rotte", "mus", "skala-brunrotte-husmus", "Brunrotte og husmus tegnet i samme målestokk, med linjal fra 0 til 40 cm", "Kropp 18–25 cm · Hale 15–21 cm", "Kropp 6–10 cm · Hale 7–10 cm"),
+    frozenset({"mus", "skogmus"}): ("mus", "skogmus", "mus-skogmus-storrelse", "Husmus og skogmus tegnet i samme målestokk, med linjal fra 0 til 20 cm", "Kropp 6–10 cm · Hale 7–10 cm", "Småskogmus: kropp 7–10 cm · Storskogmus: kropp 8–13 cm, hale 9–13 cm"),
+    frozenset({"kjempetreveps", "veps"}): ("kjempetreveps", "veps", "kjempetreveps-veps-storrelse", "Kjempetreveps og veps tegnet i samme målestokk, med linjal fra 0 til 5 cm", "Hunn 2,4–4,4 cm", "Arbeidere 11–19 mm"),
+    frozenset({"jordmaur", "stokkmaur"}): ("jordmaur", "stokkmaur", "jordmaur-stokkmaur-storrelse", "Jordmaur og stokkmaur tegnet i samme målestokk, med linjal fra 0 til 20 mm", "Arbeidere 3–5 mm", "Arbeidere 5–14 mm · dronninger opptil 18 mm"),
+    frozenset({"skjeggkre", "solvkre"}): ("skjeggkre", "solvkre", "skjeggkre-solvkre-storrelse", "Skjeggkre og solvkre tegnet i samme målestokk, med linjal fra 0 til 20 mm", "10–14 mm · opptil 18 mm", "7–12 mm"),
+}
+
+
+def scale_block(key, kb_by_id, base):
+    l, r, img, alt, ml, mr = SCALES[key]
+    return (f'<figure class="scale"><img src="{base}assets/img/{img}.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
+            f'<div class="scale-m"><div><b>{E(kb_by_id[l]["name"])}</b><span>{E(ml)}</span></div>'
+            f'<div><b>{E(kb_by_id[r]["name"])}</b><span>{E(mr)}</span></div></div>'
+            f'<figcaption class="small mute">Begge figurene er tegnet i samme målestokk.</figcaption></figure>')
 
 
 def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
@@ -240,7 +251,7 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
-    tbl = SCALE.replace("{base}", base) if {A["id"], B["id"]} == {"mus", "rotte"} else f'<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    tbl = scale_block(frozenset({A["id"], B["id"]}), kb_by_id, base) if frozenset({A["id"], B["id"]}) in SCALES else f'<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
     return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
 {tbl}
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
