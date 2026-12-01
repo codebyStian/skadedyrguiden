@@ -105,6 +105,18 @@ STORRELSE_CSS = """<style>.stage{margin:0 0 1.5rem}.stage-ctl{display:flex;flex-
 STAGE_NAMES = {"brunrotte": "Brunrotte", "husmus": "Husmus", "skogmus": "Skogmus", "jordmaur": "Jordmaur", "veps": "Veps", "kjempetreveps": "Kjempetreveps"}
 
 
+STAGE_PAIRS = {"rotte": ["brunrotte", "husmus"], "mus": ["husmus", "skogmus"], "skogmus": ["skogmus", "husmus"],
+               "kjempetreveps": ["kjempetreveps", "veps"], "veps": ["veps", "kjempetreveps"]}
+
+
+def has_stage(ids):
+    """Sant når alle dyrene i paret har et skalert bilde i kb/storrelse.json."""
+    import json, pathlib
+    if not ids: return False
+    data = json.loads((pathlib.Path(__file__).resolve().parent.parent / "kb/storrelse.json").read_text(encoding="utf-8"))
+    return all(i in data for i in ids)
+
+
 def stage_block(ids, byid, base="../"):
     """Felles målestokk for dyrene: 1 rad per dyr, samme linjal (0–420 mm) på alle rader. Zoom og posisjon, ingen horisontal scroll."""
     import json, pathlib
@@ -166,7 +178,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
     vs_cards = [f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
                  f'<div><a href="{slugs[c["id"]]}.html" style="display:block">{thumb(c["id"], (imgs or {}).get(c["id"]), byid[c["id"]]["name"])}</a><b><a href="{slugs[c["id"]]}.html">{E(byid[c["id"]]["name"])}</a></b><em>{E(byid[c["id"]]["latin"])}</em><p>{E(cap(c["how"]))}.</p></div></div>'
                  for c in s["confusable"] if c["id"] in byid]
-    vs = stage_block(["brunrotte", "husmus"], byid) if s["id"] == "rotte" else (cmp or "".join(vs_cards))
+    vs = stage_block(STAGE_PAIRS[s["id"]], byid) if has_stage(STAGE_PAIRS.get(s["id"], [])) else (cmp or "".join(vs_cards))
     relh = "".join(f'<a href="../artikler/{r}.html"><div class="ph" data-label="Artikkel">' +
                    (f'<img src="../assets/img/{artimg[r]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()">' if artimg.get(r) else "") +
                    f'</div><b>{E(titles[r])}</b></a>' for r in rel)
