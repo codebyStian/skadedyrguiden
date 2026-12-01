@@ -125,14 +125,31 @@ export function mount(stage) {
   }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const t0 = performance.now();
   let visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(stage);
+
+  // Musestyring: dra for å rotere. Vanlig rotasjon fortsetter når du slipper.
+  let angle = 0, dragging = false, x0 = 0, a0 = 0;
+  const cv = renderer.domElement;
+  cv.style.cursor = "grab";
+  cv.style.touchAction = "pan-y";
+  cv.addEventListener("pointerdown", (e) => { dragging = true; x0 = e.clientX; a0 = angle; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  cv.addEventListener("pointermove", (e) => { if (dragging) angle = a0 + (e.clientX - x0) * 0.012; });
+  const stop = () => { dragging = false; cv.style.cursor = "grab"; };
+  cv.addEventListener("pointerup", stop);
+  cv.addEventListener("pointercancel", stop);
+
   const w = new THREE.Vector3();
+  const r = new THREE.Vector3();
+  let last = performance.now();
   (function loop() {
     requestAnimationFrame(loop);
     if (!visible) return;
-    const a = reduce ? 0.5 : ((performance.now() - t0) / 1000) * 0.32;
+    const now = performance.now();
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (!dragging && !reduce) angle += dt * 0.32;
+    const a = angle;
     const cw = stage.clientWidth, chh = stage.clientHeight;
     for (const p of pieces) {
       p.holder.rotation.y = a;
@@ -141,8 +158,12 @@ export function mount(stage) {
         w.copy(c.anchor).applyAxisAngle(Y, a).add(new THREE.Vector3(p.holder.position.x, 0, 0)).project(camera);
         const x = (w.x * 0.5 + 0.5) * cw, y = (-w.y * 0.5 + 0.5) * chh;
         const vis = w.z < 1 ? 1 : 0;
-        c.el.style.opacity = vis;
-        c.dot.style.opacity = vis;
+        // Delen som vender mot betrakteren vises tydelig, delen på baksiden blekner og legges bak figuren.
+        r.copy(c.anchor).applyAxisAngle(Y, a);
+        const near = r.z > 0;
+        c.el.style.opacity = vis * (near ? 1 : 0.22);
+        c.el.style.zIndex = near ? 3 : 1;
+        c.dot.style.opacity = vis * (near ? 1 : 0.22);
         c.dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
         c.el.style.transform = `translate(${x + (c.L.dx || 0)}px, ${y + (c.L.dy || 0)}px) translate(-50%, -50%)`;
       }

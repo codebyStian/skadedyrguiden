@@ -207,7 +207,7 @@ CMP_CSS = """<style>
 .cmpx tbody td:nth-of-type(2) .bar{color:var(--mute)}
 .cmpx thead{display:none}
 @media(max-width:640px){.cmpx .pics,.cmpx tr{gap:10px;column-gap:12px}.cmpx .or{width:40px;height:40px;font-size:16px;margin-top:calc((100% - 10px) / 2 * .75 / 2 - 20px)}.cmpx .pic .ph{border-radius:14px}.cmpx td{font-size:15px}.cmpx .test{padding:18px 18px;font-size:16px}}
-.rig{position:relative;height:clamp(380px,52vw,480px);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--y) 14%,var(--bg)) 0%,var(--soft) 72%);overflow:hidden;margin:0 0 18px}
+.rig{position:relative;height:clamp(300px,40vw,380px);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--y) 14%,var(--bg)) 0%,var(--soft) 72%);overflow:hidden;margin:0 0 18px}
 .rig .rig-poster{position:absolute;inset:0;padding:14px;transition:opacity .6s}
 .rig .rig-poster .pics{height:100%;margin:0;align-items:center}
 .rig.live .rig-poster{opacity:0;pointer-events:none}
@@ -256,18 +256,16 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     pics_html = f'<div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>'
     pair3d = {A["id"], B["id"]} == {"mus", "rotte"}
     if pair3d:
-        # Én 3D-visning med begge figurene i samme målestokk. Etikettene viser kjennetegnene som før sto i tabellen.
+        # To separate 3D-figurer over hverandre, i samme målestokk, så de kan brukes hver for seg på andre sider.
         import json as _json
         LEN = {"rotte": 40, "mus": 16}   # cm, snute til halespiss (midt i intervallene i artsbeskrivelsen)
-        XPOS = {"rotte": 12, "mus": -18}
         ANCH = {"Kroppsstørrelse": "body", "Snute": "head", "Hale": "tail", "Bakfotavtrykk": "foot", "Ekskrementer": "floor"}
         OFF = {"body": (0, -92), "head": (104, -8), "tail": (-104, -8), "foot": (-78, 54), "floor": (78, 54), "top": (0, -26)}
         SRC = {"rotte": "../assets/models/brunrotte.glb", "mus": "../assets/models/husmus.glb"}
         NAME = {"rotte": "Brunrotte", "mus": "Husmus"}
-        models = []
+        stages = []
         for S in (A, B):
             sid = S["id"]
-            side = "A" if S is A else "B"
             labs = []
             for r in d["rows"]:
                 if r["trait"] not in ANCH: continue
@@ -275,15 +273,18 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
                 at = ANCH[r["trait"]]
                 dx, dy = OFF[at]
                 labs.append({"k": r["trait"], "v": cap(val), "at": at, "dx": dx, "dy": dy})
-            labs.append({"name": NAME[sid], "at": "top", "dx": 0, "dy": -10})
-            models.append({"src": SRC[sid], "len": LEN[sid], "x": XPOS[sid], "labels": labs})
-        data = E(_json.dumps(models, ensure_ascii=False))
-        rid = f'rig-{A["id"]}-{B["id"]}'
-        pics_html = (f'<div class="rig rat3d-pair" id="{rid}" data-models="{data}"><div class="rig-poster">{pics_html}</div>'
-                     f'<div class="rig-canvas" aria-label="3D-visning: {E(A["name"])} og {E(B["name"])} i samme målestokk" role="img"></div>'
-                     f'<div class="rig-labels"></div></div>'
-                     f'<script>(function(){{var el=document.getElementById("{rid}");if(!el||!("IntersectionObserver" in window))return;'
-                     f'var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();import("{base}assets/rat3d.js").then(function(m){{m.mount(el)}}).catch(function(){{}})}}}},{{rootMargin:"300px"}});io.observe(el)}})();</script>')
+            labs.append({"name": NAME[sid], "at": "top", "dx": 0, "dy": -26})
+            model = {"src": SRC[sid], "len": LEN[sid], "x": 0, "labels": labs}
+            sid_html = f'{sid}-3d'
+            poster = pic(S).replace('<figcaption>', '<figcaption hidden>')
+            stages.append(
+                f'<div class="rig rat3d-solo" id="rig-{sid_html}" data-models="{E(_json.dumps([model], ensure_ascii=False))}">'
+                f'<div class="rig-poster">{poster}</div>'
+                f'<div class="rig-canvas" aria-label="3D-visning: {E(S["name"])}, kan roteres med musen" role="img"></div>'
+                f'<div class="rig-labels"></div></div>'
+                f'<script>(function(){{var el=document.getElementById("rig-{sid_html}");if(!el||!("IntersectionObserver" in window))return;'
+                f'var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();import("{base}assets/rat3d.js").then(function(m){{m.mount(el)}}).catch(function(){{}})}}}},{{rootMargin:"300px"}});io.observe(el)}})();</script>')
+        pics_html = "".join(stages) + '<p class="small mute" style="margin:-4px 0 14px">3D-modellene er generert med <a href="https://www.3daistudio.com/" rel="noopener">3D AI Studio</a>.</p>'
     return f'''<div class="cmpx">{pics_html}{test}
 {"" if pair3d else '<div class="cmptb"><table><thead><tr><td></td><th scope="col">' + E(A["name"]) + '</th><th scope="col">' + E(B["name"]) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'}
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
