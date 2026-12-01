@@ -209,6 +209,33 @@ CMP_CSS = """<style>
 </style>"""
 
 
+SCALE = """<figure class="scale"><svg viewBox="0 0 640 310" role="img" aria-labelledby="scale-t scale-d" xmlns="http://www.w3.org/2000/svg">
+<title id="scale-t">Størrelse i samme målestokk</title>
+<desc id="scale-d">Brunrotte: kropp 18–25 cm, hale 15–21 cm. Husmus: kropp 6–10 cm, hale 7–10 cm.</desc>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#111715">
+<text x="40" y="26" font-weight="600">Brunrotte</text>
+<path d="M40 86 L292 86" stroke="#8a6446" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="442" cy="86" rx="150" ry="52" fill="#8a6446"/>
+<circle cx="574" cy="90" r="26" fill="#8a6446"/>
+<circle cx="600" cy="96" r="11" fill="#8a6446"/>
+<text x="40" y="156" fill="#5a6561" font-size="14">Kropp 18–25 cm · Hale 15–21 cm</text>
+<text x="40" y="190" font-weight="600">Husmus</text>
+<path d="M40 226 L159 226" stroke="#b0a8a0" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+<ellipse cx="215" cy="226" rx="56" ry="22" fill="#b0a8a0"/>
+<circle cx="267" cy="227" r="12" fill="#b0a8a0"/>
+<path d="M276 222 L292 228 L276 234 Z" fill="#b0a8a0"/>
+<text x="40" y="266" fill="#5a6561" font-size="14">Kropp 6–10 cm · Hale 7–10 cm</text>
+</g>
+<path d="M40 292 L600 292" stroke="#5a6561" stroke-width="1" fill="none"/>
+<g stroke="#5a6561" stroke-width="1" fill="none">
+<path d="M40 292 V298 M110 292 V298 M180 292 V298 M250 292 V298 M320 292 V298 M390 292 V298 M460 292 V298 M530 292 V298 M600 292 V298"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="12" fill="#5a6561" text-anchor="middle">
+<text x="40" y="312">0</text><text x="110" y="312">5</text><text x="180" y="312">10</text><text x="250" y="312">15</text><text x="320" y="312">20</text><text x="390" y="312">25</text><text x="460" y="312">30</text><text x="530" y="312">35</text><text x="600" y="312">40 cm</text>
+</g>
+</svg><figcaption class="small mute">Begge figurene er tegnet i samme målestokk.</figcaption></figure>"""
+
+
 def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     d = COMPARE.get(f"{a}|{b}") or COMPARE.get(f"{b}|{a}")
     if not d: return ""
@@ -229,8 +256,9 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
+    tbl = SCALE if {A["id"], B["id"]} == {"mus", "rotte"} else f'<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
     return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
-<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
+{tbl}
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
 
 
