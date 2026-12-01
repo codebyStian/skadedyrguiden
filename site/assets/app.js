@@ -238,7 +238,7 @@
     const winG = mk("linearGradient", { id: "hfWin", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     mk("stop", { offset: "0", "stop-color": "#ffe6a8", "stop-opacity": "0.95" }, winG); mk("stop", { offset: "1", "stop-color": "#ffb866", "stop-opacity": "0.55" }, winG);
     const glow = mk("filter", { id: "hfGlow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
-    mk("feGaussianBlur", { in: "SourceGraphic", stdDeviation: "3", result: "b" }, glow);
+    mk("feGaussianBlur", { in: "SourceGraphic", stdDeviation: "1.6", result: "b" }, glow);
     mk("feMerge", {}, glow).append(...["b", "SourceGraphic"].map((i) => { const n = document.createElementNS(NS, "feMergeNode"); n.setAttribute("in", i); return n; }));
     const sunG = mk("radialGradient", { id: "hfSun" }, defs);
     mk("stop", { offset: "0", "stop-color": "#fff2c4", "stop-opacity": "1" }, sunG); mk("stop", { offset: "1", "stop-color": "#fff2c4", "stop-opacity": "0" }, sunG);
@@ -274,15 +274,21 @@
     if (E.winName !== name) {
       E.winName = name; E.wins.replaceChildren();
       E.winEls = list.map((w) => {
+        const g = document.createElementNS(NS, "g"); g.setAttribute("opacity", 0); E.wins.appendChild(g);
         const r = document.createElementNS(NS, Array.isArray(w) ? "rect" : "polygon");
-        if (Array.isArray(w)) { const [x, y, ww, h] = w; r.setAttribute("x", x + 2); r.setAttribute("y", y + 3); r.setAttribute("width", ww - 4); r.setAttribute("height", h - 6); r.setAttribute("rx", 3); }
+        if (Array.isArray(w)) { const [x, y, ww, h] = w; r.setAttribute("x", x + 2); r.setAttribute("y", y + 3); r.setAttribute("width", ww - 4); r.setAttribute("height", h - 6); r.setAttribute("rx", 2); }
         else r.setAttribute("points", w.poly);
-        r.setAttribute("fill", "url(#hfWin)"); r.setAttribute("opacity", 0); E.wins.appendChild(r); return r;
+        r.setAttribute("fill", "url(#hfWin)"); g.appendChild(r);
+        if (Array.isArray(w)) {   // sprosser: loddrett og vannrett, mørkt, så lyset ser ut som glass i et vindu
+          const [x, y, ww, h] = w, bars = [[x + ww / 2, y + 2, x + ww / 2, y + h - 2], [x + 2, y + h / 2, x + ww - 2, y + h / 2]];
+          for (const [x1, y1, x2, y2] of bars) { const l = document.createElementNS(NS, "line"); l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2); l.setAttribute("stroke", "#0c1c46"); l.setAttribute("stroke-width", "1.6"); l.setAttribute("opacity", "0.7"); g.appendChild(l); }
+        }
+        return g;
       });
       heroWinOn = list.map((w) => (Array.isArray(w) ? w[4] : w.on) !== 0);
     }
     E.wins.style.display = aligned && list.length ? "" : "none";
-    E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.8).toFixed(3) : "0"));
+    E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.6).toFixed(3) : "0"));
   }
   buildHeroSvg(); heroLight();
   setInterval(heroLight, 60000);
