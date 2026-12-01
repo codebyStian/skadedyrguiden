@@ -11,11 +11,11 @@
  },
  "husmus": {
   "w_mm": 183.55,
-  "h_mm": 56.56,
+  "h_mm": 54.72,
   "file": "assets/img/storrelse/husmus.webp",
   "px": [
    1600,
-   493
+   477
   ],
   "body_mm": 80.0
  },
