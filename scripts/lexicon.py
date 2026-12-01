@@ -90,6 +90,14 @@ BOOK = None  # settes av page.py: book_card(nøkkel, kampanje, base, cls)
 SLIDER_CSS = """<style>.slider{position:relative}.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}.slider .track::-webkit-scrollbar{display:none}.slider .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}.slider .arr{position:absolute;top:45%;transform:translateY(-50%);z-index:2;font:inherit;width:46px;height:46px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid #d7ddd9;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;font-size:20px;line-height:1;color:#0a3d2e}.slider .prev{left:10px}.slider .next{right:10px}.slider .arr:focus-visible{outline:2px solid #0a3d2e;outline-offset:2px}.slider .sctl{display:flex;justify-content:center;margin-top:10px}.slider .hint{font-size:14px;color:#5a6561}</style>"""
 
 
+
+def husmus_block(byid, base="../"):
+    """Husmus alene i samme målestokk som brunrotte, så de kan sammenlignes i sliderens."""
+    alt = "Husmus tegnet i naturlig størrelse mot en linjal fra 0 til 40 cm. Kroppen er ca. 8 cm og halen ca. 7,5 cm."
+    return ('<div class="cmpx">' + f'<figure class="scale"><img src="{base}assets/img/husmus-storrelse.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
+            f'<div class="scale-m" style="grid-template-columns:1fr"><div><b>{E(byid["mus"]["name"])}</b><span>Kropp ca. 8 cm · Hale ca. 7,5 cm (FHI: kropp 6–10 cm, hale oftest like lang som kroppen)</span></div></div>'
+            f'<figcaption class="small mute">Tegnet i samme målestokk som brunrotte, med linjalen over. <a href="husmus.html">Se husmus-siden</a></figcaption></figure></div>')
+
 def slider(slides):
     """Sveip mellom dyrene som kan forveksles. Ett slide per dyr; piler og sveip på mobil."""
     if len(slides) < 2:
@@ -132,7 +140,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
     vs_cards = [f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
                  f'<div><a href="{slugs[c["id"]]}.html" style="display:block">{thumb(c["id"], (imgs or {}).get(c["id"]), byid[c["id"]]["name"])}</a><b><a href="{slugs[c["id"]]}.html">{E(byid[c["id"]]["name"])}</a></b><em>{E(byid[c["id"]]["latin"])}</em><p>{E(cap(c["how"]))}.</p></div></div>'
                  for c in s["confusable"] if c["id"] in byid]
-    vs = slider([rotte_block(byid)] + vs_cards) if s["id"] == "rotte" else (cmp or "".join(vs_cards))
+    vs = slider([rotte_block(byid), husmus_block(byid)]) if s["id"] == "rotte" else (cmp or "".join(vs_cards))
     relh = "".join(f'<a href="../artikler/{r}.html"><div class="ph" data-label="Artikkel">' +
                    (f'<img src="../assets/img/{artimg[r]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()">' if artimg.get(r) else "") +
                    f'</div><b>{E(titles[r])}</b></a>' for r in rel)
