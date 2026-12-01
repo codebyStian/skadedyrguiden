@@ -151,7 +151,6 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
         infoh = infoh.replace("</section>", src + "</section>")
     pest_card = (f'<div class="card sf"><h3>Utstyr mot {E(s["name"].lower())}</h3><p>Feller, åter og forebygging hos Skadedyrbutikken.</p><a class="btn arrow" href="{shop}">Se utvalget </a></div>'
                  if s["pest"] else '<div class="card sf"><h3>Ikke et skadedyr</h3><p>Denne arten gjør normalt ingen skade og trenger ikke bekjempes.</p></div>')
-    rat3d = ""
     return f'''{CSS}{CMP_CSS}<section class="sx"><div class="wrap"><div>
 <p class="crumb"><a href="index.html">Kjenn igjen</a> / {E(GROUP.get(s["group"], ""))}</p>
 <h1>{E(s["name"])}</h1><p class="lat">{E(s["latin"])}</p>
@@ -207,29 +206,6 @@ CMP_CSS = """<style>
 .cmpx tbody td:nth-of-type(2) .bar{color:var(--mute)}
 .cmpx thead{display:none}
 @media(max-width:640px){.cmpx .pics,.cmpx tr{gap:10px;column-gap:12px}.cmpx .or{width:40px;height:40px;font-size:16px;margin-top:calc((100% - 10px) / 2 * .75 / 2 - 20px)}.cmpx .pic .ph{border-radius:14px}.cmpx td{font-size:15px}.cmpx .test{padding:18px 18px;font-size:16px}}
-.rig{position:relative;height:clamp(300px,40vw,380px);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--y) 14%,var(--bg)) 0%,var(--soft) 72%);overflow:hidden;margin:0 0 18px}
-.rig .rig-poster{position:absolute;inset:0;padding:14px;transition:opacity .6s}
-.rig .rig-poster .pics{height:100%;margin:0;align-items:center}
-.rig.live .rig-poster{opacity:0;pointer-events:none}
-.rig-canvas{position:absolute;inset:0}
-.rig-canvas canvas{display:block;cursor:grab;touch-action:pan-y}
-.rig-canvas canvas:active{cursor:grabbing}
-.rig-labels{position:absolute;inset:0;pointer-events:none}
-.rig-stack{position:absolute;left:0;top:12px;width:max-content;max-width:190px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
-.rig-lbl{position:relative;width:max-content;max-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.rig-lbl b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
-.rig-lbl.key{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 8px 20px rgba(0,0,0,.1)}
-.rig-lbl.key b{color:#8a6a00}
-.rig-stem{display:block;width:2px;height:0;margin:0 auto;background:var(--ink);opacity:.45;border-radius:2px}
-.rig-name{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.05;text-align:center;white-space:nowrap;margin:0 0 4px;pointer-events:none}
-.rat3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.rig:not(.live) .rat3d-labels{display:none}
-.rat3d-lbl{position:absolute;left:0;top:0;max-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.08);transition:opacity .3s}
-.rat3d-lbl b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.rat3d-lbl.name{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,2.4vw,28px);line-height:1;padding:4px 10px;white-space:nowrap;border:0;background:transparent;box-shadow:none}
-.rat3d-lbl.name b{display:none}
-.rat3d-dot{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--y);border:2px solid var(--ink);pointer-events:none;transition:opacity .3s}
-.rig.err::after{content:"Kunne ikke laste 3D-visningen";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
 </style>"""
 
 
@@ -253,40 +229,8 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
-    pics_html = f'<div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>'
-    pair3d = {A["id"], B["id"]} == {"mus", "rotte"}
-    if pair3d:
-        # To separate 3D-figurer over hverandre, i samme målestokk, så de kan brukes hver for seg på andre sider.
-        import json as _json
-        LEN = {"rotte": 40, "mus": 16}   # cm, snute til halespiss (midt i intervallene i artsbeskrivelsen)
-        ANCH = {"Kroppsstørrelse": "body", "Snute": "head", "Hale": "tail", "Bakfotavtrykk": "foot", "Ekskrementer": "floor"}
-        OFF = {"body": (0, -92), "head": (104, -8), "tail": (-104, -8), "foot": (-78, 54), "floor": (78, 54), "top": (0, -26)}
-        SRC = {"rotte": "../assets/models/brunrotte.glb", "mus": "../assets/models/husmus.glb"}
-        NAME = {"rotte": "Brunrotte", "mus": "Husmus"}
-        stages = []
-        for S in (A, B):
-            sid = S["id"]
-            labs = []
-            for r in d["rows"]:
-                if r["trait"] not in ANCH: continue
-                val = (r["b"] if (flip and S is A) or (not flip and S is B) else r["a"]).rstrip(".")
-                at = ANCH[r["trait"]]
-                dx, dy = OFF[at]
-                labs.append({"k": r["trait"], "v": cap(val), "at": at, "dx": dx, "dy": dy})
-            labs.append({"name": NAME[sid], "at": "top", "dx": 0, "dy": -26})
-            model = {"src": SRC[sid], "len": LEN[sid], "x": 0, "labels": labs}
-            sid_html = f'{sid}-3d'
-            poster = pic(S).replace('<figcaption>', '<figcaption hidden>')
-            stages.append(
-                f'<div class="rig rat3d-solo" id="rig-{sid_html}" data-models="{E(_json.dumps([model], ensure_ascii=False))}">'
-                f'<div class="rig-poster">{poster}</div>'
-                f'<div class="rig-canvas" aria-label="3D-visning: {E(S["name"])}, kan roteres med musen" role="img"></div>'
-                f'<div class="rig-labels"></div></div>'
-                f'<script>(function(){{var el=document.getElementById("rig-{sid_html}");if(!el||!("IntersectionObserver" in window))return;'
-                f'var io=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{io.disconnect();import("{base}assets/rat3d.js").then(function(m){{m.mount(el)}}).catch(function(){{}})}}}},{{rootMargin:"300px"}});io.observe(el)}})();</script>')
-        pics_html = "".join(stages) + '<p class="small mute" style="margin:-4px 0 14px">3D-modellene er generert med <a href="https://www.3daistudio.com/" rel="noopener">3D AI Studio</a>.</p>'
-    return f'''<div class="cmpx">{pics_html}{test}
-{"" if pair3d else '<div class="cmptb"><table><thead><tr><td></td><th scope="col">' + E(A["name"]) + '</th><th scope="col">' + E(B["name"]) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'}
+    return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
+<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
 
 
