@@ -899,7 +899,7 @@
   "slug": "bli-kvitt-mus",
   "title": "Bli kvitt mus: steg for steg, fra første tegn til siste felle",
   "cat": "Gnagere",
-  "img": "musefelle",
+  "img": "bli-kvitt-mus",
   "regions": [
    "ost",
    "sor",
@@ -922,7 +922,7 @@
   "slug": "tett-huset-mot-mus",
   "title": "Tett huset mot mus og rotter: sted for sted, materiale for materiale",
   "cat": "Gnagere",
-  "img": "kjellerventil",
+  "img": "tetting",
   "regions": [
    "ost",
    "sor",
@@ -945,7 +945,7 @@
   "slug": "tegn-pa-mus",
   "title": "Tegn på mus i huset: ekskrementer, gnag, lyder, lukt og reir",
   "cat": "Gnagere",
-  "img": "musebaesj",
+  "img": "tegn-mus",
   "regions": [
    "ost",
    "sor",
@@ -967,7 +967,7 @@
   "slug": "husrad-mot-mus",
   "title": "Husråd mot mus: hva virker, og hva er bortkastet?",
   "cat": "Gnagere",
-  "img": "ultralyd",
+  "img": "husrad",
   "regions": [
    "ost",
    "sor",
@@ -989,7 +989,7 @@
   "slug": "bitt-om-natten",
   "title": "Bitt om natten? Slik skiller du veggedyr, lopper, midd og mygg",
   "cat": "Insekter",
-  "img": "veggedyr-seng",
+  "img": "bitt",
   "regions": [
    "ost",
    "sor",
@@ -1011,7 +1011,7 @@
   "slug": "sma-kryp-i-huset",
   "title": "Små kryp i huset: slik finner du ut hva det er",
   "cat": "Insekter",
-  "img": "melmoll",
+  "img": "smakryp",
   "regions": [
    "ost",
    "sor",
@@ -1038,7 +1038,7 @@
   "slug": "vand-i-hagen",
   "title": "Vånd i hagen: slik kjenner du igjen jordrotta og blir kvitt den",
   "cat": "Vilt i hagen",
-  "img": "region-ost",
+  "img": "vand",
   "regions": [
    "ost",
    "sor",
@@ -1061,7 +1061,7 @@
   "slug": "lukt-av-dod-mus",
   "title": "Lukter det død mus? Slik finner du kilden og blir kvitt lukta",
   "cat": "Gnagere",
-  "img": "musevegg",
+  "img": "lukt-mus",
   "regions": [
    "ost",
    "sor",
