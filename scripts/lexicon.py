@@ -132,14 +132,10 @@ def stage_block(ids, byid, base="../"):
         rows.append(f'<div class="stage-row" style="--w:{round(d["w_mm"],1)}"><b>{E(STAGE_NAMES.get(i, i))} · kropp ca. {d["body_mm"]:g} mm</b>'
                     f'<img src="{base}{d["file"]}" alt="{E(STAGE_NAMES.get(i, i))} i målestokk" loading="lazy" decoding="async">'
                     '</div>')
-    return (STORRELSE_CSS + '<div class="stage" style="--k:1">'
-            '<div class="stage-ctl"><label>Kalibrer linjal <input type="range" min="0.5" max="3" step="0.05" value="1" class="kal" aria-label="Kalibrer linjal"></label><output class="kv">100 %</output></div>'
+    return (STORRELSE_CSS + '<div class="stage" style="--k:2">'
             f'<div class="stage-view"><div class="stage-canvas">{"".join(rows)}'
             f'<div class="stage-ruler">{TICKS_ALL}{LABELS_ALL}</div></div></div>'
-            '<figcaption class="small mute">Alle dyrene er tegnet i samme målestokk. Skjermer er ulike, så mål 5 cm på linjalen med en ekte linjal og juster kalibreringen til de stemmer.</figcaption>'
-            '<script>(function(){var st=document.currentScript.previousElementSibling;var r=st.querySelector(".kal"),o=st.querySelector(".kv");'
-            'var k=parseFloat(localStorage.getItem("storrelse-k"))||1;function set(v){st.style.setProperty("--k",v);r.value=v;o.textContent=Math.round(v*100)+" %"}set(k);'
-            'r.oninput=function(){var v=parseFloat(r.value);set(v);try{localStorage.setItem("storrelse-k",v)}catch(e){}};})();</script>'
+            '<figcaption class="small mute">Alle dyrene er tegnet i samme målestokk.</figcaption>'
             '</div>')
 
 
