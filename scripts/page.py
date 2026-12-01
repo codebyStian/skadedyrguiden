@@ -70,9 +70,17 @@ def kjenn(slug):
     kb = {x["id"]: x for x in json.loads((ROOT.parent / "kb/species.json").read_text())["species"]}
     ids = [i for i, arts in extra.REL.items() if slug in arts and i in kb and i in extra.SLUG]
     if not ids: return ""
+    photos = json.loads((ROOT / "data/photos.json").read_text()) if (ROOT / "data/photos.json").exists() else {}
+    def kred(i):
+        """Kort fotokreditering under miniatyrbildet: fotograf og lisens (CC BY-SA krever kreditering der bildet vises)."""
+        p = photos.get(i)
+        if not p: return ""
+        a = p.get("author") or ""
+        who = "iNaturalist-bruker" if not a or a.lower().startswith("no rights") else a
+        return f'<small class="kjc">Foto: {H.escape(who)}{" (beskåret)" if p.get("cropped") else ""} · {H.escape(p.get("license", ""))}</small>'
     card = lambda i: (f'<a href="../leksikon/{extra.SLUG[i]}.html">'
                       + (f'<img src="../assets/img/foto-{i}.webp" alt="" loading="lazy" width="64" height="64">' if (ROOT / f"assets/img/foto-{i}.webp").exists() else "")
-                      + f'<span><b>{H.escape(kb[i]["name"])}</b><em>{H.escape(kb[i]["latin"])}</em></span></a>')
+                      + f'<span><b>{H.escape(kb[i]["name"])}</b><em>{H.escape(kb[i]["latin"])}</em>{kred(i)}</span></a>')
     return f'<aside class="kjenn" aria-label="Kjenn igjen dyret"><span class="kicker">Kjenn igjen dyret</span><div>{"".join(card(i) for i in ids)}</div></aside>'
 
 
