@@ -214,7 +214,8 @@
   const WINDOWS = {
     hero: HERO_WIN,
     "by-trondheim": [[958, 350, 14, 34, 1], [808, 448, 14, 24, 1], [836, 448, 14, 26, 1], [930, 446, 14, 24, 1], [985, 446, 16, 24, 1], [1152, 448, 16, 20, 1]],
-    "by-oslo": [[145, 200, 32, 138, 1]],
+    // Oslo-fasaden står skrått i bildet, så vinduet er et parallellogram og ikke et rektangel.
+    "by-oslo": [{ poly: "147,201 178,204 178,343 147,337", on: 1 }],
     "by-bergen": [[168, 412, 16, 28, 1], [204, 418, 14, 30, 1]],
     "region-ost": [[212, 496, 16, 26, 1], [282, 494, 14, 24, 1], [1162, 456, 14, 22, 1], [1212, 506, 16, 22, 1], [1318, 494, 14, 22, 1]]
   };
@@ -280,8 +281,13 @@
     const list = WINDOWS[name] || [];
     if (E.winName !== name) {
       E.winName = name; E.wins.replaceChildren();
-      E.winEls = list.map(([x, y, w, h]) => { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", x + 2); r.setAttribute("y", y + 3); r.setAttribute("width", w - 4); r.setAttribute("height", h - 6); r.setAttribute("rx", 3); r.setAttribute("fill", "url(#hfWin)"); r.setAttribute("opacity", 0); E.wins.appendChild(r); return r; });
-      heroWinOn = list.map((w) => w[4] !== 0);
+      E.winEls = list.map((w) => {
+        const r = document.createElementNS(NS, Array.isArray(w) ? "rect" : "polygon");
+        if (Array.isArray(w)) { const [x, y, ww, h] = w; r.setAttribute("x", x + 2); r.setAttribute("y", y + 3); r.setAttribute("width", ww - 4); r.setAttribute("height", h - 6); r.setAttribute("rx", 3); }
+        else r.setAttribute("points", w.poly);
+        r.setAttribute("fill", "url(#hfWin)"); r.setAttribute("opacity", 0); E.wins.appendChild(r); return r;
+      });
+      heroWinOn = list.map((w) => (Array.isArray(w) ? w[4] : w.on) !== 0);
     }
     E.wins.style.display = aligned && list.length ? "" : "none";
     E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.8).toFixed(3) : "0"));
