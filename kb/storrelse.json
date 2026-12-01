@@ -100,13 +100,23 @@
   "body_mm": 7.0
  },
  "stokkmaur": {
-  "w_mm": 10.45,
-  "h_mm": 6.52,
+  "w_mm": 13.94,
+  "h_mm": 5.75,
   "file": "assets/img/storrelse/stokkmaur.webp",
   "px": [
-   314,
-   196
+   418,
+   173
   ],
   "body_mm": 10.0
+ },
+ "svaletege": {
+  "w_mm": 4.26,
+  "h_mm": 4.57,
+  "file": "assets/img/storrelse/svaletege.webp",
+  "px": [
+   128,
+   137
+  ],
+  "body_mm": 3.8
  }
 }

@@ -107,7 +107,9 @@ STAGE_NAMES = {"brunrotte": "Brunrotte", "husmus": "Husmus", "skogmus": "Skogmus
 
 STAGE_PAIRS = {"rotte": ["brunrotte", "husmus"], "mus": ["husmus", "skogmus"], "skogmus": ["skogmus", "husmus"],
                "kjempetreveps": ["kjempetreveps", "veps"], "veps": ["veps", "kjempetreveps"],
-               "skjeggkre": ["skjeggkre", "solvkre"], "solvkre": ["solvkre", "skjeggkre"]}
+               "skjeggkre": ["skjeggkre", "solvkre"], "solvkre": ["solvkre", "skjeggkre"],
+               "veggedyr": ["veggedyr", "svaletege"], "svaletege": ["svaletege", "veggedyr"],
+               "stokkmaur": ["stokkmaur", "skogsmaur"], "skogsmaur": ["skogsmaur", "stokkmaur"]}
 
 
 def has_stage(ids):
