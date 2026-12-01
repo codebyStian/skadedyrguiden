@@ -296,9 +296,9 @@ def rotte_block(byid, base="../"):
     alt = "Brunrotte tegnet i naturlig størrelse mot en linjal fra 0 til 40 cm. Kroppen er ca. 22 cm og halen ca. 17 cm."
     d = COMPARE.get("mus|rotte") or COMPARE.get("rotte|mus") or {}
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
-    return (f'<figure class="scale"><img src="{base}assets/img/brunrotte-storrelse.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
+    return ('<div class="cmpx">' + f'<figure class="scale"><img src="{base}assets/img/brunrotte-storrelse.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
             f'<div class="scale-m"><div><b>{E(byid["rotte"]["name"])}</b><span>Kropp ca. 22 cm · Hale ca. 17 cm (FHI: kropp 18–25 cm, hale 15–21 cm)</span></div></div>'
-            f'<figcaption class="small mute">Tegnet i målestokk med linjalen over.</figcaption></figure>{test}')
+            f'<figcaption class="small mute">Tegnet i målestokk med linjalen over.</figcaption></figure>{test}' + '</div>')
 
 def load(repo):
     import json, pathlib
