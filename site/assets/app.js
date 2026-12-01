@@ -246,7 +246,10 @@
     const snowG = mk("linearGradient", { id: "hfSnow", x1: 0, y1: 1, x2: 0, y2: 0 }, defs);
     mk("stop", { offset: "0", "stop-color": "#f2f7fa", "stop-opacity": "0.5" }, snowG); mk("stop", { offset: "0.2", "stop-color": "#f2f7fa", "stop-opacity": "0" }, snowG);
     const winG = mk("linearGradient", { id: "hfWin", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    mk("stop", { offset: "0", "stop-color": "#ffd696", "stop-opacity": "0.5" }, winG); mk("stop", { offset: "1", "stop-color": "#ffaa5a", "stop-opacity": "0.22" }, winG);
+    mk("stop", { offset: "0", "stop-color": "#ffe6a8", "stop-opacity": "0.95" }, winG); mk("stop", { offset: "1", "stop-color": "#ffb866", "stop-opacity": "0.55" }, winG);
+    const glow = mk("filter", { id: "hfGlow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+    mk("feGaussianBlur", { in: "SourceGraphic", stdDeviation: "3", result: "b" }, glow);
+    mk("feMerge", {}, glow).append(...["b", "SourceGraphic"].map((i) => { const n = document.createElementNS(NS, "feMergeNode"); n.setAttribute("in", i); return n; }));
     const sunG = mk("radialGradient", { id: "hfSun" }, defs);
     mk("stop", { offset: "0", "stop-color": "#fff2c4", "stop-opacity": "1" }, sunG); mk("stop", { offset: "1", "stop-color": "#fff2c4", "stop-opacity": "0" }, sunG);
     const canopy = mk("g", {}); mk("image", { href: "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfCan)", mask: "url(#hmCanopy)" }, canopy);
@@ -255,7 +258,7 @@
     const tint = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#000", opacity: 0 });
     const sun = mk("circle", { cx: 1380, cy: 90, r: 620, fill: "url(#hfSun)", opacity: 0 });
     const night = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#0c1c46", opacity: 0 });
-    const wins = mk("g", {});
+    const wins = mk("g", { filter: "url(#hfGlow)", style: "mix-blend-mode:screen" });
     heroImg.closest("picture").after(svg);
     heroSvg = svg; heroEls = { fCan, fGr, canopy, ground, snow, tint, sun, night, wins, winEls: [], winName: null };
   }
@@ -277,11 +280,11 @@
     const list = WINDOWS[name] || [];
     if (E.winName !== name) {
       E.winName = name; E.wins.replaceChildren();
-      E.winEls = list.map(([x, y, w, h]) => { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", w); r.setAttribute("height", h); r.setAttribute("rx", 2); r.setAttribute("fill", "url(#hfWin)"); r.setAttribute("opacity", 0); E.wins.appendChild(r); return r; });
+      E.winEls = list.map(([x, y, w, h]) => { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", x + 2); r.setAttribute("y", y + 3); r.setAttribute("width", w - 4); r.setAttribute("height", h - 6); r.setAttribute("rx", 3); r.setAttribute("fill", "url(#hfWin)"); r.setAttribute("opacity", 0); E.wins.appendChild(r); return r; });
       heroWinOn = list.map((w) => w[4] !== 0);
     }
     E.wins.style.display = aligned && list.length ? "" : "none";
-    E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.5).toFixed(3) : "0"));
+    E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.8).toFixed(3) : "0"));
   }
   buildHeroSvg(); heroLight();
   setInterval(heroLight, 60000);
