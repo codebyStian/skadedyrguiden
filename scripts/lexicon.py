@@ -205,6 +205,8 @@ CMP_CSS = """<style>
 .cmpx tbody td:nth-of-type(1) .bar{color:#b5652e}
 .cmpx tbody td:nth-of-type(2) .bar{color:var(--mute)}
 .cmpx thead{display:none}
+.cmpx .ico{vertical-align:-3px;margin-right:6px;color:var(--mute)}
+.cmpx tbody tr.key .ico{color:#8a6a00}
 @media(max-width:640px){.cmpx .pics,.cmpx tr{gap:10px;column-gap:12px}.cmpx .or{width:40px;height:40px;font-size:16px;margin-top:calc((100% - 10px) / 2 * .75 / 2 - 20px)}.cmpx .pic .ph{border-radius:14px}.cmpx td{font-size:15px}.cmpx .test{padding:18px 18px;font-size:16px}}
 </style>"""
 
@@ -226,7 +228,17 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
         v = vals[0] if left else vals[1]
         top = max(bv["a"], bv["b"])
         return f'<span class="bar" style="--w:{round(100 * v / top)}%" aria-hidden="true"></span>'
-    rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
+    ICON = {
+        "Kroppsstørrelse": '<path d="M3 12h14M3 8v8M17 8v8" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+        "Ekskrementer": '<ellipse cx="10" cy="11" rx="6" ry="3.5" fill="currentColor"/>',
+        "Snute": '<path d="M3 8l12 4-12 4z" fill="currentColor"/>',
+        "Hale": '<path d="M2 14c6 0 9-6 16-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+        "Bakfotavtrykk": '<ellipse cx="10" cy="10" rx="4" ry="6.5" fill="currentColor"/>',
+    }
+    def ico(t):
+        g = ICON.get(t)
+        return f'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" width="18" height="18">{g}</svg>' if g else ""
+    rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{ico(r["trait"])}{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
     return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
