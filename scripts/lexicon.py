@@ -221,6 +221,9 @@ SCALES = {
 }
 
 
+FIGURE_PAIRS = {frozenset({"mus", "skogmus"})}
+
+
 def scale_block(key, kb_by_id, base):
     l, r, img, alt, ml, mr = SCALES[key]
     return (f'<figure class="scale"><img src="{base}assets/img/{img}.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
@@ -249,7 +252,10 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     rows = "".join(f'<tr class="{"key" if r.get("key") else ""}"><th scope="row">{E(r["trait"])}{"<span>Sikreste forskjell</span>" if r.get("key") else ""}</th><td>{E(cap(r["b"] if flip else r["a"]))}{bar(r, True)}</td><td>{E(cap(r["a"] if flip else r["b"]))}{bar(r, False)}</td></tr>' for r in d["rows"])
     creds = " · ".join(f'{E(kb_by_id[i]["name"])}: {E(who(PHOTOS[i]))}{" (beskåret)" if PHOTOS[i].get("cropped") else ""}, <a href="{E(PHOTOS[i].get("license_url") or PHOTOS[i]["page"])}" rel="license noopener">{E(PHOTOS[i]["license"])}</a>' for i in (a, b) if i in PHOTOS)
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
-    tbl = scale_block(frozenset({A["id"], B["id"]}), kb_by_id, base) if frozenset({A["id"], B["id"]}) in SCALES else f'<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    key = frozenset({A["id"], B["id"]})
+    if key in SCALES: tbl = scale_block(key, kb_by_id, base)
+    elif key in FIGURE_PAIRS: tbl = ""  # bildet viser forskjellen, tabellen er fjernet
+    else: tbl = f'<div class="cmptb"><table><thead><tr><td></td><th scope="col">{E(A["name"])}</th><th scope="col">{E(B["name"])}</th></tr></thead><tbody>{rows}</tbody></table></div>'
     return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
 {tbl}
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
