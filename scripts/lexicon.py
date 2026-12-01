@@ -87,6 +87,24 @@ RECS = None
 BOOK = None  # settes av page.py: book_card(nøkkel, kampanje, base, cls)
 
 
+SLIDER_CSS = """<style>.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}.slider .track::-webkit-scrollbar{display:none}.slider .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}.slider .sctl{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.slider .sctl button{font:inherit;border:1px solid #d7ddd9;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:18px}.slider .sctl button:focus-visible{outline:2px solid #0a3d2e;outline-offset:2px}.slider .hint{font-size:14px;color:#5a6561}</style>"""
+
+
+def slider(slides):
+    """Sveip mellom dyrene som kan forveksles. Ett slide per dyr; piler og sveip på mobil."""
+    if len(slides) < 2:
+        return "".join(slides)
+    items = "".join(f'<div class="slide">{x}</div>' for x in slides)
+    return (SLIDER_CSS + '<div class="slider" role="region" aria-label="Dyr som kan forveksles med">'
+            f'<div class="track" tabindex="0">{items}</div>'
+            '<div class="sctl"><button type="button" class="prev" aria-label="Forrige">←</button>'
+            f'<span class="hint">Sveip eller bruk pilene · 1 av {len(slides)}</span>'
+            '<button type="button" class="next" aria-label="Neste">→</button></div>'
+            '<script>(function(){var r=document.currentScript.parentNode,t=r.querySelector(".track");'
+            'r.querySelector(".prev").onclick=function(){t.scrollBy({left:-t.clientWidth,behavior:"smooth"})};'
+            'r.querySelector(".next").onclick=function(){t.scrollBy({left:t.clientWidth,behavior:"smooth"})};})();</script></div>')
+
+
 def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop):
     mon = stats["monthly"].get(FHI.get(s["id"], ""))
     yr = stats["yearly"].get(FHI.get(s["id"], ""))
@@ -111,10 +129,10 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
                 "".join(f"<div class='{'top' if i == top else ''}' style='height:{max(4, v / mx * 100):.0f}%' title='{MN[i]}: {v} %'><span>{MN[i]}</span></div>" for i, v in enumerate(mon)) +
                 f"</div><p class='small mute'>Andel av skadedyrfirmaenes oppdrag per måned, snitt {stats.get('years', 'siste to år')}. Kilde: FHI Statistikk, skadedyrstatistikken.</p>")
     cmp = (trio_block(byid) if s["id"] == "mus" and any(c["id"] in ("mus", "rotte") for c in s["confusable"]) else "") + "".join(compare_block(s["id"], c["id"], byid, slugs) for c in s["confusable"] if c["id"] in byid)
-    vs_cards = "".join(f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
+    vs_cards = [f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
                  f'<div><a href="{slugs[c["id"]]}.html" style="display:block">{thumb(c["id"], (imgs or {}).get(c["id"]), byid[c["id"]]["name"])}</a><b><a href="{slugs[c["id"]]}.html">{E(byid[c["id"]]["name"])}</a></b><em>{E(byid[c["id"]]["latin"])}</em><p>{E(cap(c["how"]))}.</p></div></div>'
-                 for c in s["confusable"] if c["id"] in byid)
-    vs = (rotte_block(byid) + vs_cards) if s["id"] == "rotte" else (cmp or vs_cards)
+                 for c in s["confusable"] if c["id"] in byid]
+    vs = slider([rotte_block(byid)] + vs_cards) if s["id"] == "rotte" else (cmp or "".join(vs_cards))
     relh = "".join(f'<a href="../artikler/{r}.html"><div class="ph" data-label="Artikkel">' +
                    (f'<img src="../assets/img/{artimg[r]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()">' if artimg.get(r) else "") +
                    f'</div><b>{E(titles[r])}</b></a>' for r in rel)
