@@ -207,6 +207,7 @@ CMP_CSS = """<style>
 .cmpx thead{display:none}
 @media(max-width:640px){.cmpx .pics,.cmpx tr{gap:10px;column-gap:12px}.cmpx .or{width:40px;height:40px;font-size:16px;margin-top:calc((100% - 10px) / 2 * .75 / 2 - 20px)}.cmpx .pic .ph{border-radius:14px}.cmpx td{font-size:15px}.cmpx .test{padding:18px 18px;font-size:16px}}
 .scale{margin:0 0 1.5rem}.scale img{display:block;width:100%;height:auto;border-radius:12px}
+.tagged{position:relative}.tags{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none}.tag{position:absolute;top:2%;transform:translateX(-50%);text-align:center;width:max(30%,140px);font-size:14px;line-height:1.3}.tag b{display:block;font-weight:600}.tag em{display:block;font-style:normal;color:#5a6561;font-size:13px}
 .scale-m{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.75rem}
 .scale-m div{display:flex;flex-direction:column;gap:.2rem}.scale-m b{font-weight:600}.scale-m span{color:#5a6561;font-size:.95rem}
 @media(max-width:560px){.scale-m{grid-template-columns:1fr}}
@@ -262,17 +263,18 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
 
 
 def trio_block(byid, base="../"):
-    """Husmus, skogmus og brunrotte i én figur. Rekkefølgen under bildet følger bildet: venstre, midten, høyre."""
-    items = [("mus", "Kropp 6–10 cm · Hale 7–10 cm"),
-             ("skogmus", "Småskogmus: kropp 7–10 cm · Storskogmus: kropp 8–13 cm, hale 9–13 cm"),
-             ("rotte", "Kropp 18–25 cm · Hale 15–21 cm")]
+    """Husmus, skogmus og brunrotte i én figur. Navn og mål står rett over hvert dyr, i samme rekkefølge som bildet."""
+    # (id, mål, midtpunkt i bildet i prosent av bredden)
+    items = [("mus", "Kropp 6–10 cm · Hale 7–10 cm", 15),
+             ("skogmus", "Småskogmus: kropp 7–10 cm · Storskogmus: kropp 8–13 cm, hale 9–13 cm", 37),
+             ("rotte", "Kropp 18–25 cm · Hale 15–21 cm", 72)]
     alt = "Husmus, skogmus og brunrotte tegnet i samme målestokk, med linjal fra 0 til 40 cm. Fra venstre: husmus, skogmus og brunrotte."
-    meas = "".join(f'<div><b>{E(byid[i]["name"])}</b><span>{E(m)}</span></div>' for i, m in items)
+    tags = "".join(f'<span class="tag" style="left:{x}%"><b>{E(byid[i]["name"])}</b><em>{E(m)}</em></span>' for i, m, x in items)
     d = COMPARE.get("mus|rotte") or COMPARE.get("rotte|mus") or {}
     test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
-    return (f'<figure class="scale"><img src="{base}assets/img/husmus-skogmus-brunrotte-storrelse.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
-            f'<div class="scale-m">{meas}</div><figcaption class="small mute">Alle tre figurene er tegnet i samme målestokk.</figcaption></figure>{test}')
-
+    return (f'<figure class="scale"><div class="tagged"><img src="{base}assets/img/husmus-skogmus-brunrotte-storrelse.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
+            f'<div class="tags" aria-hidden="true">{tags}</div></div>'
+            f'<figcaption class="small mute">Alle tre figurene er tegnet i samme målestokk.</figcaption></figure>{test}')
 
 def load(repo):
     import json, pathlib
