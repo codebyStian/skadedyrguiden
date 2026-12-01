@@ -110,7 +110,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
         bars = ("<h3 class='lbl'>Når den er mest aktiv</h3><div class='bars' role='img' aria-label='Andel oppdrag per måned'>" +
                 "".join(f"<div class='{'top' if i == top else ''}' style='height:{max(4, v / mx * 100):.0f}%' title='{MN[i]}: {v} %'><span>{MN[i]}</span></div>" for i, v in enumerate(mon)) +
                 f"</div><p class='small mute'>Andel av skadedyrfirmaenes oppdrag per måned, snitt {stats.get('years', 'siste to år')}. Kilde: FHI Statistikk, skadedyrstatistikken.</p>")
-    cmp = "".join(compare_block(s["id"], c["id"], byid, slugs) for c in s["confusable"] if c["id"] in byid)
+    cmp = (trio_block(byid) if s["id"] in ("mus", "rotte") and any(c["id"] in ("mus", "rotte") for c in s["confusable"]) else "") + "".join(compare_block(s["id"], c["id"], byid, slugs) for c in s["confusable"] if c["id"] in byid)
     vs = cmp or "".join(f'<div class="vs"><div>{thumb(s["id"], img, s["name"])}<b>{E(s["name"])}</b><em>{E(s["latin"])}</em></div><div class="mid">eller</div>'
                  f'<div><a href="{slugs[c["id"]]}.html" style="display:block">{thumb(c["id"], (imgs or {}).get(c["id"]), byid[c["id"]]["name"])}</a><b><a href="{slugs[c["id"]]}.html">{E(byid[c["id"]]["name"])}</a></b><em>{E(byid[c["id"]]["latin"])}</em><p>{E(cap(c["how"]))}.</p></div></div>'
                  for c in s["confusable"] if c["id"] in byid)
@@ -215,8 +215,6 @@ CMP_CSS = """<style>
 
 # Størrelsesfigurer i samme målestokk: (venstre id, høyre id, bildefil, alt, mål venstre, mål høyre)
 SCALES = {
-    frozenset({"rotte", "mus"}): ("rotte", "mus", "skala-brunrotte-husmus", "Brunrotte og husmus tegnet i samme målestokk, med linjal fra 0 til 40 cm", "Kropp 18–25 cm · Hale 15–21 cm", "Kropp 6–10 cm · Hale 7–10 cm"),
-    frozenset({"mus", "skogmus"}): ("mus", "skogmus", "mus-skogmus-storrelse", "Husmus og skogmus tegnet i samme målestokk, med linjal fra 0 til 20 cm", "Kropp 6–10 cm · Hale 7–10 cm", "Småskogmus: kropp 7–10 cm · Storskogmus: kropp 8–13 cm, hale 9–13 cm"),
     frozenset({"kjempetreveps", "veps"}): ("kjempetreveps", "veps", "kjempetreveps-veps-storrelse", "Kjempetreveps og veps tegnet i samme målestokk, med linjal fra 0 til 5 cm", "Hunn 2,4–4,4 cm", "Arbeidere 11–19 mm"),
     frozenset({"jordmaur", "stokkmaur"}): ("jordmaur", "stokkmaur", "jordmaur-stokkmaur-storrelse", "Jordmaur og stokkmaur tegnet i samme målestokk, med linjal fra 0 til 20 mm", "Arbeidere 3–5 mm", "Arbeidere 5–14 mm · dronninger opptil 18 mm"),
     frozenset({"skjeggkre", "solvkre"}): ("skjeggkre", "solvkre", "skjeggkre-solvkre-storrelse", "Skjeggkre og solvkre tegnet i samme målestokk, med linjal fra 0 til 20 mm", "10–14 mm · opptil 18 mm", "7–12 mm"),
@@ -233,7 +231,7 @@ def scale_block(key, kb_by_id, base):
 
 def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     d = COMPARE.get(f"{a}|{b}") or COMPARE.get(f"{b}|{a}")
-    if not d: return ""
+    if not d or frozenset({a, b}) == frozenset({"mus", "rotte"}): return ""
     flip = f"{a}|{b}" not in COMPARE
     A, B = kb_by_id[a], kb_by_id[b]
 
@@ -255,6 +253,19 @@ def compare_block(a, b, kb_by_id, slugs, base="../", link=True):
     return f'''<div class="cmpx"><div class="pics">{pic(A)}<span class="or" aria-hidden="true">eller</span>{pic(B)}</div>{test}
 {tbl}
 {f'<div class="cr">Foto: {creds}</div>' if creds else ""}</div>'''
+
+
+def trio_block(byid, base="../"):
+    """Husmus, skogmus og brunrotte i én figur. Rekkefølgen under bildet følger bildet: venstre, midten, høyre."""
+    items = [("mus", "Kropp 6–10 cm · Hale 7–10 cm"),
+             ("skogmus", "Småskogmus: kropp 7–10 cm · Storskogmus: kropp 8–13 cm, hale 9–13 cm"),
+             ("rotte", "Kropp 18–25 cm · Hale 15–21 cm")]
+    alt = "Husmus, skogmus og brunrotte tegnet i samme målestokk, med linjal fra 0 til 40 cm. Fra venstre: husmus, skogmus og brunrotte."
+    meas = "".join(f'<div><b>{E(byid[i]["name"])}</b><span>{E(m)}</span></div>' for i, m in items)
+    d = COMPARE.get("mus|rotte") or COMPARE.get("rotte|mus") or {}
+    test = f'<div class="test"><small>Raskeste test</small>{E(d["test"])}</div>' if d.get("test") else ""
+    return (f'<figure class="scale"><img src="{base}assets/img/husmus-skogmus-brunrotte-storrelse.webp" alt="{E(alt)}" loading="lazy" decoding="async">'
+            f'<div class="scale-m">{meas}</div><figcaption class="small mute">Alle tre figurene er tegnet i samme målestokk.</figcaption></figure>{test}')
 
 
 def load(repo):
