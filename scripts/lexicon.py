@@ -299,7 +299,6 @@ CMP_CSS = """<style>
 SCALES = {
     frozenset({"kjempetreveps", "veps"}): ("kjempetreveps", "veps", "kjempetreveps-veps-storrelse", "Kjempetreveps og veps tegnet i samme målestokk, med linjal fra 0 til 5 cm", "Hunn 2,4–4,4 cm", "Arbeidere 11–19 mm"),
     frozenset({"jordmaur", "stokkmaur"}): ("jordmaur", "stokkmaur", "jordmaur-stokkmaur-storrelse", "Jordmaur og stokkmaur tegnet i samme målestokk, med linjal fra 0 til 20 mm", "Arbeidere 3–5 mm", "Arbeidere 5–14 mm · dronninger opptil 18 mm"),
-    frozenset({"skjeggkre", "solvkre"}): ("skjeggkre", "solvkre", "skjeggkre-solvkre-storrelse", "Skjeggkre og solvkre tegnet i samme målestokk, med linjal fra 0 til 20 mm", "10–14 mm · opptil 18 mm", "7–12 mm"),
 }
 
 
