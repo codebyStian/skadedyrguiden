@@ -267,7 +267,7 @@
     if (cf) { E.fCan.s.setAttribute("values", String(cf.sat)); E.fCan.h.setAttribute("values", String(cf.hue)); }
     if (gf) { E.fGr.s.setAttribute("values", String(gf.sat)); E.fGr.h.setAttribute("values", String(gf.hue)); E.ground.setAttribute("opacity", String(gf.op)); }
     E.snow.setAttribute("opacity", s === "winter" ? "1" : "0");
-    E.tint.setAttribute("fill", SKY_TINT[s]); E.tint.setAttribute("opacity", String(TINT_OP[s]));
+    E.tint.setAttribute("fill", SKY_TINT[s]); E.tint.setAttribute("opacity", (TINT_OP[s] * dayF).toFixed(3));   // dagtoning: ingen lys tåke om natten
     E.sun.setAttribute("opacity", (0.45 * dayF).toFixed(3));
     E.night.setAttribute("opacity", ((1 - dayF) * 0.8).toFixed(3));
     const list = WINDOWS[name] || [];
