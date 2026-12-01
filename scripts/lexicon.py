@@ -152,12 +152,31 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
     pest_card = (f'<div class="card sf"><h3>Utstyr mot {E(s["name"].lower())}</h3><p>Feller, åter og forebygging hos Skadedyrbutikken.</p><a class="btn arrow" href="{shop}">Se utvalget </a></div>'
                  if s["pest"] else '<div class="card sf"><h3>Ikke et skadedyr</h3><p>Denne arten gjør normalt ingen skade og trenger ikke bekjempes.</p></div>')
     rat3d = ""
-    if s["id"] == "rotte":
-        rat3d = ('<section class="rat3d"><h2>Brunrotte i 3D</h2>'
-                 '<div class="rat3d-stage" data-src="../assets/models/brunrotte.glb" role="img" aria-label="3D-modell av brunrotte som roterer langsomt"></div>'
-                 '<p class="small mute">3D-modellen er laget med AI og er en illustrasjon, ikke et fotografi.</p>'
+    M3D = {
+        "rotte": ("Brunrotte", "brunrotte", [
+            {"k": "Kroppsstørrelse", "v": "18–25 cm, 200–500 g", "at": "body", "dx": 0, "dy": -34},
+            {"k": "Snute", "v": "Butt", "at": "head", "dx": 64, "dy": -26},
+            {"k": "Hale", "v": "Kortere enn kroppen (15–21 cm) og tykk", "at": "tail", "dx": -70, "dy": -34},
+            {"k": "Bakfotavtrykk", "v": "2,0–2,5 cm", "at": "foot", "dx": -64, "dy": 34}]),
+        "mus": ("Husmus", "husmus", [
+            {"k": "Kroppsstørrelse", "v": "6–10 cm, 12–28 g", "at": "body", "dx": 0, "dy": -34},
+            {"k": "Snute", "v": "Spiss", "at": "head", "dx": 64, "dy": -26},
+            {"k": "Hale", "v": "Omtrent like lang som kroppen (7–10 cm)", "at": "tail", "dx": -70, "dy": -34},
+            {"k": "Bakfotavtrykk", "v": "12–14 mm", "at": "foot", "dx": -64, "dy": 34}]),
+    }
+    if s["id"] in M3D:
+        import json as _json
+        title, slug3d, rat_labels_list = M3D[s["id"]]
+        rat_labels = _json.dumps(rat_labels_list, ensure_ascii=False)
+        rat3d = (f'<section class="rat3d"><h2>{title} i 3D</h2>'
+                 f'<div class="rat3d-stage" data-src="../assets/models/{slug3d}.glb" data-labels="{E(rat_labels)}" role="img" aria-label="3D-modell av {title.lower()} som roterer langsomt"></div>'
+                 '<p class="small mute">3D-modellen er laget med AI og er en illustrasjon, ikke et fotografi. Tallene er hentet fra artsbeskrivelsen over.</p>'
                  '<style>.rat3d-stage{position:relative;height:clamp(300px,46vw,420px);margin:0 0 12px}'
                  '.rat3d-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}'
+                 '.rat3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
+                 '.rat3d-stage:not(.live) .rat3d-labels{display:none}'
+                 '.rat3d-lbl{position:absolute;left:0;top:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.3;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.08)}'
+                 '.rat3d-lbl b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}'
                  '.rat3d-stage.err::after{content:"Kunne ikke laste 3D-modellen";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}</style>'
                  '<script>(function(){var el=document.querySelector(".rat3d-stage");var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();import("../assets/rat3d.js").then(function(m){m.mount(el)}).catch(function(){el.classList.add("err")})}},{rootMargin:"300px"});io.observe(el)})();</script></section>')
     return f'''{CSS}{CMP_CSS}<section class="sx"><div class="wrap"><div>
@@ -167,9 +186,10 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
 <div class="ctas">{f'<a class="btn y arrow" href="../artikler/{rel[0]}.html">Hva gjør jeg nå? </a><a class="btn ghost arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>' if rel else '<a class="btn y arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>'}</div>{f'<p class="small" style="margin:14px 0 0"><a href="{shop}" style="color:inherit;font-weight:600">Se utstyret i butikken →</a></p>' if s["pest"] else ""}</div>
 <figure style="margin:0"><div class="ph" data-label="{E(s["name"])}">{image}</div>{credit(s["id"]).replace('class="cred"', 'class="cred dk"')}</figure></div></section>
 <div class="wrap lxw">{tiles_h}<div class="lxb"><div>
-{rat3d}<section><h2>Slik kjenner du den igjen</h2><ul class="feat">{feats}</ul></section>
+<section><h2>Slik kjenner du den igjen</h2><ul class="feat">{feats}</ul></section>
 {infoh}
 {f'<section id="forveksling"><h2>Kan forveksles med</h2>{vs}</section>' if vs else ""}
+{rat3d}
 {where}
 {life}
 {risk}
