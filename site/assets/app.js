@@ -181,7 +181,7 @@
      løvkrone og bakke ligger riktig på alle skjermer. By- og regionbilder og mobilutsnittet får bare
      sol-, farge- og nattlaget. Solhøyden regnes ut fra stedet som er valgt (ellers Oslo). */
   const HW = 1536, HH = 864, NS = "http://www.w3.org/2000/svg";
-  const HERO_WIN = [[913, 307, 42, 63, 1], [829, 438, 37, 60, 1], [915, 434, 42, 65, 0], [1015, 430, 50, 69, 0], [1191, 437, 28, 63, 0], [1270, 441, 22, 57, 0]];
+  const HERO_WIN = [[915, 434, 42, 65, 0], [1015, 430, 50, 69, 0], [1191, 437, 28, 63, 0], [1270, 441, 22, 57, 0]];
   const CANOPY_FX = { spring: { sat: 1.2, hue: 22 }, summer: { sat: 1.25, hue: 42 } };
   const GROUND_FX = { winter: { sat: 0.3, hue: 0, op: 0.55 }, spring: { sat: 0.7, hue: 90, op: 0.55 }, summer: { sat: 0.7, hue: 95, op: 0.5 } };
   const SKY_TINT = { winter: "#c8dcea", spring: "#b8e6a8", summer: "#ffd978", autumn: "#ff9a4a" };
@@ -288,7 +288,7 @@
       heroWinOn = list.map((w) => (Array.isArray(w) ? w[4] : w.on) !== 0);
     }
     E.wins.style.display = aligned && list.length ? "" : "none";
-    E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.6).toFixed(3) : "0"));
+    E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.3).toFixed(3) : "0"));
   }
   buildHeroSvg(); heroLight();
   setInterval(heroLight, 60000);
