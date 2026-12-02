@@ -244,13 +244,15 @@
     mk("stop", { offset: "0", "stop-color": "#fff2c4", "stop-opacity": "1" }, sunG); mk("stop", { offset: "1", "stop-color": "#fff2c4", "stop-opacity": "0" }, sunG);
     const canopy = mk("g", {}); mk("image", { href: "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfCan)", mask: "url(#hmCanopy)" }, canopy);
     const ground = mk("g", {}); mk("image", { href: "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfGr)", mask: "url(#hmGround)" }, ground);
+    const frostC = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#f4f9fc", opacity: 0 }, mk("g", { mask: "url(#hmCanopy)" }));
+    const frostG = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#f4f9fc", opacity: 0 }, mk("g", { mask: "url(#hmGround)" }));
     const snow = mk("rect", { x: 0, y: 560, width: HW, height: 304, fill: "url(#hfSnow)", opacity: 0 });
     const tint = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#000", opacity: 0 });
     const sun = mk("circle", { cx: 1380, cy: 90, r: 620, fill: "url(#hfSun)", opacity: 0 });
     const night = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#0c1c46", opacity: 0 });
     const wins = mk("g", { filter: "url(#hfGlow)", style: "mix-blend-mode:screen" });
     heroImg.closest("picture").after(svg);
-    heroSvg = svg; heroEls = { fCan, fGr, canopy, ground, snow, tint, sun, night, wins, winEls: [], winName: null };
+    heroSvg = svg; heroEls = { fCan, fGr, canopy, ground, frostC, frostG, snow, tint, sun, night, wins, winEls: [], winName: null };
   }
   function heroLight() {
     heroClock();
@@ -267,6 +269,8 @@
     if (cf) { E.fCan.s.setAttribute("values", String(cf.sat)); E.fCan.h.setAttribute("values", String(cf.hue)); }
     if (gf) { E.fGr.s.setAttribute("values", String(gf.sat)); E.fGr.h.setAttribute("values", String(gf.hue)); E.ground.setAttribute("opacity", String(gf.op)); }
     E.snow.setAttribute("opacity", s === "winter" ? "1" : "0");
+    const frost = s === "winter" && wx && wx.temp < 0 && aligned && name === "hero";   // minusgrader: hvitere trær og litt hvitere bakke
+    E.frostC.setAttribute("opacity", frost ? "0.3" : "0"); E.frostG.setAttribute("opacity", frost ? "0.18" : "0");
     E.tint.setAttribute("fill", SKY_TINT[s]); E.tint.setAttribute("opacity", (TINT_OP[s] * dayF).toFixed(3));   // dagtoning: ingen lys tåke om natten
     E.sun.setAttribute("opacity", (0.45 * dayF).toFixed(3));
     E.night.setAttribute("opacity", ((1 - dayF) * 0.8).toFixed(3));
@@ -393,7 +397,7 @@
       <p class="src">Kilde: <a href="https://www.fhi.no/sk/skadedyrbekjempelse/statistikk-om-skadedyr/" rel="noopener">FHI – Statistikk om skadedyr</a>. Publiseres årlig, i etterkant.</p>
       ${monthNow()}${articles(f.region)}${recsHTML("reg:" + f.region, "region-" + f.region, 3, "Utstyr folk i " + REGION[f.region].name + " trenger nå")}`;
     const [lat, lon] = here ? [loc.lat, loc.lon] : [f.c[1], f.c[0]];
-    const w = await weather(lat, lon); wx = w; if (here) fxFromWeather(w);
+    const w = await weather(lat, lon); wx = w; heroLight(); if (here) fxFromWeather(w);
     const r = mouseRisk(w), n = $("#now");
     if (n) n.innerHTML = w ? `<div class="wx"><b>${Math.round(w.temp)}°</b><span>${here ? "Der du er nå" : "Midt i fylket nå"}<br><small>Laveste neste 3 døgn: ${Math.round(w.min)}°</small></span></div>
       <div class="risk r-${r[0].toLowerCase()}"><small>Musevarsel</small><b>${r[0]}</b><span>${r[1]}</span></div>
