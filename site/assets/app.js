@@ -294,6 +294,8 @@
     E.wins.style.display = aligned && list.length ? "" : "none";
     E.winEls.forEach((w, i) => w.setAttribute("opacity", heroWinOn[i] ? ((1 - dayF) * 0.3).toFixed(3) : "0"));
   }
+  const SEASON_KICK = { winter: "Vintersesong: musene har funnet vinterkvarter", spring: "Vårsesong: vepsene er på vei ut", summer: "Sommersesong: insektene er ute", autumn: "Høstsesong: musene leter etter vinterkvarter" };
+  if (!loc) { const hk = $("#heroKicker"); if (hk) hk.textContent = SEASON_KICK[season()]; }
   buildHeroSvg(); heroLight();
   setInterval(heroLight, 60000);
   setInterval(() => { if (heroWinOn.length && dayFactor() < 0.5) { const i = Math.random() * heroWinOn.length | 0; heroWinOn[i] = !heroWinOn[i]; heroLight(); } }, 40000);
