@@ -36,12 +36,12 @@ def foot(base):
     return f'''</main>
 <footer class="band"><div class="wrap">
   <div class="cols">
-    <div><a class="logo" href="{base}index.html">Kryp.as<i></i></a><p>Kunnskap om skadedyr i hus, hage og bedrift. Fra Skadedyrbutikken.</p></div>
+    <div><a class="logo" href="{base}index.html">Kryp.as<i></i></a><p>Kunnskap om skadedyr i hus, hage og bedrift. Drives av Skadedyrbutikken AS, en del av Rentokil-konsernet.</p></div>
     <div><h2>Les</h2><ul><li><a href="{base}leksikon/index.html">Kjenn igjen (leksikon)</a></li><li><a href="{base}artikler/index.html">Råd og løsninger</a></li><li><a href="{base}tema/index.html">Temaer</a></li><li><a href="{base}podkast.html">Podkast</a></li></ul></div>
     <div><h2>Verktøy</h2><ul><li><a href="{base}index.html#hvadet">Hva er det?</a></li><li><a href="{base}index.html#kalender">Sesongkalender</a></li><li><a href="{base}om-kryp.html">Om Kryp.as</a></li></ul></div>
     <div><h2>Handle</h2><ul><li><a href="{SHOP.format('gnagere','footer')}">Gnagere</a></li><li><a href="{SHOP.format('insekter','footer')}">Insekter</a></li><li><a href="https://skadedyrbutikken.no/kundeservice/frakt-og-levering?utm_source=kryp.as&utm_medium=referral&utm_campaign=footer">Frakt og levering</a></li></ul></div>
   </div>
-  <div class="base"><p>© 2026 Skadedyrbutikken AS. Tekst og redaksjonelt innhold er vårt med mindre annet er oppgitt. Illustrasjonsbildene er KI-genererte. Artsfoto er ekte fotografier med fri lisens (CC BY eller CC BY-SA) og er kreditert under «Kilder, foto og lisenser». Kopiering av tekst eller bilder krever skriftlig tillatelse, med unntak av korte sitater med kildehenvisning.</p><a href="{base}kilder-og-lisenser.html" style="color:inherit">Kilder, foto og lisenser</a><p class="legal">Kryp.as drives av Skadedyrbutikken AS · org.nr. 896 736 302 · Rambergveien 1, 3115 Tønsberg · <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a> · <a href="{base}personvern.html">Personvern</a> · <a href="{base}tilgjengelighet.html">Tilgjengelighet</a></p></div>
+  <div class="base"><p>© 2026 Skadedyrbutikken AS. Tekst og redaksjonelt innhold er vårt med mindre annet er oppgitt. Illustrasjonsbildene er KI-genererte. Artsfoto er ekte fotografier med fri lisens (CC BY eller CC BY-SA) og er kreditert under «Kilder, foto og lisenser». Kopiering av tekst eller bilder krever skriftlig tillatelse, med unntak av korte sitater med kildehenvisning.</p><a href="{base}kilder-og-lisenser.html" style="color:inherit">Kilder, foto og lisenser</a><p class="legal">Kryp.as drives av Skadedyrbutikken AS, en del av Rentokil-konsernet · org.nr. 896 736 302 · Rambergveien 1, 3115 Tønsberg · <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a> · <a href="{base}personvern.html">Personvern</a> · <a href="{base}tilgjengelighet.html">Tilgjengelighet</a></p></div>
 </div></footer>
 <script src="{base}assets/nl.js" defer></script>
 <script src="{base}assets/search.js" defer></script>
@@ -183,7 +183,7 @@ RELATED = {
 
 ABOUT = '''<section class="band"><div class="wrap art">
 <span class="kicker">Om oss</span><h1>Om Kryp.as</h1>
-<p class="lead">Kryp.as er en norsk fagside om skadedyr i hus, hage, hytte og bedrift. Siden drives av folkene bak Skadedyrbutikken, nettbutikken for skadedyrkontroll.</p>
+<p class="lead">Kryp.as er en norsk fagside om skadedyr i hus, hage, hytte og bedrift. Siden drives av Skadedyrbutikken, nettbutikken for skadedyrkontroll, som er en del av Rentokil-konsernet.</p>
 <h2 id="hva">Hva du finner her</h2>
 <ul><li><b>Råd og løsninger:</b> artikler om konkrete problemer – hva du gjør, hvordan du forebygger og når du bør få hjelp. For eksempel – mus i veggen, veggedyr på reise, stokkmaur, vepsebol, flått og mye mer.</li>
 <li><b>Kjenn igjen:</b> skadedyrleksikonet med kjennetegn, bilder og forvekslingsarter – én side per dyr.</li>
@@ -204,18 +204,18 @@ ABOUT = '''<section class="band"><div class="wrap art">
 <h2 id="feil">Har du funnet en feil?</h2>
 <p>Skriv til <a href="mailto:post@skadedyrbutikken.no?subject=Feil%20p%C3%A5%20Kryp.as">post@skadedyrbutikken.no</a>, så retter vi det.</p>
 <h2 id="kontakt">Kontakt og utgiver</h2>
-<p>Kryp.as utgis av Skadedyrbutikken AS<br>Org.nr. 896 736 302<br>Rambergveien 1, 3115 Tønsberg<br>E-post: <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a></p>
+<p>Kryp.as utgis av Skadedyrbutikken AS, en del av Rentokil-konsernet<br>Org.nr. 896 736 302<br>Rambergveien 1, 3115 Tønsberg<br>E-post: <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a></p>
 <p class="small mute"><a href="kilder-og-lisenser.html">Kilder, foto og lisenser</a> · <a href="personvern.html">Personvern</a> · <a href="tilgjengelighet.html">Tilgjengelighet</a></p>
 </div></section>
 '''
 
-COMPANY = "Skadedyrbutikken AS, org.nr. 896 736 302, Rambergveien 1, 3115 Tønsberg"
+COMPANY = "Skadedyrbutikken AS, en del av Rentokil-konsernet, org.nr. 896 736 302, Rambergveien 1, 3115 Tønsberg"
 
 # Fagforfatterne bak artiklene. Bildene ligger i site/assets/img/<slug>.webp (192 px) og <slug>-400.webp; uten bilde vises initialene.
 # Hvem som har skrevet hver artikkel, står i scripts/articles.py (feltet "author", standard Kenneth).
 AUTHORS = {
  "kenneth-ervik": {"name": "Kenneth Ervik", "slug": "kenneth-ervik", "ini": "KE",
-          "titles": ["Autorisert skadedyrbekjemper", "Sertifisert inneklimaveileder", "Takstmann"],
+          "titles": ["Autorisert skadedyrbekjemper", "Sertifisert inneklimaveileder", "Takstmann", "Ansatt i Skadedyrbutikken"],
           "bio": "Kenneth har vært autorisert skadedyrbekjemper siden 2002 og har jobbet med skadedyr, fukt og inneklima i boliger, hytter og bedrifter i over 25 år. Han satt i ekspertgruppen for FHIs forskningsprosjekt om skjeggkre og har skrevet boka «Effektiv bekjempelse av maur».",
           "creds": ["<b>Autorisert skadedyrbekjemper</b> (Folkehelseinstituttet) siden 2002", "<b>Sertifisert inneklimaveileder</b> (Teknologisk Institutt, Kiwa) siden 2012",
                     "<b>Sertifisert takstmann</b> (Norges Eiendomsakademi) siden 2014", "Med på å starte Tønsberg Skadedyrkontroll i 2001, Skadedyrbutikken i 2011 og Nokas Skadedyrkontroll i 2015",
