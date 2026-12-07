@@ -523,6 +523,88 @@
     "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/loftsfluer/"
    },
    "checked": true
+  },
+  {
+   "id": "vand",
+   "name": "Vånd",
+   "latin": "Arvicola amphibius",
+   "group": "gnager",
+   "pest": true,
+   "features": [
+    "kropp 12–20 cm og hale 5–11 cm",
+    "kraftig og rund med butt snute",
+    "små øyne og ører som er skjult i pelsen",
+    "pels fra lys grå til mørk brun eller svart",
+    "kort, hårete hale",
+    "utganger på 5–8 cm i kanten av jordhauger"
+   ],
+   "confusable": [
+    {
+     "id": "rotte",
+     "how": "vånd forveksles ofte med brunrotte, men har kort, hårete hale og ører skjult i pelsen, og den går ikke inn i hus"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Vånd",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/vand/"
+   },
+   "checked": true
+  },
+  {
+   "id": "hoggorm",
+   "name": "Hoggorm",
+   "latin": "Vipera berus",
+   "group": "krypdyr",
+   "pest": false,
+   "features": [
+    "sjelden over 65 cm lang",
+    "svart sikksakkbånd langs ryggen",
+    "grå (oftest hanner) eller brun (oftest hunner) grunnfarge, noen er helt svarte",
+    "tykk og litt stiv kropp",
+    "loddrette, spalteformede pupiller"
+   ],
+   "confusable": [
+    {
+     "id": "buorm",
+     "how": "buorm har to gulhvite flekker i nakken og runde pupiller"
+    },
+    {
+     "id": "slettsnok",
+     "how": "slettsnok har to rader med svarte prikker på ryggen og runde pupiller"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Hoggorm",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/krypdyr-reptiler/hoggorm/"
+   },
+   "checked": true,
+   "protected": "Alle slanger er fredet i Norge. Etter naturmangfoldloven kan de bare avlives når det er nødvendig for å hindre skade på folk eller eiendom. Flytt heller slangen."
+  },
+  {
+   "id": "flaggermus",
+   "name": "Flaggermus",
+   "latin": "Chiroptera",
+   "group": "pattedyr",
+   "pest": false,
+   "features": [
+    "ser ut som en liten mus med vinger",
+    "vingene er en tynn hud mellom forbeina, bakbeina og halen",
+    "aktiv om natten",
+    "ekskrementer som ligner museskitt, men smuldrer lett",
+    "flekker, urin og lukt der store kolonier holder til"
+   ],
+   "confusable": [
+    {
+     "id": "mus",
+     "how": "flaggermusskitt ligner museskitt, men smuldrer når du trykker på det og består bare av insektrester"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Flaggermus",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/pattedyr-andre/flaggermus/"
+   },
+   "checked": true,
+   "protected": "Alle flaggermus er fredet i Norge, og flere arter står på rødlista. Å fange eller avlive dem krever tillatelse fra Statsforvalteren. Tett åpninger først i september, når ungene har flyttet ut."
   }
  ]
 }

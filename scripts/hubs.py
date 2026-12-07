@@ -78,7 +78,7 @@ HUBS = [
                 ("Hagen", ["vand-i-hagen", "brunskogsnegl", "grevling-pa-tomta"]),
                 ("Tur og uteliv", ["flatt-langs-kysten", "hoggorm"]),
                 ("Fugler og flaggermus", ["maker-pa-taket", "flaggermus-pa-loftet"])],
-     "species": ["stikkeveps", "kjempetreveps", "skogflatt", "rod-skogsmaur"],
+     "species": ["vand", "hoggorm", "flaggermus", "stikkeveps", "kjempetreveps", "skogflatt", "rod-skogsmaur"],
      "tools": []},
     {"slug": "ansvar-og-regler", "name": "Ansvar og regler",
      "h1": "Skadedyr: ansvar, regler og når du trenger hjelp",
