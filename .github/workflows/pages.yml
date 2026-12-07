@@ -17,7 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d1.outputs.page_url || steps.d2.outputs.page_url }}" }
     steps:
+      # Hele historikken (uten filinnhold) trengs for riktig lastmod i sitemap.xml (se git_dates i scripts/seo.py).
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: "blob:none" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q pillow rjsmin
