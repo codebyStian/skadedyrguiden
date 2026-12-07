@@ -20,7 +20,9 @@ ONLY = set(sys.argv[1:])
 STOP = set("og i på av til for med som er det den en et å at om har kan ikke du de vi fra eller men så når hva hvor seg sin der også mer bare".split())
 SYN = {"mus": "mus musefelle gnagere", "rotte": "rotte rottefelle rotter gnagere", "skogmus": "mus gnagere", "veggedyr": "veggedyr", "svaletege": "veggedyr tege",
        "skjeggkre": "skjeggkre sølvkre", "solvkre": "sølvkre skjeggkre", "veps": "veps vepsebol", "kjempetreveps": "treveps", "stokkmaur": "maur stokkmaur",
-       "skogsmaur": "maur", "jordmaur": "maur", "melmoll": "møll matmøll melmøll", "kakerlakk": "kakerlakk", "flatt": "flått"}
+       "skogsmaur": "maur", "jordmaur": "maur", "melmoll": "møll matmøll melmøll", "kakerlakk": "kakerlakk", "flatt": "flått",
+       "husbukk": "husbukk treskadedyr", "borebille": "borebille treskadedyr", "klesmoll": "møll klesmøll", "brunpelsbille": "pelsbille møll",
+       "loftsflue": "fluer flue"}
 
 
 def toks(s):  # enkel stemming: de første 6 bokstavene (grevling/grevlinger, sølvkre/sølvkreet)

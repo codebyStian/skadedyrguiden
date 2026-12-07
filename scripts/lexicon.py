@@ -198,6 +198,10 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
                  f'<div><a href="{slugs[c["id"]]}.html" style="display:block">{thumb(c["id"], (imgs or {}).get(c["id"]), byid[c["id"]]["name"])}</a><b><a href="{slugs[c["id"]]}.html">{E(byid[c["id"]]["name"])}</a></b><em>{E(byid[c["id"]]["latin"])}</em><p>{E(cap(c["how"]))}.</p></div></div>'
                  for c in s["confusable"] if c["id"] in byid]
     vs = stage_block(STAGE_PAIRS[s["id"]], byid) if has_stage(STAGE_PAIRS.get(s["id"], [])) else (cmp or "".join(vs_cards))
+    # Forvekslingsarter som ikke har egen side i leksikonet: kort tekst fra kildesiden.
+    other = [c for c in s["confusable"] if c["id"] not in byid and c.get("how")]
+    if other:
+        vs += '<ul class="feat">' + "".join(f"<li><i>?</i><span>{E(cap(c['how']))}.</span></li>" for c in other) + "</ul>"
     relh = "".join(f'<a href="../artikler/{r}.html"><div class="ph" data-label="Artikkel">' +
                    (f'<img src="../assets/img/{artimg[r]}.webp" alt="" loading="lazy" onerror="this.parentNode.dataset.ph=1;this.remove()">' if artimg.get(r) else "") +
                    f'</div><b>{E(titles[r])}</b></a>' for r in rel)

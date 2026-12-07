@@ -385,6 +385,144 @@
     "url": "https://fhi.no/sk/skadedyrhandboka/edderkoppdyr/skogflatt"
    },
    "checked": true
+  },
+  {
+   "id": "husbukk",
+   "name": "Husbukk",
+   "latin": "Hylotrupes bajulus",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "voksne biller 8–20 mm lange",
+    "svart eller svartbrun med lange antenner",
+    "lange hår på brystskjoldet med to blanke, hårløse flekker",
+    "ovale fluktehull på 5–8 mm i treverket",
+    "fint, lyst gult boremel",
+    "hvite larver opptil 25 mm, bredest ved hodet"
+   ],
+   "confusable": [
+    {
+     "id": "blabukk",
+     "how": "blåbukk angriper bare ved med bark og har tofarget boremel"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Husbukk",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/husbukk/"
+   },
+   "checked": true
+  },
+  {
+   "id": "borebille",
+   "name": "Stripet borebille",
+   "latin": "Anobium punctatum",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "voksne biller 2,5–4 mm lange og brune",
+    "mange langsgående striper på dekkvingene",
+    "hodet er skjult under brystskjoldet",
+    "runde fluktehull på 1–2 mm i treverket",
+    "hvite, krumme larver opptil 5–6 mm"
+   ],
+   "confusable": [
+    {
+     "id": "rateborebille",
+     "how": "råteborebille er større (5–6 mm), mørkere og lager fluktehull på 2–3 mm"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Stripet borebille",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/stripet-borebille/"
+   },
+   "checked": true
+  },
+  {
+   "id": "klesmoll",
+   "name": "Klesmøll",
+   "latin": "Tineola bisselliella",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "5–8 mm lang med vingespenn på 9–16 mm",
+    "ensfargede, gylne til lyst gulbrune forvinger",
+    "rødgule hår på hodet",
+    "vingene ligger taklagt over kroppen i hvile",
+    "hvite larver med lysebrunt hode, opptil 10 mm",
+    "uregelmessige hull, silkespinn og små runde ekskrementer i ull"
+   ],
+   "confusable": [
+    {
+     "id": "pelsmoll",
+     "how": "pelsmøll-larven bærer med seg et hylster og lager sjelden silketråder"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Klesmøll",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/moll-og-sommerfugler/klesmoll/"
+   },
+   "checked": true
+  },
+  {
+   "id": "brunpelsbille",
+   "name": "Brun pelsbille",
+   "latin": "Attagenus smirnovi",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "rund bille på 2,5–4 mm",
+    "svart forkropp og brun bakkropp",
+    "korte antenner med en kølle på tre ledd",
+    "brune, gulrotformede larver med gylne hår og lang haledusk, opptil 8 mm",
+    "små hull med frynsete kanter i ull og skinn"
+   ],
+   "confusable": [
+    {
+     "id": "pelsbille",
+     "how": "pelsbille er svart med hvite flekker, og larvene skilles bare i sterk forstørrelse"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Brun pelsbille",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/brun-pelsbille/"
+   },
+   "checked": true,
+   "sources": [
+    {
+     "title": "FHI Skadedyrhåndboka: Brun pelsbille",
+     "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/brun-pelsbille/"
+    },
+    {
+     "title": "FHI Skadedyrhåndboka: Pelsbille",
+     "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/pelsbille/"
+    }
+   ]
+  },
+  {
+   "id": "loftsflue",
+   "name": "Loftsflue",
+   "latin": "Pollenia spp.",
+   "group": "insekt",
+   "pest": false,
+   "features": [
+    "4,5–11 mm lang",
+    "mørk, grålig kropp",
+    "tett med gylne, krøllete hår på brystet",
+    "bakkroppen skifter mellom mørke og lyse felter etter lyset",
+    "vingene holdes tettere sammen i hvile enn hos andre spyfluer",
+    "samles i store mengder på kalde loft og i vinduer høst og vår"
+   ],
+   "confusable": [
+    {
+     "id": "husflue",
+     "how": "loftsfluen forveksles ofte med husflue, men har gylne, krøllete hår på brystet"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Loftsfluer",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/loftsfluer/"
+   },
+   "checked": true
   }
  ]
 }
