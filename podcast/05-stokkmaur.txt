@@ -1,7 +1,6 @@
 # Kryp & kunnskap, episode 5. Format: Navn: replikk
 # title: Stokkmaur eller sukkermaur? Mauren som bor i veggen
 # desc: Marte og Jonas om hvordan du skiller stokkmaur fra skogsmaur og sukkermaur, tegnene på reir i huset, og hva du gjør.
-# date: 2026-11-24
 # article: stokkmaur-eller-skogsmaur
 Marte: Hei, og velkommen til Kryp og kunnskap. Jeg heter Marte.
 Jonas: Og jeg er Jonas. I dag skal vi snakke om maur. Og om hvorfor ikke alle maur er like.

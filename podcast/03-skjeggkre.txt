@@ -1,7 +1,6 @@
 # Kryp & kunnskap, episode 3. Format: Navn: replikk
 # title: Skjeggkre: hvorfor nye boliger får dem
 # desc: Marte og Jonas om forskjellen på skjeggkre og sølvkre, hvorfor tørking ikke er nok, og hvorfor tålmodighet er nøkkelen.
-# date: 2026-11-23
 # article: fukt-solvkre-skjeggkre
 Marte: Hei, og velkommen til Kryp og kunnskap, podkasten fra Kryp punktum a-s. Jeg heter Marte.
 Jonas: Og jeg er Jonas. I dag tar vi insektet som får folk til å skrike når de slår på lyset på badet midt på natta.

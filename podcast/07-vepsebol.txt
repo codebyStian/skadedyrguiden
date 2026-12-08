@@ -1,7 +1,6 @@
 # Kryp & kunnskap, episode 7. Format: Navn: replikk
 # title: Vepsebol: lite i mai, stort i august
 # desc: Marte og Jonas om vepsenes år, hvorfor det lønner seg å oppdage bolet tidlig, hvordan du fjerner det trygt, og når du lar det være.
-# date: 2026-11-24
 # article: vepsebol
 Marte: Hei, og velkommen til Kryp og kunnskap. Jeg heter Marte.
 Jonas: Og jeg er Jonas. I dag skal vi snakke om veps. Og om hvorfor timing er alt.

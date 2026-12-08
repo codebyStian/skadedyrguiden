@@ -20,7 +20,6 @@ def head(title, desc, base):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{base}assets/site.css">
-<link rel="alternate" type="application/rss+xml" title="Kryp &amp; kunnskap (podkast)" href="{base}podkast.xml">
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innholdet</a>
@@ -312,14 +311,14 @@ def authors_section():
 
 PRIVACY = '''<section class="band"><div class="wrap art">
 <span class="kicker">Personvern</span><h1>Personvernerklæring</h1>
-<p class="lead">Kryp.as samler inn så lite som mulig. {LEAD} Her står det hva som skjer når du bruker sidene og verktøyene.</p>
-<p class="small mute">Sist oppdatert {PRIV_DATE}</p>
+<p class="lead">Kryp.as samler inn så lite som mulig. Vi har ingen analyseverktøy, ingen annonser og ingen sporing, og vi setter ingen informasjonskapsler (cookies). Her står det hva som skjer når du bruker sidene og verktøyene.</p>
+<p class="small mute">Sist oppdatert 28. november 2026</p>
 <h2 id="ansvarlig">Hvem er ansvarlig?</h2>
 <p>Behandlingsansvarlig er {COMPANY}. Spørsmål om personvern sender du til <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a>.</p>
 <h2 id="lese">Når du leser sidene</h2>
 <p>Kryp.as ligger på GitHub Pages (GitHub Inc., USA). Som alle nettjenester mottar GitHub IP-adressen din for å kunne sende deg siden, og kan lagre den i logger for drift og sikkerhet. Vi har ikke tilgang til disse loggene og bruker dem ikke. GitHub opplyser at overføringer til USA skjer etter EU–US Data Privacy Framework. Se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubs personvernerklæring</a>.</p>
-<p>Skrifter, bilder, lyd og skript hentes fra kryp.as selv. Siden henter ikke noe fra Google eller andre tredjeparter når du leser.{STATS_NOTE}</p>
-{STATS}<h2 id="nettleseren">Det som lagres i nettleseren din</h2>
+<p>Skrifter, bilder, lyd og skript hentes fra kryp.as selv. Siden henter ikke noe fra Google eller andre tredjeparter når du leser.</p>
+<h2 id="nettleseren">Det som lagres i nettleseren din</h2>
 <p>Vi bruker ikke informasjonskapsler. Noen verktøy lagrer et valg i nettleserens lokale lagring (localStorage), men bare når du selv gjør valget. Det sendes ikke til oss.</p>
 <ul><li><b>sg-loc</b> og <b>sg-hero</b>: stedet du har valgt med «Vis det som gjelder der jeg bor», og bildet som hører til. Slettes med knappen «Glem» ved siden av stedet.</li>
 <li><b>sg-fx</b>: at du har stoppet animasjonen øverst på forsiden.</li></ul>
@@ -340,16 +339,6 @@ PRIVACY = '''<section class="band"><div class="wrap art">
 </div></section>
 '''.replace("{COMPANY}", COMPANY)
 
-# Besøksstatistikk (GoatCounter) er bare på når repo-variabelen GOATCOUNTER er satt (se perf.py), og personvernteksten følger det.
-import os as _os
-_GC = _os.environ.get("GOATCOUNTER", "").strip()
-PRIVACY = PRIVACY.replace("{LEAD}", "Vi har ingen annonser og ingen sporing på tvers av nettsteder, og vi setter ingen informasjonskapsler (cookies). Vi teller besøk anonymt for å se hvilke sider som er nyttige." if _GC else "Vi har ingen analyseverktøy, ingen annonser og ingen sporing, og vi setter ingen informasjonskapsler (cookies).")
-PRIVACY = PRIVACY.replace("{PRIV_DATE}", "8. desember 2026" if _GC else "28. november 2026")
-PRIVACY = PRIVACY.replace("{STATS_NOTE}", " Unntaket er den anonyme besøkstellingen nedenfor." if _GC else "")
-PRIVACY = PRIVACY.replace("{STATS}", ("""<h2 id="statistikk">Anonym besøksstatistikk</h2>
-<p>Vi teller besøk med GoatCounter, som drives av Martin Tournoij i Irland og lagrer data hos Hetzner i Finland og Tyskland. Når du åpner en side, sendes adressen til siden, hvilken side du kom fra, nettleser, operativsystem, skjermbredde, språk og land til GoatCounter. Vi teller også når du trykker på en lenke til Skadedyrbutikken, slik at vi ser hvilke råd og produkttips som er nyttige.</p>
-<p>GoatCounter setter ingen informasjonskapsler og lagrer ikke IP-adressen din. IP-adressen brukes bare til å finne landet og til å kjenne igjen gjentatte besøk i inntil åtte timer, og det skjer i minnet uten å lagres. Vi ser bare samlede tall og kan ikke se hvem du er. Grunnlaget er vår berettigede interesse i å forbedre sidene (personvernforordningen artikkel 6 nr. 1 bokstav f). Se <a href="https://www.goatcounter.com/privacy" rel="noopener">GoatCounters personvernerklæring</a>.</p>
-""") if _GC else "")
 
 
 A11Y = '''<section class="band"><div class="wrap art">
@@ -380,7 +369,6 @@ PODCAST_T = '''<section class="band dark"><div class="wrap ahero">
 </div></section>
 <section class="band"><div class="wrap" style="max-width:900px">
 {PLAYER}
-<p class="small" style="margin-top:18px"><a href="podkast.xml">Abonner med RSS</a> · Lim inn <code>https://kryp.as/podkast.xml</code> i podkastappen din.</p>
 <h2 style="margin-top:64px">Alle episoder</h2>
 {EPISODES}
 <p class="small mute" style="margin-top:18px">Stemmene er laget med kunstig intelligens (Gemini). Manus er skrevet fra fagartiklene.</p>
@@ -392,9 +380,9 @@ def episodes():
     eps = []
     for f in sorted((pathlib.Path(__file__).resolve().parent.parent / "podcast").glob("*.txt")):
         lines = f.read_text().splitlines()
-        meta = {l[2:].split(":", 1)[0].strip(): l.split(":", 1)[1].strip() for l in lines if l.startswith("# ") and ":" in l and l[2:].split(":", 1)[0].strip() in ("title", "desc", "article", "date")}
+        meta = {l[2:].split(":", 1)[0].strip(): l.split(":", 1)[1].strip() for l in lines if l.startswith("# ") and ":" in l and l[2:].split(":", 1)[0].strip() in ("title", "desc", "article")}
         rows = [l.split(":", 1) for l in lines if l.strip() and not l.startswith("#")]
-        eps.append({"n": int(f.stem[:2]), "slug": f.stem, "title": meta.get("title", f.stem), "desc": meta.get("desc", ""), "date": meta.get("date", ""),
+        eps.append({"n": int(f.stem[:2]), "slug": f.stem, "title": meta.get("title", f.stem), "desc": meta.get("desc", ""),
                     "articles": [x.strip() for x in meta.get("article", "").split(",") if x.strip()],
                     "audio": (ROOT / "assets/podcast" / (f.stem + ".mp3")).exists(),
                     "tr": "".join(f'<p><b>{html.escape(n)}</b> {html.escape(t.strip())}</p>' for n, t in rows)})
@@ -551,9 +539,8 @@ if __name__ == "__main__":
     (ROOT / "404.html").write_text(head("Fant ikke siden – Kryp.as", "Siden finnes ikke. Søk i Kryp.as eller start med de mest leste artiklene om skadedyr.", "/")
         + NOT_FOUND.replace("{POPULAR}", "".join(f'<li><a href="/artikler/{s}.html">{H.escape(_T[s])}</a></li>' for s in POPULAR_404 if s in _T)) + foot("/"), encoding="utf-8")
     (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
-    (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
+    (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")
     (ROOT / "data" / "episodes.json").write_text(json.dumps([{"n": e["n"], "title": e["title"], "articles": e["articles"]} for e in reversed(episodes()) if e["audio"]], ensure_ascii=False, indent=1), encoding="utf-8")
-    import podcast_feed; podcast_feed.build(episodes(), {a["slug"]: a["title"] for a in _ALL})
     (ROOT / "podkast.html").write_text(head("Podkast om skadedyr: Kryp & kunnskap – Kryp.as", "Podkast om skadedyr i hus, hage og hytte. Marte og Jonas tar ett skadedyr per episode, med råd fra fagartiklene på Kryp.as.", "") + PODCAST_T.replace("{PLAYER}", player()).replace("{EPISODES}", episode_list()) + foot(""), encoding="utf-8")
     print("ok")
