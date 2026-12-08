@@ -384,7 +384,7 @@ def js_version(name, mini):
 
 # ---------- lenker til butikken ----------
 # Hver lenke til skadedyrbutikken.no får utm_content som sier hvor på siden den står (meny, bunn, produktkort med
-# produktnavn, knapp eller tekst), så butikkens statistikk viser hvilke plasseringer som gir salg.
+# produktnavn, knapp eller tekst), så butikkens statistikk viser hvilke plasseringer som gir salg, og rel="sponsored".
 SHOP_A = re.compile(r'<a\b[^>]*href="https://(?:www\.)?skadedyrbutikken\.no[^"]*"[^>]*>')
 
 
@@ -403,6 +403,13 @@ def shop_links(h):
         if "utm_content=" not in href:
             sep = "&amp;" if "&amp;" in href else ("&" if "?" in href else "?")
             tag = tag.replace(f'href="{href}"', f'href="{href}{sep}utm_content={where}"', 1)
+        # Alle lenker til butikken merkes som reklame (rel="sponsored"), også i meny, bunn og på knapper:
+        # kryp.as og butikken eies av samme selskap, og Google skal ikke tolke lenkene som forsøk på å påvirke rangeringen.
+        rel = re.search(r'rel="([^"]*)"', tag)
+        vals = rel.group(1).split() if rel else []
+        for v in ("sponsored", "noopener"):
+            if v not in vals: vals.append(v)
+        tag = tag.replace(rel.group(0), f'rel="{" ".join(vals)}"', 1) if rel else tag[:-1] + f' rel="{" ".join(vals)}">'
         return tag
     return SHOP_A.sub(one, h)
 
