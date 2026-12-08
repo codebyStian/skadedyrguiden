@@ -4,7 +4,7 @@ import html as H
 E = H.escape
 MN = ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"]
 MNL = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"]
-GROUP = {"gnager": "Gnager", "insekt": "Insekt", "midd": "Midd", "krypdyr": "Krypdyr", "pattedyr": "Pattedyr"}
+GROUP = {"gnager": "Gnager", "insekt": "Insekt", "midd": "Midd", "krypdyr": "Krypdyr", "pattedyr": "Pattedyr", "smadyr": "Smådyr", "edderkopp": "Edderkoppdyr"}
 FHI = {"skjeggkre": "Skjeggkre", "veggedyr": "Veggedyr", "veps": "Stikkeveps", "stokkmaur": "Stokkmaur", "jordmaur": "Svart jordmaur", "kakerlakk": "Tysk kakerlakk"}
 
 CSS = """<style>
@@ -15,7 +15,7 @@ CSS = """<style>
 .sx .ph{aspect-ratio:4/3;border-radius:22px;overflow:hidden}.sx .ph img{width:100%;height:100%;object-fit:cover}.sx .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .sx .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:-46px 0 0;position:relative;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
-.tiles.n3{grid-template-columns:repeat(3,1fr)}.tile{background:#fff;padding:22px 24px}.tile small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}.tile b{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1}.tile span{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+.tiles.n3{grid-template-columns:repeat(3,1fr)}.tiles.n2{grid-template-columns:repeat(2,1fr)}.tile{background:#fff;padding:22px 24px}.tile small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}.tile b{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1}.tile span{display:block;font-size:13px;color:var(--mute);margin-top:8px}
 .lxb{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;padding:64px 0 80px}.lxb h2{font-size:clamp(28px,3vw,40px);margin:0 0 18px}.lxb section+section{margin-top:60px}
 .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0;margin:0}.feat li{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0}
 .feat li i{flex:none;width:30px;height:30px;border-radius:50%;background:#f2c230;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#13201c}
@@ -183,7 +183,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
         if yr.get(prev):
             ch = round((yr[last] - yr[prev]) / yr[prev] * 100)
             tiles.append(("Endring på fem år", f"{'+' if ch > 0 else '−' if ch < 0 else ''}{abs(ch)} %", f"fra {yr[prev]} i {prev}"))
-    tiles += [("Kjennetegn", str(len(s["features"])), "å se etter"), ("Forveksles med", str(len(s["confusable"])), "art" if len(s["confusable"]) == 1 else "arter"),
+    tiles += [("Kjennetegn", str(len(s["features"])), "å se etter"), *([("Forveksles med", str(len(s["confusable"])), "art" if len(s["confusable"]) == 1 else "arter")] if s["confusable"] else []),
               ("Gruppe", GROUP.get(s["group"], cap(s["group"])), "i leksikonet")]
     tiles_h = f'<div class="tiles n{min(4, len(tiles))}">' + "".join(f"<div class='tile'><small>{a}</small><b>{b}</b><span>{c}</span></div>" for a, b, c in tiles[:4]) + "</div>"
     feats = "".join(f"<li><i>{i + 1}</i><span>{E(cap(f))}</span></li>" for i, f in enumerate(s["features"]))
@@ -238,12 +238,12 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
     elif infoh:
         infoh = infoh.replace("</section>", src + "</section>")
     pest_card = (f'<div class="card sf"><h3>Utstyr mot {E(s["name"].lower())}</h3><p>Feller, åter og forebygging hos Skadedyrbutikken.</p><a class="btn arrow" href="{shop}">Se utvalget </a></div>'
-                 if s["pest"] else f'<div class="card sf"><h3>Fredet art</h3><p>{E(s["protected"])}</p></div>' if s.get("protected")
+                 if s["pest"] else f'<div class="card sf"><h3>{E(s.get("protected_label", "Fredet art"))}</h3><p>{E(s["protected"])}</p></div>' if s.get("protected")
                  else '<div class="card sf"><h3>Ikke et skadedyr</h3><p>Denne arten gjør normalt ingen skade og trenger ikke bekjempes.</p></div>')
     return f'''{CSS}{CMP_CSS}<section class="sx"><div class="wrap"><div>
 <p class="crumb"><a href="index.html">Kjenn igjen</a> / {E(GROUP.get(s["group"], ""))}</p>
 <h1>{E(s["name"])}</h1><p class="lat">{E(s["latin"])}</p>
-<div class="badges"><span class="badge {"y" if s["pest"] else ""}">{"Skadedyr" if s["pest"] else "Fredet" if s.get("protected") else "Ikke et skadedyr"}</span><span class="badge">{E(GROUP.get(s["group"], ""))}</span>{'<span class="badge ok">✓ Kontrollert mot FHI</span>' if s.get("checked") else ""}</div>
+<div class="badges"><span class="badge {"y" if s["pest"] else ""}">{"Skadedyr" if s["pest"] else s.get("protected_label", "Fredet") if s.get("protected") else "Ikke et skadedyr"}</span><span class="badge">{E(GROUP.get(s["group"], ""))}</span>{'<span class="badge ok">✓ Kontrollert mot FHI</span>' if s.get("checked") else ""}</div>
 <div class="ctas">{f'<a class="btn y arrow" href="../artikler/{rel[0]}.html">Hva gjør jeg nå? </a><a class="btn ghost arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>' if rel else '<a class="btn y arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>'}</div>{f'<p class="small" style="margin:14px 0 0"><a href="{shop}" style="color:inherit;font-weight:600">Se utstyret i butikken →</a></p>' if s["pest"] else ""}</div>
 <figure style="margin:0"><div class="ph" data-label="{E(s["name"])}">{image}</div>{credit(s["id"]).replace('class="cred"', 'class="cred dk"')}</figure></div></section>
 <div class="wrap lxw">{tiles_h}<div class="lxb"><div>

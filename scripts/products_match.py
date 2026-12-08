@@ -22,7 +22,8 @@ SYN = {"mus": "mus musefelle gnagere", "rotte": "rotte rottefelle rotter gnagere
        "skjeggkre": "skjeggkre sølvkre", "solvkre": "sølvkre skjeggkre", "veps": "veps vepsebol", "kjempetreveps": "treveps", "stokkmaur": "maur stokkmaur",
        "skogsmaur": "maur", "jordmaur": "maur", "melmoll": "møll matmøll melmøll", "kakerlakk": "kakerlakk", "flatt": "flått",
        "husbukk": "husbukk treskadedyr", "borebille": "borebille treskadedyr", "klesmoll": "møll klesmøll", "brunpelsbille": "pelsbille møll",
-       "loftsflue": "fluer flue", "vand": "vånd gnagere", "hoggorm": "slange", "flaggermus": "flaggermus"}
+       "loftsflue": "fluer flue", "vand": "vånd gnagere", "hoggorm": "slange", "flaggermus": "flaggermus",
+       "rodmus": "mus musefelle gnagere", "grevling": "grevling", "skrukketroll": "skrukketroll", "tusenbein": "tusenbein", "humle": "humle", "husedderkopp": "edderkopp"}
 
 
 def toks(s):  # enkel stemming: de første 6 bokstavene (grevling/grevlinger, sølvkre/sølvkreet)

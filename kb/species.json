@@ -605,6 +605,153 @@
    },
    "checked": true,
    "protected": "Alle flaggermus er fredet i Norge, og flere arter står på rødlista. Å fange eller avlive dem krever tillatelse fra Statsforvalteren. Tett åpninger først i september, når ungene har flyttet ut."
+  },
+  {
+   "id": "rodmus",
+   "name": "Rødmus",
+   "latin": "Myodes rutilus",
+   "group": "gnager",
+   "pest": true,
+   "features": [
+    "kropp 8–12 cm og hale 2–4 cm",
+    "rødbrun rygg, gulbrune sider og gråhvit buk",
+    "kort hale med tett pels",
+    "små ører og øyne og butt snute",
+    "sylinderformede ekskrementer på 6–7 mm med runde ender",
+    "finnes bare i Nord-Norge, ned til Salten"
+   ],
+   "confusable": [
+    {
+     "id": "klatremus",
+     "how": "klatremus ligner mye, men har lengre, tofarget hale, og de to artene lever sjelden på samme sted"
+    },
+    {
+     "id": "flaggermus",
+     "how": "flaggermusskitt smuldrer lett og består av insektrester"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Rødmus",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/rodmus/"
+   },
+   "checked": true
+  },
+  {
+   "id": "grevling",
+   "name": "Grevling",
+   "latin": "Meles meles",
+   "group": "pattedyr",
+   "pest": false,
+   "protected": "Grevling kan bare felles når det trengs for å hindre betydelig økonomisk skade, og først når andre tiltak er prøvd. Hull i plenen, bedet eller komposten er ikke nok. Felling skal meldes til kommunen.",
+   "protected_label": "Strenge regler",
+   "features": [
+    "kropp 67–90 cm og hale 11–20 cm",
+    "svart og hvitt hode",
+    "grå, raggete pels på ryggen og sidene, svart buk",
+    "korte bein med lange, kraftige klør",
+    "fotspor minst like brede som lange, med klomerker i en bue",
+    "hiinnganger med en stor jordhaug foran"
+   ],
+   "confusable": [],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Grevling",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/pattedyr-andre/grevling/"
+   },
+   "checked": true
+  },
+  {
+   "id": "skrukketroll",
+   "name": "Skrukketroll",
+   "latin": "Oniscidea",
+   "group": "smadyr",
+   "pest": false,
+   "features": [
+    "vanligvis 1–2 cm lange",
+    "flate og ovale",
+    "sju par bein og to antenner",
+    "holder til i fuktige kjellere, ofte bak ved og planker",
+    "aktive om natten"
+   ],
+   "confusable": [],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Skrukketroll",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/skrukketroll/"
+   },
+   "checked": true
+  },
+  {
+   "id": "tusenbein",
+   "name": "Tusenbein",
+   "latin": "Diplopoda",
+   "group": "smadyr",
+   "pest": false,
+   "features": [
+    "de fleste er 10–40 mm lange",
+    "lang, sylinderformet kropp med mange ledd",
+    "to par bein på hvert ledd fra den femte kroppsringen",
+    "hardt, mørkt og ensfarget skall hos de vanligste artene",
+    "kan komme i store mengder på grunnmuren om høsten"
+   ],
+   "confusable": [
+    {
+     "id": "skolopender",
+     "how": "skolopendre har bare ett beinpar per kroppsledd, tusenbein har to"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Tusenbein",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/tusenbein/"
+   },
+   "checked": true
+  },
+  {
+   "id": "humle",
+   "name": "Humler",
+   "latin": "Bombus spp.",
+   "group": "insekt",
+   "pest": false,
+   "features": [
+    "kraftig, tykk og tett behåret kropp",
+    "oftest hvite, gule eller røde bånd på brystet og bakkroppen",
+    "35 arter i Norge, blant annet hagehumle, steinhumle og jordhumle",
+    "bolet lever bare ett år og dør ut om høsten",
+    "stikker bare når de blir truet eller klemt"
+   ],
+   "confusable": [],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Humler",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/veps-og-bier/humler/"
+   },
+   "checked": true
+  },
+  {
+   "id": "husedderkopp",
+   "name": "Stor husedderkopp",
+   "latin": "Eratigena atrica",
+   "group": "edderkopp",
+   "pest": false,
+   "features": [
+    "kropp 10–18 mm, beinspenn opptil 8–10 cm",
+    "matt brun med lyse og nesten svarte flekker på sidene av bakkroppen",
+    "svært lange bein, særlig hos hannen",
+    "løper raskt, omtrent en halv meter i sekundet",
+    "hannene vandrer inn i hus fra august til oktober"
+   ],
+   "confusable": [
+    {
+     "id": "liten-husedderkopp",
+     "how": "liten husedderkopp er mindre (6–10 mm) og skilles sikkert bare med lupe"
+    },
+    {
+     "id": "kjelleredderkopp",
+     "how": "kjelleredderkopp er like stor, men mørk sjokoladebrun og blank"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Stor husedderkopp",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/edderkoppdyr/stor-husedderkopp/"
+   },
+   "checked": true
   }
  ]
 }

@@ -18,13 +18,16 @@ REL = {"mus": ["mus-om-hosten", "mus-i-veggen", "musebaesj", "rengjoring-etter-m
        "veps": ["vepsebol", "humler-og-bier-i-veggen"], "kjempetreveps": ["vepsebol"], "stokkmaur": ["stokkmaur-eller-skogsmaur"],
        "skogsmaur": ["stokkmaur-eller-skogsmaur"], "jordmaur": ["stokkmaur-eller-skogsmaur"], "melmoll": ["melmoll-i-kjokkenskapet"], "kakerlakk": ["kakerlakk"], "flatt": ["flatt-langs-kysten"],
        "husbukk": ["husbukk"], "borebille": ["stripet-borebille"], "klesmoll": ["klesmoll-og-pelsbille"], "brunpelsbille": ["klesmoll-og-pelsbille"],
-       "loftsflue": ["fluer-om-hosten"], "vand": ["vand-i-hagen"], "hoggorm": ["hoggorm"], "flaggermus": ["flaggermus-pa-loftet"]}
+       "loftsflue": ["fluer-om-hosten"], "vand": ["vand-i-hagen"], "hoggorm": ["hoggorm"], "flaggermus": ["flaggermus-pa-loftet"],
+       "rodmus": ["fjellhytta"], "grevling": ["grevling-pa-tomta"], "skrukketroll": ["tusenbein-og-skrukketroll"], "tusenbein": ["tusenbein-og-skrukketroll"],
+       "humle": ["humler-og-bier-i-veggen"], "husedderkopp": ["edderkopper-i-huset"]}
 CAT = {"gnager": "gnagere", "insekt": "insekter", "midd": "hus-og-hage"}
 SLUG = {"mus": "husmus", "skogmus": "skogmus", "rotte": "brunrotte", "veggedyr": "veggedyr", "svaletege": "svaletege", "skjeggkre": "skjeggkre",
         "solvkre": "solvkre", "veps": "stikkeveps", "kjempetreveps": "kjempetreveps", "stokkmaur": "stokkmaur", "skogsmaur": "rod-skogsmaur",
         "jordmaur": "svart-jordmaur", "melmoll": "melmoll", "kakerlakk": "tysk-kakerlakk", "flatt": "skogflatt",
         "husbukk": "husbukk", "borebille": "stripet-borebille", "klesmoll": "klesmoll", "brunpelsbille": "brun-pelsbille", "loftsflue": "loftsflue",
-        "vand": "vand", "hoggorm": "hoggorm", "flaggermus": "flaggermus"}
+        "vand": "vand", "hoggorm": "hoggorm", "flaggermus": "flaggermus",
+        "rodmus": "rodmus", "grevling": "grevling", "skrukketroll": "skrukketroll", "tusenbein": "tusenbein", "humle": "humler", "husedderkopp": "stor-husedderkopp"}
 IMG = {"mus": "mus", "rotte": "rotte", "veggedyr": "veggedyr", "skjeggkre": "skjeggkre", "solvkre": "skjeggkre", "veps": "veps", "stokkmaur": "maur",
        "jordmaur": "maur", "melmoll": "melmoll", "skogmus": "region-midt", "flatt": "region-sor"}
 
@@ -85,13 +88,14 @@ summary{{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:f
         pic = (f'<div class="lxi"><img src="../assets/img/foto-{s["id"]}.webp" alt="{H.escape(s["name"])} ({H.escape(s["latin"])})" {load} onerror="this.remove()"></div>'
                f'<small class="lxc">Foto: {H.escape(lexicon.who(ph))} · {H.escape(ph.get("license", ""))}</small>') if ph else '<div class="lxi"></div>'
         kj = " · ".join(s["features"][:2])
-        cards.append((s["id"], f'<a class="lx" href="{slug}.html">{pic}<div class="lxt"><b>{H.escape(s["name"])}</b><em>{H.escape(s["latin"])}</em><span class="lxk">{H.escape(kj[:1].upper() + kj[1:])}</span><span>{"Skadedyr" if s["pest"] else "Fredet" if s.get("protected") else "Ufarlig"}</span></div></a>'))
-    LXG = [("gnagere", "Mus, rotter og vånd", ["mus", "skogmus", "rotte", "vand"]), ("teger", "Veggedyr og svaletege", ["veggedyr", "svaletege"]),
-           ("kre", "Skjeggkre og sølvkre", ["skjeggkre", "solvkre"]), ("veps", "Veps", ["veps", "kjempetreveps"]),
+        cards.append((s["id"], f'<a class="lx" href="{slug}.html">{pic}<div class="lxt"><b>{H.escape(s["name"])}</b><em>{H.escape(s["latin"])}</em><span class="lxk">{H.escape(kj[:1].upper() + kj[1:])}</span><span>{"Skadedyr" if s["pest"] else s.get("protected_label", "Fredet") if s.get("protected") else "Ufarlig"}</span></div></a>'))
+    LXG = [("gnagere", "Mus, rotter og vånd", ["mus", "skogmus", "rodmus", "rotte", "vand"]), ("teger", "Veggedyr og svaletege", ["veggedyr", "svaletege"]),
+           ("kre", "Skjeggkre og sølvkre", ["skjeggkre", "solvkre"]), ("veps", "Veps og humler", ["veps", "kjempetreveps", "humle"]),
            ("maur", "Maur", ["stokkmaur", "skogsmaur", "jordmaur"]), ("kjokken", "I kjøkkenet og matskapet", ["melmoll", "kakerlakk"]),
            ("tekstil", "I klær og tekstiler", ["klesmoll", "brunpelsbille"]), ("tre", "I treverket", ["husbukk", "borebille"]),
            ("fluer", "Fluer", ["loftsflue"]), ("flatt", "Flått", ["flatt"]),
-           ("ute", "Hoggorm og flaggermus", ["hoggorm", "flaggermus"])]
+           ("smadyr", "Edderkopper, tusenbein og skrukketroll", ["husedderkopp", "tusenbein", "skrukketroll"]),
+           ("ute", "Grevling, hoggorm og flaggermus", ["grevling", "hoggorm", "flaggermus"])]
     used = {i for *_, ids in LXG for i in ids}
     groups = [(g, n, ids) for g, n, ids in LXG if any(i for i, _ in cards if i in ids)] + ([("andre", "Andre", [i for i, _ in cards if i not in used])] if any(i not in used for i, _ in cards) else [])
     idx = f'''<style>.lxs{{scroll-margin-top:90px;margin-top:44px}}.lxs h2{{font-size:clamp(28px,3vw,38px);margin:0}}.lxs .lxg{{margin-top:16px}}.lxk{{font-size:14px;line-height:1.4;color:var(--mute)}}.lxj{{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}}.lxj a{{border:1px solid var(--line);border-radius:999px;padding:9px 16px;text-decoration:none;font-size:15px;font-weight:500}}.lxj a:hover{{background:var(--soft)}}.lxh{{margin-top:56px;background:var(--soft);border-radius:20px;padding:24px 28px}}.lxh h2{{font-size:clamp(26px,3vw,34px);margin:0 0 10px}}.lxh ul{{margin:0;padding-left:1.2em;display:grid;gap:6px}}.lxg{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:30px}}.lx{{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none}}.lxi{{aspect-ratio:4/3;background:var(--soft);overflow:hidden}}.lxi img{{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}}.lx:hover .lxi img{{transform:scale(1.04)}}.lxc{{font-size:11px;color:var(--mute);padding:6px 22px 0}}.lxt{{display:grid;gap:2px;padding:12px 22px 20px}}.lx:hover{{background:var(--soft)}}.lx b{{font-size:19px}}.lx em{{color:var(--mute)}}.lx span{{font-size:13px;color:var(--mute);margin-top:6px}}</style>
