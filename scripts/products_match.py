@@ -54,7 +54,7 @@ def gemini(prompt):
             return json.loads("".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]))
         except Exception as e:
             print("   ", m, str(e)[:150])
-    return {}
+    return None  # alle modellene feilet (f.eks. 402 når kostnadstaket er nådd)
 
 
 def strip(h):
@@ -82,6 +82,8 @@ pages["hytte:sjo"] = ("Sjøhytte", "Hytte ved sjøen: stenge for vinteren mot mu
 
 old = json.loads(OUT.read_text()) if OUT.exists() else {}
 recs = dict(old)
+BYURL = {p["url"]: p for p in CAT}
+FAILED = []
 for key, (title, text) in pages.items():
     if ONLY and key not in ONLY: continue
     cand = candidates(text)
@@ -92,7 +94,7 @@ for key, (title, text) in pages.items():
 SIDE: {title}
 INNHOLD: {text[:3000]}
 
-Velg 4–6 produkter fra KANDIDATENE (minst 3 hvis det finnes så mange som passer) som passer nøyaktig til problemet på siden – riktig dyr, riktig sted (inne/ute/hytte) og det siden faktisk anbefaler.
+Velg 6 produkter fra KANDIDATENE (færre bare hvis det ikke finnes 6 som passer, men helst minst 4) som passer nøyaktig til problemet på siden – riktig dyr, riktig sted (inne/ute/hytte) og det siden faktisk anbefaler.
 Regler:
 - Bare produkter som virker mot akkurat dette dyret. Aldri et produkt for et annet dyr (f.eks. ikke musefelle på en flåttside, ikke åte mot maur på en skjeggkreside).
 - Følg rådene på siden: anbefaler den mekaniske feller og tetting framfor gift, velg det.
@@ -110,6 +112,13 @@ Svar som JSON: {{"picks":[{{"id":0,"role":"","why":""}}]}}
 KANDIDATER:
 {json.dumps(listing, ensure_ascii=False)}"""
     res = gemini(prompt)
+    if res is None:
+        # Gemini svarte ikke: behold tipsene fra forrige kjøring, men fjern produkter som er borte fra katalogen eller utsolgt.
+        # (7. desember 2026 svarte Gemini 402 på alt, og da ble produkttipsene tømt på nesten alle sider.)
+        recs[key] = [dict(r, price=BYURL[r["url"]].get("price", r.get("price"))) for r in old.get(key, [])
+                     if r["url"] in BYURL and BYURL[r["url"]].get("available", True)]
+        FAILED.append(key)
+        continue
     out = res.get("picks", []) if isinstance(res, dict) else res if isinstance(res, list) else []
     chosen, used = [], set()
     for p in out:
@@ -127,3 +136,5 @@ KANDIDATER:
 
 OUT.write_text(json.dumps(recs, ensure_ascii=False, indent=1), encoding="utf-8")
 print("skrev", len(recs), "sider")
+if FAILED:
+    print(f"::warning::Gemini svarte ikke for {len(FAILED)} sider – beholdt forrige produkttips der. Sjekk kostnadstaket/fakturering for GEMINI_API_KEY.")
