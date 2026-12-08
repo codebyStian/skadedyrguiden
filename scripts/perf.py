@@ -254,6 +254,22 @@ def build_variants():
         e["a"] = avif
         e["q"] = lqip(im)
         out[name] = e
+    # Størrelsesbildene i leksikonet (assets/img/storrelse/, gjennomsiktige og opptil 1600 px): bare WebP-varianter med alfakanal.
+    # De vises i full bredde bare når noen zoomer; da bytter skriptet i lexicon.stage_block til originalen.
+    for src in sorted((IMG / "storrelse").glob("*.webp")) if (IMG / "storrelse").exists() else []:
+        name, data = "storrelse-" + src.stem, src.read_bytes()
+        sha = hashlib.sha1(data).hexdigest()[:12]
+        old = man.get(name)
+        if old and old["sha"] == sha and all((VAR / f"{name}-{w}.webp").exists() for w in old["v"]):
+            out[name] = old; continue
+        if Image is None: continue
+        im = Image.open(src); im.load(); W, Ht = im.size
+        e = {"sha": sha, "w": W, "h": Ht, "v": [], "a": False, "dir": "storrelse"}
+        for w in (240, 480, 800):
+            if w < W * 0.9:
+                im.resize((w, round(Ht * w / W)), Image.LANCZOS).save(VAR / f"{name}-{w}.webp", "WEBP", quality=Q, method=6)
+                e["v"].append(w)
+        out[name] = e
     for f in [*VAR.glob("*.webp"), *VAR.glob("*.avif")]:  # rydd bort varianter av bilder som ikke finnes lenger
         n, _, w = f.stem.rpartition("-")
         full = f.suffix == ".avif" and n in out and w.isdigit() and int(w) == out[n]["w"]
@@ -264,7 +280,8 @@ def build_variants():
 
 
 def srcset(name, e, base):
-    parts = [f"{base}assets/img/r/{name}-{w}.webp {w}w" for w in e["v"]] + [f"{base}assets/img/{name}.webp {e['w']}w"]
+    orig = f"{base}assets/img/storrelse/{name[len('storrelse-'):]}.webp" if e.get("dir") == "storrelse" else f"{base}assets/img/{name}.webp"
+    parts = [f"{base}assets/img/r/{name}-{w}.webp {w}w" for w in e["v"]] + [f"{orig} {e['w']}w"]
     return ", ".join(parts)
 
 
@@ -317,15 +334,17 @@ def responsive_images(h, base, man):
     except Exception: return h
     for start, end, a, classes, in_picture in reversed(sc.imgs):
         src = a.get("src") or ""
-        m = re.fullmatch(re.escape(base) + r"assets/img/([\w-]+)\.webp", src)
+        m = re.fullmatch(re.escape(base) + r"assets/img/(storrelse/)?([\w-]+)\.webp", src)
         if not m or "srcset" in a or "${" in src: continue
-        name = m.group(1); e = man.get(name)
+        name = ("storrelse-" if m.group(1) else "") + m.group(2); e = man.get(name)
         if not e: continue
         tag = h[start:end]
         ctx = next((c for c in reversed(classes) if c in SIZES), None)
         if ctx == "feat" and "rev" in classes: ctx = "feat-rev"
         fixed = re.search(r"(?:^|;)\s*width:\s*(\d+)px", a.get("style") or "")  # fast bredde i style: bruk den
         sizes = a.get("sizes") or (f"{fixed.group(1)}px" if fixed else sizes_for(ctx, e))
+        if e.get("dir") == "storrelse" and "sizes" not in a:
+            sizes = "auto, (max-width: 900px) 92vw, 800px"  # bredden avhenger av zoom: nettleseren bruker den faktiske bredden (lazy)
         add = []
         if e["v"]: add += [f'srcset="{srcset(name, e, base)}"'] + ([] if "sizes" in a else [f'sizes="{sizes}"'])
         if "width" not in a: add += [f'width="{e["w"]}"', f'height="{e["h"]}"']

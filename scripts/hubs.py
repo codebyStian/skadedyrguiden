@@ -117,7 +117,7 @@ def build(head, foot, root, articles, species_names):
     out = root / "tema"; out.mkdir(exist_ok=True)
 
     def card(a, i=1):
-        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        load = 'decoding="async"' if i == 0 else 'loading="lazy"'  # teksten er det største elementet (LCP), så bildet skal ikke få høy prioritet
         return (f'<a href="../artikler/{a["slug"]}.html"><div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a.get("img") or "hero"}.webp" alt="" {load} '
                 f'onerror="this.parentNode.dataset.ph=1;this.remove()"></div><span class="small mute">{H.escape(a["cat"])} · {a["min"]} min</span>'
                 f'<b>{H.escape(a["title"])}</b><span class="mute" style="font-size:15px">{H.escape(a.get("lead", "")[:130])}…</span></a>')
