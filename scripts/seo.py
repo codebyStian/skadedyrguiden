@@ -60,6 +60,65 @@ def crumbs(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
 
+# ---------- delingsbilder (Open Graph / X / LinkedIn / Facebook) ----------
+# Nettstedets bilder er WebP/AVIF, men flere plattformer (LinkedIn, Messenger, Slack, eldre Facebook-crawlere) viser ikke WebP
+# i forhåndsvisningen, og bilder i feil format eller størrelse beskjæres rart. Derfor lages en egen JPG i 1200×630 (1,91:1)
+# for hvert bilde som brukes som delingsbilde, og og:image:type/width/height settes til det filen faktisk er.
+OG_DIR = SITE / "assets/img/og"
+OG_W, OG_H = 1200, 630
+_og_man = None
+
+
+def share_image(url):
+    """Tar en absolutt bilde-URL på nettstedet og returnerer (url, mime, bredde, høyde) for et delingsbilde i JPG 1200×630."""
+    global _og_man
+    import hashlib
+    rel = url[len(BASE) + 1:] if url.startswith(BASE + "/") else ""
+    src = SITE / rel
+    if not rel or not src.exists():
+        return url, "image/webp", None, None
+    name = re.sub(r"[^a-z0-9-]+", "-", rel[len("assets/img/"):].rsplit(".", 1)[0].lower()).strip("-")
+    out = OG_DIR / f"{name}.jpg"
+    if _og_man is None:
+        try: _og_man = json.loads((OG_DIR / "manifest.json").read_text())
+        except Exception: _og_man = {}
+    sha = hashlib.sha1(src.read_bytes()).hexdigest()[:12]
+    if _og_man.get(name) != sha or not out.exists():
+        try:
+            from PIL import Image, ImageFilter, ImageEnhance
+        except ImportError:  # uten Pillow brukes en tidligere laget JPG om den finnes
+            return (f"{BASE}/assets/img/og/{name}.jpg", "image/jpeg", OG_W, OG_H) if out.exists() else (url, "image/webp", None, None)
+        im = Image.open(src); im.load(); im = im.convert("RGB")
+        w, h = im.size; ar = w / h
+        if 1.3 <= ar <= 2.4 and w >= 800:
+            # Liggende foto: fyll hele flaten (beskjær jevnt, litt over midten så hoder/dyr ikke kappes).
+            s = max(OG_W / w, OG_H / h); im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+            x = (im.width - OG_W) // 2; y = max(0, min(im.height - OG_H, round((im.height - OG_H) * 0.4)))
+            c = im.crop((x, y, x + OG_W, y + OG_H))
+        else:
+            # Portretter, profilbilder og smale illustrasjoner: hele bildet midt på, over en uskarp og mørknet versjon av seg selv.
+            s = max(OG_W / w, OG_H / h)
+            c = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+            x, y = (c.width - OG_W) // 2, (c.height - OG_H) // 2
+            c = ImageEnhance.Brightness(c.crop((x, y, x + OG_W, y + OG_H)).filter(ImageFilter.GaussianBlur(28))).enhance(.55)
+            s = min(OG_W / w, OG_H / h, 2.0)
+            f = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+            c.paste(f, ((OG_W - f.width) // 2, (OG_H - f.height) // 2))
+        OG_DIR.mkdir(parents=True, exist_ok=True)
+        c.save(out, "JPEG", quality=84, optimize=True, progressive=True)
+        _og_man[name] = sha
+    return f"{BASE}/assets/img/og/{name}.jpg", "image/jpeg", OG_W, OG_H
+
+
+def save_og_manifest(used):
+    """Lagrer manifestet og rydder bort delingsbilder som ingen side bruker lenger."""
+    if _og_man is None or not OG_DIR.exists():
+        return
+    for f in OG_DIR.glob("*.jpg"):
+        if f.stem not in used: f.unlink(); _og_man.pop(f.stem, None)
+    (OG_DIR / "manifest.json").write_text(json.dumps({k: v for k, v in _og_man.items() if k in used}, indent=0, sort_keys=True))
+
+
 def main():
     from articles import ARTICLES, EXTRA
     from hubs import HUBS, HOME as HUB_HOME
@@ -72,6 +131,7 @@ def main():
         for s_ in e["articles"]: EP_BY_ART[s_] = e
     pages = []
     lastmod = {}
+    og_used = set()
     for p in sorted(SITE.rglob("*.html")):
         h = p.read_text(encoding="utf-8")
         if 'http-equiv="refresh"' in h or p.name.startswith("google") or "<title>" not in h:
@@ -191,14 +251,26 @@ def main():
         hidden = rel.endswith(".email.html") or rel in ("nyhetsbrev/bekreftet.html", "nyhetsbrev/avmeldt.html", "nyhetsbrev/ugyldig.html") or (rel.startswith("nyhetsbrev/") and not NEWSLETTER)
         if rel.endswith(".email.html"):
             u = BASE + "/" + rel.replace(".email.html", ".html")
+        # Delingsbilde: egen JPG 1200×630, med type og mål som stemmer med filen.
+        simg, mime, sw, sh = share_image(img)
+        if simg.startswith(BASE + "/assets/img/og/"): og_used.add(simg.rsplit("/", 1)[1][:-4])
+        alt = next((H.unescape(re.search(r'content="([^"]*)"', x).group(1)) for x in extra_meta if 'og:image:alt' in x), "") or title.split(" – ")[0]
+        extra_meta = [x for x in extra_meta if 'og:image:alt' not in x]
+        og_meta = [f'<meta property="og:image" content="{simg}">', f'<meta property="og:image:secure_url" content="{simg}">',
+                   f'<meta property="og:image:type" content="{mime}">',
+                   *([f'<meta property="og:image:width" content="{sw}">', f'<meta property="og:image:height" content="{sh}">'] if sw else []),
+                   f'<meta property="og:image:alt" content="{H.escape(alt)}">']
         robots = "noindex, nofollow, noarchive" if PREVIEW else ("noindex, follow" if hidden else "index, follow, max-image-preview:large")
         block = "\n".join([
             "<!--seo-->",
             f'<link rel="canonical" href="{u}">',
             f'<meta property="og:type" content="{otype}">', f'<meta property="og:site_name" content="{NAME}">', '<meta property="og:locale" content="nb_NO">',
             f'<meta property="og:title" content="{H.escape(title.split(" – ")[0])}">', f'<meta property="og:description" content="{H.escape(desc)}">',
-            f'<meta property="og:url" content="{u}">', f'<meta property="og:image" content="{img}">',
-            *extra_meta, '<meta name="twitter:card" content="summary_large_image">', '<meta name="theme-color" content="#0f2a24">',
+            f'<meta property="og:url" content="{u}">',
+            *og_meta, *extra_meta,
+            '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{H.escape(title.split(" – ")[0])}">',
+            f'<meta name="twitter:description" content="{H.escape(desc)}">', f'<meta name="twitter:image" content="{simg}">',
+            f'<meta name="twitter:image:alt" content="{H.escape(alt)}">', '<meta name="theme-color" content="#0f2a24">',
             *[f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld],
             "<!--/seo-->"])
         h = re.sub(r"\n?<!--seo-->.*?<!--/seo-->", "", h, flags=re.S)
@@ -210,6 +282,7 @@ def main():
         pr = "1.0" if rel == "index.html" else "0.8" if rel.startswith(("artikler/", "sporsmal")) else "0.6"
         if not hidden:
             pages.append((u, pr))
+    save_og_manifest(og_used)
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{lastmod.get(u, TODAY)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in pages) + "</urlset>\n", encoding="utf-8")
     # AI-søk (GEO): søkemotorer og KI-assistenter skal få lese og sitere alt offentlig innhold.
