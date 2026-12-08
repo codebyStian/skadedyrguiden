@@ -1,6 +1,7 @@
 # Kryp & kunnskap, episode 8. Format: Navn: replikk
 # title: Mus på hytta: steng riktig og rydd trygt
 # desc: Marte og Jonas om hvordan du holder mus ute av hytta gjennom vinteren, hva du sjekker om våren, og hvorfor du aldri skal støvsuge musebæsj.
+# date: 2026-11-24
 # article: rengjoring-etter-mus, hytta-ved-sjoen, fjellhytta
 Marte: Hei, og velkommen til Kryp og kunnskap. Jeg heter Marte.
 Jonas: Og jeg er Jonas. I dag skal vi på hytta.

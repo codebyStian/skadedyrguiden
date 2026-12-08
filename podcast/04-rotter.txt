@@ -1,6 +1,7 @@
 # Kryp & kunnskap, episode 4. Format: Navn: replikk
 # title: Rotter: hva gjør du når du ser én i hagen?
 # desc: Marte og Jonas om hvordan du kjenner igjen rottespor, hvem som har ansvaret, hvorfor rotter går utenom fella, og det nye giftforbudet.
+# date: 2026-11-24
 # article: rotter-i-byen
 Marte: Hei, og velkommen til Kryp og kunnskap, podkasten fra Kryp punktum a-s. Jeg heter Marte.
 Jonas: Og jeg er Jonas. I dag snakker vi om dyret folk helst ikke vil se i bakgården.

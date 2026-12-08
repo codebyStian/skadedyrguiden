@@ -309,5 +309,20 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "An open plinth under white kitchen cabinets with a torch and a pair of rubber gloves on a light wooden floor, Scandinavian kitchen, soft daylight. No animals, no people, no text."
+ },
+ "januar": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A cosy Norwegian living room in January, snow visible through a window, a white panel radiator under the windowsill, a wool blanket on a chair, soft cold daylight mixed with warm lamp light. No animals, no people, no text."
+ },
+ "fuglemating": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A metal bird feeder with a seed catch tray hanging from a pole in a snowy Norwegian garden, a great tit eating hulled sunflower seeds, clean snow beneath the feeder, soft winter light, wooden house in the soft-focus background. No text."
+ },
+ "ved": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A wicker basket with split birch firewood next to a black wood stove in a Norwegian living room in winter, a few bark flakes on the wooden floor, warm fire glow. No insects visible, no people, no text."
  }
 }

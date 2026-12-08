@@ -10,7 +10,7 @@ Endrer ikke utseendet, bare hvordan sidene lastes:
     så klikket føles øyeblikkelig.
 Idempotent: blokken mellom <!--perf--> og <!--/perf--> byttes ut hver gang.
 """
-import hashlib, html as H, json, pathlib, re
+import hashlib, html as H, json, os, pathlib, re
 from html.parser import HTMLParser
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -382,6 +382,43 @@ def js_version(name, mini):
     import hashlib
     return hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
 
+# ---------- lenker til butikken + besøksstatistikk ----------
+# Hver lenke til skadedyrbutikken.no får utm_content som sier hvor på siden den står (meny, bunn, produktkort med
+# produktnavn, knapp eller tekst), så butikkens statistikk viser hvilke plasseringer som gir salg.
+# Med repo-variabelen GOATCOUNTER (koden fra goatcounter.com, f.eks. «kryp») telles sidevisninger og klikk til butikken
+# i GoatCounter: ingen informasjonskapsler, ingen lagret IP. Skriptet (assets/gc.js, ISC-lisens) ligger på kryp.as selv.
+GOATCOUNTER = os.environ.get("GOATCOUNTER", "").strip()
+SHOP_A = re.compile(r'<a\b[^>]*href="https://(?:www\.)?skadedyrbutikken\.no[^"]*"[^>]*>')
+
+
+def shop_links(h):
+    hdr = re.search(r"<header\b.*?</header>", h, re.S)
+    ftr = re.search(r"<footer\b.*?</footer>", h, re.S)
+    def one(m):
+        tag = m.group(0)
+        href = re.search(r'href="([^"]*)"', tag).group(1)
+        cls = (re.search(r'class="([^"]*)"', tag) or [None, ""])[1].split()
+        if hdr and hdr.start() <= m.start() < hdr.end(): where = "meny"
+        elif ftr and ftr.start() <= m.start() < ftr.end(): where = "bunn"
+        elif "rc" in cls: where = "produktkort-" + href.split("?")[0].rstrip("/").rsplit("/", 1)[-1][:60]
+        elif "btn" in cls: where = "knapp"
+        else: where = "tekst"
+        if "utm_content=" not in href:
+            sep = "&amp;" if "&amp;" in href else ("&" if "?" in href else "?")
+            tag = tag.replace(f'href="{href}"', f'href="{href}{sep}utm_content={where}"', 1)
+        if "data-goatcounter-click" not in tag:
+            camp = (re.search(r"utm_campaign=([^&\"]+)", href) or [None, "ukjent"])[1]
+            tag = tag[:-1] + f' data-goatcounter-click="butikk/{camp}/{where}" data-goatcounter-title="Klikk til butikken">'
+        return tag
+    return SHOP_A.sub(one, h)
+
+
+def analytics(h, base):
+    if not GOATCOUNTER or "data-goatcounter=" in h:
+        return h
+    return h.replace("</body>", f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="{base}assets/gc.js"></script>\n</body>', 1)
+
+
 def main():
     css = minify_css((SITE / "assets/site.css").read_text(encoding="utf-8"))
     man = build_variants()
@@ -399,7 +436,8 @@ def main():
         h = p.read_text(encoding="utf-8")
         if 'http-equiv="refresh"' in h or "</head>" not in h:
             continue
-        base = "../" * rel.count("/")
+        base = "/" if rel == "404.html" else "../" * rel.count("/")  # 404-siden vises på alle adresser, så den bruker absolutte stier
+        h = analytics(shop_links(h), base)
         # Ved ny kjøring: legg CSS-lenken tilbake der blokken stod, så rekkefølgen i <head> (og dermed CSS-kaskaden) beholdes.
         h = BLOCK.sub(lambda _: f'<link rel="stylesheet" href="{base}assets/site.css">\n', h, count=1)
         h = GOOGLE_FONTS.sub("", h)

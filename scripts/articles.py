@@ -126,7 +126,6 @@ ARTICLES = [
 </ul>
 """,
  "prod": ("Mot maur", "Åte og utstyr mot maur innendørs.", "insekter"),
- "guide": ("Slik bekjemper du maur", "https://skadedyrbutikken.no/tips-og-raad/insekter/slik-bekjemper-du-maur?utm_source=kryp.as&utm_medium=referral&utm_campaign=art-stokkmaur-eller-skogsmaur"),
  "sources": [("FHI: Stokkmaur", f"{FHI}/maur/stokkmaur"), ("FHI: Rød skogsmaur", "https://www.fhi.no/sk/skadedyrveilederen/maur/rod-skogsmaur/"),
              ("FHI: Svart jordmaur", "https://www.fhi.no/nettpub/skadedyrveilederen/maur/svart-jordmaur/"), ("FHI: Statistikk om skadedyr", "https://fhi.no/tema/skadedyr/statistikk")]},
 {
@@ -148,7 +147,6 @@ ARTICLES = [
 <p>Det kan være vanskelig å skille mellom aktive og gamle angrep. Finner du ovale flygehull i konstruksjonen, bør du få en fagperson til å vurdere om angrepet er aktivt. Angrep utvikler seg sakte fordi livssyklusen er lang, så du har tid til å gjøre det riktig.</p>
 """,
  "prod": None,
- "guide": ("Husbukk i huset: guide til bekjempelse", "https://skadedyrbutikken.no/tips-og-raad/insekter/husbukk-i-huset-komplett-guide-til-effektiv-bekjempelse?utm_source=kryp.as&utm_medium=referral&utm_campaign=art-husbukk"),
  "sources": [("FHI: Husbukk", f"{FHI}/biller/husbukk"), ("FHI: Blåbukk", f"{FHI}/biller/blabukk"), ("FHI: Statistikk om skadedyr", "https://fhi.no/tema/skadedyr/statistikk")]},
 {
  "slug": "vepsebol", "regions": ["sor", "midt"], "cat": "Veps", "min": 4, "img": "veps",
@@ -171,7 +169,6 @@ ARTICLES = [
 <p>Husk at veps også gjør nytte i naturen. Et bol langt unna der folk ferdes, kan ofte bare få være.</p>
 """,
  "prod": ("Mot veps", "Vepsefeller og utstyr til trygg fjerning av små bol.", "insekter"),
- "guide": ("Veps i hagen: slik fjerner du vepsebol", "https://skadedyrbutikken.no/tips-og-raad/insekter/veps-i-hagen-slik-fjerner-du-vepsebol-og-beskytter-deg-mot-stikk-i-sommer?utm_source=kryp.as&utm_medium=referral&utm_campaign=art-vepsebol"),
  "sources": [("FHI: Stikkeveps", "https://www.fhi.no/nettpub/skadedyrveilederen/veps-og-bier/stikkeveps/"), ("FHI Statistikk – Skadedyrstatistikk", "https://statistikk.fhi.no/skast/")]},
 {
  "slug": "fukt-solvkre-skjeggkre", "regions": ["vest"], "cat": "Fukt", "min": 5, "img": "skjeggkre",
@@ -193,7 +190,6 @@ ARTICLES = [
 <p>Skjeggkre kan også haike med vesker, bager og sekker, for eksempel fra arbeidsplassen. Det gjør det vanskelig å forebygge helt.</p>
 """,
  "prod": ("Mot skjeggkre og sølvkre", "Åte og limfeller til overvåking.", "insekter"),
- "guide": ("Skjeggkre: slik holder du bestanden nede", "https://skadedyrbutikken.no/tips-og-raad/insekter/skjeggkre-hvordan-holde-bestanden-nede?utm_source=kryp.as&utm_medium=referral&utm_campaign=art-fukt-solvkre-skjeggkre"),
  "sources": [("FHI: Skjeggkre", f"{FHI}/smadyr-andre/skjeggkre"), ("FHI: Sølvkre", "https://www.fhi.no/nettpub/skadedyrveilederen/smadyr-andre/solvkre-/"),
              ("FHI: Byggomfattende bekjempelse", f"{FHI}/forebygging-og-bekjempelse/byggomfattende-bekjempelse")]},
 {
@@ -408,7 +404,6 @@ ARTICLES += [
 </ul>
 """,
  "prod": ("Mot møll og pelsbiller", "Feromonfeller og oppbevaring.", "insekter"),
- "guide": ("Hvordan bli kvitt klesmøll", "https://skadedyrbutikken.no/tips-og-raad/insekter/hvordan-bli-kvitt-klesmoell?utm_source=kryp.as&utm_medium=referral&utm_campaign=art-klesmoll-og-pelsbille"),
  "sources": [("FHI: Klesmøll", f"{FHI}/moll-og-sommerfugler/klesmoll"), ("FHI Skadedyrveilederen: Klesmøll", "https://www.fhi.no/sk/skadedyrveilederen/moll-og-sommerfugler/klesmoll-/"),
              ("FHI: Brun pelsbille", f"{FHI}/biller/brun-pelsbille"), ("FHI: Forebygging av skadedyrangrep", f"{FHI}/forebygging-og-bekjempelse/forebygging-av-skadedyrangrep"),
              ("FHI: Bekjempelse av skadedyr", f"{FHI}/forebygging-og-bekjempelse/bekjempelse-av-skadedyr")]},
@@ -532,7 +527,6 @@ ARTICLES += [
 <p>Hvis det lukter vondt fra veggen over tid, eller lyden kommer tilbake etter at du har tettet og fanget i flere uker, finnes det fortsatt en åpen vei inn. Da er det lurt å få en godkjent skadedyrbekjemper til å se på huset.</p>
 """,
  "prod": ("Feller og tettemidler for mus", "Klappfeller, fellebokser og netting til ventiler og gjennomføringer.", "gnagere"),
- "guide": ("Mus i veggen: slik håndterer du dem", "https://skadedyrbutikken.no/tips-og-raad/gnagere/mus-i-veggen-hvordan-haandtere-dette-skadedyret-effektivt?utm_source=kryp.as&utm_medium=referral&utm_campaign=art-mus-i-veggen"),
  "sources": [("FHI Skadedyrhåndboka: Husmus", f"{FHI}/gnagere/husmus"), ("FHI Skadedyrhåndboka: Småskogmus", f"{FHI}/gnagere/smaskogmus"),
              ("FHI Skadedyrhåndboka: Brunrotte", f"{FHI}/gnagere/brunrotte")]},
 {
@@ -626,7 +620,6 @@ ARTICLES += [
  "slug": "veggedyr-pa-reise", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [6, 7, 8, 9, 10], "cat": "Insekter", "min": 5, "img": "veggedyr",
  "title": "Veggedyr på hotellet: sjekk rommet på to minutter", "lead": "", "body": "",
  "prod": ("Utstyr mot veggedyr", "Feller, overvåking og utstyr til reise og hjem.", "insekter"),
- "guide": ("Slik unngår du å få med veggedyr hjem i bagasjen", "https://skadedyrbutikken.no/tips-og-raad/insekter/slik-unngaar-du-aa-faa-med-veggedyr-hjem-i-bagasjen?utm_source=kryp.as&utm_medium=referral&utm_campaign=art-veggedyr-pa-reise"),
  "sources": [("FHI Skadedyrhåndboka: Veggedyr", "https://fhi.no/sk/skadedyrhandboka/teger/veggedyr")]},
 ]
 EXTRA = []
@@ -655,6 +648,12 @@ ARTICLES += [
   "prod": ('Utstyr for skadedyrkontroll', 'Feller, overvåking og insektlamper for næring.', 'gnagere'), "sources": []},
  {"slug": "manedens-skadedyr-desember", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [11, 12], "cat": "Månedens skadedyr", "min": 5, "img": "desember", "title": "", "lead": "", "body": "",
   "prod": ('Vinterens utstyr', 'Feller for hytta og feromonfeller for kjøkkenet.', 'gnagere'), "sources": []},
+ {"slug": "manedens-skadedyr-januar", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [12, 1], "cat": "Månedens skadedyr", "min": 5, "img": "januar", "title": "", "lead": "", "body": "",
+  "prod": ('Vinterens utstyr', 'Limfeller til overvåking, feromonfeller for møll og feller for hytta.', 'insekter'), "sources": []},
+ {"slug": "fuglemating-uten-rotter", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [11, 12, 1, 2, 3], "cat": "Gnagere", "min": 4, "img": "fuglemating", "title": "", "lead": "", "body": "",
+  "prod": ('Tette bokser og rottefeller', 'Fellekasser og feller mot rotter og mus rundt huset.', 'gnagere'), "sources": []},
+ {"slug": "insekter-i-veden", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [10, 11, 12, 1, 2, 3], "cat": "Ikke skadedyr", "min": 4, "img": "ved", "title": "", "lead": "", "body": "",
+  "prod": ('Insektfeller og tetting', 'Limfeller og tettemidler til innendørs bruk.', 'insekter'), "sources": []},
  {"slug": "edderkopper-i-huset", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [8, 9, 10], "cat": "Ikke skadedyr", "min": 5, "img": "edderkopp", "title": "", "lead": "", "body": "",
   "prod": ('Tetting og insektnett', 'Hold kryp ute med nett og tetting.', 'insekter'), "sources": []},
  {"slug": "tusenbein-og-skrukketroll", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [4, 5, 6, 7, 8, 9], "cat": "Ikke skadedyr", "min": 5, "img": "kjeller", "title": "", "lead": "", "body": "",
@@ -740,7 +739,7 @@ for _a in ARTICLES:
 # Forfatter per artikkel. Kenneth skriver om maur, mus, fukt, møll, treskadedyr og bolig; Trond om resten.
 TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol", "flaggermus-pa-loftet", "hoggorm", "fluer-om-hosten",
          "brunskogsnegl", "maker-pa-taket", "humler-og-bier-i-veggen", "veggedyr-pa-reise", "veggedyr-hjemme", "kakerlakk", "rotter-i-huset",
-         "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset",
+         "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset", "insekter-i-veden",
          "mus-i-bilen", "spissmus", "bitt-om-natten", "vand-i-hagen"}
 for _a in ARTICLES:
     _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"

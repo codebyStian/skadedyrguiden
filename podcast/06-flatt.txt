@@ -1,6 +1,7 @@
 # Kryp & kunnskap, episode 6. Format: Navn: replikk
 # title: Flått: sjekk deg selv etter turen
 # desc: Marte og Jonas om hvor flåtten finnes, hvordan du fjerner den riktig, når du bør gå til lege, og hva du kan gjøre i hagen.
+# date: 2026-11-24
 # article: flatt-langs-kysten
 Marte: Hei, og velkommen til Kryp og kunnskap. Jeg heter Marte.
 Jonas: Og jeg er Jonas. I dag snakker vi om et lite dyr som mange er redde for.

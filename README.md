@@ -23,3 +23,11 @@ Skriptene minifiseres til `assets/*.min.js` (rjsmin), og sidene peker til dem; k
 ## Søk
 `scripts/search.py` lager `site/assets/search.json` (artikler med mellomtitler, leksikon, hvert spørsmål i «Spørsmål og svar», verktøy og podkast).
 `site/assets/search.js` legger søkeknappen i toppmenyen til live (også tasten `/`), markerer siden du er på i menyen og åpner svaret når noen lenker til et spørsmål.
+
+## Besøksstatistikk (GoatCounter)
+Sett repo-variabelen `GOATCOUNTER` (Settings → Secrets and variables → Actions → Variables) til koden fra goatcounter.com, f.eks. `kryp`.
+Da teller `scripts/perf.py` sidevisninger og klikk til butikken uten informasjonskapsler, og personvernerklæringen får et eget avsnitt om det.
+Uten variabelen er tellingen av. Alle lenker til butikken får `utm_content` (meny, bunn, knapp, tekst eller produktkort-<produkt>).
+
+## Podkast-feed
+`scripts/podcast_feed.py` lager `site/podkast.xml` (RSS for Spotify, Apple Podcasts m.fl.). Hver episode i `podcast/` trenger en linje `# date: ÅÅÅÅ-MM-DD`.
