@@ -369,14 +369,6 @@
  ],
  "art:flaggermus-pa-loftet": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/andre-dyr/flaggermus/flaggermus-boerste-til-tetting-4-m-x-10-cm",
-   "name": "Flaggermus børste til tetting - 4 m x 10 cm",
-   "price": "379.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/flaggermus-tetting-borste.png",
-   "role": "Tett",
-   "why": "Miljøvennlig børste for tetting under takstein og takutstikk uten å skade dyrene."
-  },
-  {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
    "name": "Gnagertett -Xcluder mus- og rottestopper startkit 10 x 100 cm",
    "price": "439.00",
@@ -771,7 +763,7 @@
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/domobios-veggedyrfelle-til-sofa-og-sengebein-4-pk",
    "name": "Domobios Veggedyrfelle til sofa- og sengebein - 4 pk",
-   "price": "459.00",
+   "price": "461.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Veggedyrfelle_seng_sofa.png",
    "role": "Forebygg",
    "why": "Stopper veggedyr som prøver å klatre opp i sengen via sengebeina."
@@ -1436,14 +1428,6 @@
    "why": "Solide hansker som hindrer direkte hudkontakt med ekskrementer, urin og døde mus."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/desinfisering-etter-gnagere/desinfeksjons-tabletter-virkon-50-stk-x-5-gram",
-   "name": "Desinfeksjons tabletter - Virkon - 50 Stk x 5 gram",
-   "price": "995.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/virkon-desinfisering-etter-gnagere.png",
-   "role": "Forebygg",
-   "why": "Desinfiserende middel med dokumentert effekt mot virus og bakterier ved våt tørking."
-  },
-  {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/desinfisering-etter-gnagere/haand-og-overflate-antibac-wipes-50-stk-rentokil",
    "name": "Hånd og overflate antibac wipes - 50 stk - Rentokil",
    "price": "199.00",
@@ -1608,7 +1592,7 @@
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/domobios-veggedyrfelle-til-sofa-og-sengebein-4-pk",
    "name": "Domobios Veggedyrfelle til sofa- og sengebein - 4 pk",
-   "price": "459.00",
+   "price": "461.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Veggedyrfelle_seng_sofa.png",
    "role": "Forebygg",
    "why": "Plasseres under sengebein for å fange veggedyr og hindre dem i sengen."
@@ -2330,7 +2314,7 @@
   {
    "url": "https://skadedyrbutikken.no/produkter/insekter/veggedyr/domobios-veggedyrfelle-til-sofa-og-sengebein-4-pk",
    "name": "Domobios Veggedyrfelle til sofa- og sengebein - 4 pk",
-   "price": "459.00",
+   "price": "461.00",
    "image": "https://skadedyrbutikken.no/Files/Images/Veggedyrfelle_seng_sofa.png",
    "role": "Overvåk",
    "why": "Plasseres under sengebein for å avdekke veggedyr og hindre adgang til sengen."
@@ -2342,14 +2326,6 @@
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/vannopploselige-vaskesekker-rull.jpg",
    "role": "Bekjemp",
    "why": "Legges rett i vaskemaskinen ved mistanke om lopper eller veggedyr i sengetøy."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/andre-dyr/flaggermus/fuglestopper-til-takstein-5x10-cm",
-   "name": "Fuglestopper til takstein - 5x10 cm",
-   "price": "39.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/fuglestopper-hindrer-fuglereir-under-takstein.jpg",
-   "role": "Forebygg",
-   "why": "Hindrer fugler i å bygge reir under takstein, kilden til fuglelopper og fuglemidd."
   }
  ],
  "art:sma-kryp-i-huset": [
