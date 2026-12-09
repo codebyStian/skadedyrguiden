@@ -714,5 +714,201 @@
    "title": "FHI Skadedyrhåndboka: Skogflått (flått)",
    "url": "https://fhi.no/sk/skadedyrhandboka/edderkoppdyr/skogflatt"
   }
+ },
+ "husbukk": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Husbukk",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/husbukk/"
+  }
+ },
+ "borebille": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Stripet borebille",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/stripet-borebille/"
+  }
+ },
+ "klesmoll": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Klesmøll",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/moll-og-sommerfugler/klesmoll/"
+  }
+ },
+ "brunpelsbille": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Brun pelsbille",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/brun-pelsbille/"
+  }
+ },
+ "loftsflue": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Loftsfluer",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/loftsfluer/"
+  }
+ },
+ "vand": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Vånd",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/vand/"
+  }
+ },
+ "hoggorm": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Hoggorm",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/krypdyr-reptiler/hoggorm/"
+  }
+ },
+ "flaggermus": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Flaggermus",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/pattedyr-andre/flaggermus/"
+  }
+ },
+ "rodmus": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Rødmus",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/rodmus/"
+  }
+ },
+ "grevling": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Grevling",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/pattedyr-andre/grevling/"
+  }
+ },
+ "skrukketroll": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Skrukketroll",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/skrukketroll/"
+  }
+ },
+ "tusenbein": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Tusenbein",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/tusenbein/"
+  }
+ },
+ "humle": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Humler",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/veps-og-bier/humler/"
+  }
+ },
+ "husedderkopp": {
+  "storrelse": [],
+  "utseende": [],
+  "hvor": [],
+  "tegn": [],
+  "livssyklus": [],
+  "skade": [],
+  "forebygg": [],
+  "tiltak": [],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Stor husedderkopp",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/edderkoppdyr/stor-husedderkopp/"
+  }
  }
 }
