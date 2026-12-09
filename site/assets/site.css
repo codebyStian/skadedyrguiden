@@ -201,3 +201,26 @@ footer .legal{margin:10px 0 0;line-height:1.7}
 .tblw .tbl tr:last-child>*{border-bottom:0}
 .locclock{font-family:"Instrument Serif",Georgia,serif;font-size:19px;line-height:1.2;color:var(--mute);width:100%;margin-top:4px}
 .locclock:empty{display:none}
+
+/* Ikonsett (scripts/icons.py) */
+.ico{flex:none;vertical-align:-.22em}
+.badge.icob{display:inline-flex;align-items:center;padding:5px 8px;background:var(--y);color:var(--pine)}
+.hublist .ico{color:var(--pine);margin-right:4px}
+/* Artikkel: lesefremdrift (ren CSS, scroll-drevet animasjon der nettleseren støtter det) */
+.readbar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+@supports (animation-timeline: scroll()){.readbar{animation:readbar linear both;animation-timeline:scroll(root)}}
+@supports not (animation-timeline: scroll()){.readbar{display:none}}
+@keyframes readbar{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.readbar{display:none}}
+/* Artikkel: innholdslisten følger med i margen på brede skjermer */
+.toc a[aria-current]{font-weight:700;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px}
+@media (min-width:1360px){
+.art{position:relative}
+.art>.toc{position:absolute;top:0;bottom:0;left:calc(100% + 56px);width:250px;margin:0;border:0;padding:0}
+.art>.toc .tocin{position:sticky;top:100px;border-left:3px solid var(--line);padding:4px 0 4px 18px;max-height:calc(100vh - 140px);overflow:auto}
+.art>.toc ol{list-style:none;padding:0;gap:10px;font-size:15px;line-height:1.35}
+}
+/* Produktkort: første kort er hovedtiltaket */
+.rci{position:relative}
+.rcs{position:absolute;top:10px;left:10px;background:var(--pine);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.rc1{border-color:var(--pine);box-shadow:0 0 0 1px var(--pine)}

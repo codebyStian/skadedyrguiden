@@ -118,15 +118,20 @@ def recs(key, camp, title="Riktig utstyr", compact=False, base="../"):
     """Produktkort valgt av produktagenten (scripts/products_match.py). Tom streng hvis ingen tips finnes."""
     items = recs_for(key)
     if not items: return ""
-    cards = "".join(f'''<a class="rc" href="{H.escape(utm(r["url"], camp))}" rel="sponsored noopener">
-<div class="rci">{rimg(r, base)}</div>
+    cards = "".join(f'''<a class="rc{" rc1" if n == 0 else ""}" href="{H.escape(utm(r["url"], camp))}" rel="sponsored noopener">
+<div class="rci">{rimg(r, base)}{'<span class="rcs">Start her</span>' if n == 0 and len(items) > 2 else ""}</div>
 <div class="rcb"><span class="rcr">{H.escape(r.get("role", ""))}</span><b>{H.escape(r["name"])}</b><span class="rcw">{H.escape(r.get("why", ""))}</span>
-<span class="rcp">{price(r.get("price"))}<i>Se produktet →</i></span></div></a>''' for r in items)
+<span class="rcp">{price(r.get("price"))}<i>Se produktet →</i></span></div></a>''' for n, r in enumerate(items))
     return f'''<section class="recs{" cmp" if compact else ""}"><div class="rch"><h2>{title}</h2><span class="small mute ad">{AD_LABEL}</span></div><div class="rcg">{cards}</div></section>'''
 
 
 def prod(title, text, cat, camp):
     return f'''<div class="prod"><div><b>{title}</b><span>{text}</span></div><a class="btn y arrow" href="{SHOP.format(cat,camp)}">Se utvalget </a></div>'''
+
+# Markerer avsnittet du leser i innholdslisten (bare på brede skjermer, der listen står i margen).
+TOC_JS = """<script>addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t||!('IntersectionObserver' in window))return;const L=new Map([...t.querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a]));
+const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.removeAttribute('aria-current'));const a=L.get(e.target.id);a&&a.setAttribute('aria-current','true')}})},{rootMargin:'0px 0px -70% 0px'});
+L.forEach((a,id)=>{const h=document.getElementById(id);h&&o.observe(h)})})</script>"""
 
 ARTICLES = {}  # alle artikler bygges nå fra scripts/articles.py + content/artikler/
 
@@ -434,6 +439,8 @@ def regional_pages():
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     from articles import ARTICLES as RA, REGION_ARTICLES, EXTRA
     from tools import TOOLS
+    from tools_extra import TOOLS_EXTRA
+    TOOLS = {**TOOLS, **{k: (t, d, f()) for k, (t, d, f) in TOOLS_EXTRA.items()}}
     RN = {"ost": "Østlandet", "sor": "Sørlandet", "vest": "Vestlandet", "midt": "Trøndelag", "nord": "Nord-Norge"}
     CHECK = {"fukt-solvkre-skjeggkre": "Sølvkre eller skjeggkre?", "stokkmaur-eller-skogsmaur": "Stokkmaur eller skogsmaur?", "vepsebol": "Veps, humle eller bie?",
              "humler-og-bier-i-veggen": "Humle, bie eller veps?", "husbukk": "Husbukk eller borebille?", "stripet-borebille": "Borebille eller husbukk?",
@@ -467,8 +474,9 @@ def regional_pages():
         body = _re.sub(r"<h2>(.*?)</h2>", _h2, a["body"])
         if cmpb: body = body.replace("</p>", "</p>" + cmpb, 1)
         body = tables_a11y(body)
-        toc = ('<nav class="toc" aria-label="Innhold"><b>I denne artikkelen</b><ol>' + "".join(f'<li><a href="#{i}">{H.escape(t)}</a></li>' for i, t in heads) +
-               ('<li><a href="#vanlige-sporsmal">Vanlige spørsmål</a></li>' if a.get("faq") else "") + '</ol></nav>') if len(heads) >= 4 else ""
+        # Innholdslisten står øverst, og på brede skjermer følger den med i margen mens du leser (CSS: .toc .tocin sticky).
+        toc = ('<nav class="toc" aria-label="Innhold"><div class="tocin"><b>I denne artikkelen</b><ol>' + "".join(f'<li><a href="#{i}">{H.escape(t)}</a></li>' for i, t in heads) +
+               ('<li><a href="#vanlige-sporsmal">Vanlige spørsmål</a></li>' if a.get("faq") else "") + '</ol></div></nav>' + TOC_JS) if len(heads) >= 4 else ""
         faq = ('<h2 id="vanlige-sporsmal">Vanlige spørsmål</h2><div class="faqs">' +
                "".join(f'<details><summary>{H.escape(qq)}</summary><p>{aa}</p></details>' for qq, aa in a["faq"]) + '</div>') if a.get("faq") else ""
         kort = ('<aside class="kort" aria-label="Kort fortalt"><b>Kort fortalt</b><ul>' + "".join(f"<li>{H.escape(k)}</li>" for k in a["kort"]) + '</ul></aside>') if a.get("kort") else ""
@@ -483,7 +491,7 @@ def regional_pages():
 <div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../forfatter/{AUTHORS[a.get("author", "kenneth-ervik")]["slug"]}.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHORS[a.get("author", "kenneth-ervik")]["name"]}</a>, {AUTHORS[a.get("author", "kenneth-ervik")]["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span>{reviewed(a)}</div>{chk}</div>
 <div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a["img"]}.webp" alt="{alt}" fetchpriority="high" onerror="this.parentNode.dataset.ph=1;this.remove()"></div>
 </div></section>
-<article class="band"><div class="art">{hub_link(a["slug"])}{kort}{pod}{toc}{body}
+<div class="readbar" aria-hidden="true"></div><article class="band"><div class="art">{hub_link(a["slug"])}{kort}{pod}{toc}{body}
 {box}
 {kjenn(a["slug"])}
 {recs("art:" + a["slug"], "art-" + a["slug"]) or (prod(*a["prod"], "art-" + a["slug"]) if a["prod"] else "")}

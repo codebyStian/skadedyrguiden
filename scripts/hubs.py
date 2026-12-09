@@ -23,7 +23,7 @@ HUBS = [
                 ("Bil, bobil og båt", ["mus-i-bilen"]),
                 ("Rotter", ["rotter-i-huset", "rotter-i-byen", "fuglemating-uten-rotter"])],
      "species": ["husmus", "skogmus", "brunrotte"],
-     "tools": [("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?")]},
+     "tools": [("diagnose", "Hva er det? Diagnose på fire spørsmål"), ("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?"), ("handleliste", "Handleliste med pris")]},
     {"slug": "hytta", "name": "Skadedyr på hytta",
      "h1": "Skadedyr på hytta: steng riktig, åpne trygt",
      "seo_title": "Skadedyr på hytta: mus, rengjøring og vinterstenging",
@@ -37,7 +37,7 @@ HUBS = [
                 ("Denne måneden", ["manedens-skadedyr-desember", "manedens-skadedyr-januar"]),
                 ("Ute på tomta", ["hoggorm", "flatt-langs-kysten", "maker-pa-taket"])],
      "species": ["skogmus", "husmus", "skogflatt"],
-     "tools": [("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?")]},
+     "tools": [("hyttesjekk", "Sjekkliste: steng hytta for vinteren"), ("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?")]},
     {"slug": "smakryp-inne", "name": "Småkryp inne",
      "h1": "Småkryp inne: kjøkken, bad og soverom",
      "seo_title": "Småkryp i huset: maur, møll, skjeggkre og veggedyr",
@@ -52,7 +52,7 @@ HUBS = [
                 ("Ufarlige gjester", ["edderkopper-i-huset", "fluer-om-hosten", "insekter-i-veden", "spissmus"]),
                 ("Denne måneden", ["manedens-skadedyr-desember", "manedens-skadedyr-januar"])],
      "species": ["skjeggkre", "solvkre", "svart-jordmaur", "melmoll", "tysk-kakerlakk", "veggedyr", "svaletege"],
-     "tools": []},
+     "tools": [("diagnose", "Hva er det? Diagnose på fire spørsmål"), ("reisesjekk", "Sjekkliste: veggedyr på reise")]},
     {"slug": "treskadedyr", "name": "Treskadedyr og huset",
      "h1": "Treskadedyr og skader på huset",
      "seo_title": "Treskadedyr: husbukk, borebille og stokkmaur i huset",
@@ -113,6 +113,9 @@ for _h in HUBS:
 
 
 def build(head, foot, root, articles, species_names):
+    from icons import icon
+    import extra
+    SPID = {v: k for k, v in extra.SLUG.items()}  # leksikonslug -> art-id, for ikonet
     """Skriver site/tema/<slug>.html og site/tema/index.html. articles: slug -> artikkel; species_names: leksikonslug -> navn."""
     out = root / "tema"; out.mkdir(exist_ok=True)
 
@@ -130,7 +133,7 @@ def build(head, foot, root, articles, species_names):
         groups = [(t, [articles[s] for s in g if s in articles]) for t, g in h["groups"]]
         sp = [(s, species_names[s]) for s in h["species"] if s in species_names]
         others = [x for x in HUBS if x is not h]
-        sp_li = "".join(f'<li><a href="../leksikon/{s}.html">{H.escape(n)}</a></li>' for s, n in sp)
+        sp_li = "".join(f'<li><a href="../leksikon/{s}.html">{icon(SPID.get(s, s), 22)} {H.escape(n)}</a></li>' for s, n in sp)
         sp_html = f'<div class="hubgrp"><h2>Kjenn igjen dyret</h2><ul class="hublist">{sp_li}</ul></div>' if sp else ""
         tool_li = "".join(f'<li><a href="../verktoy/{s}.html">{H.escape(t)}</a></li>' for s, t in h["tools"])
         tool_html = f'<div class="hubgrp"><h2>Verktøy</h2><ul class="hublist">{tool_li}</ul></div>' if h["tools"] else ""

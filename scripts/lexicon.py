@@ -1,5 +1,6 @@
 """Leksikonside per art: mørk hero, nøkkeltall fra FHI, kjennetegn, forveksling, sesongkurve, relaterte artikler og sidekolonne."""
 import html as H
+from icons import icon
 
 E = H.escape
 MN = ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"]
@@ -102,14 +103,17 @@ def husmus_block(byid, base="../"):
 STORRELSE_CSS = """<style>.stage{margin:0 0 1.5rem}.stage-ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px;font-size:14px;color:#5a6561}.stage-ctl label{display:flex;align-items:center;gap:10px}.stage-ctl input{width:220px}.stage-ctl output{min-width:3.5em}.stage-view{position:relative;overflow-x:auto;border:1px solid #e3e8e5;border-radius:14px;background:#fff;padding:16px 16px 6px}.stage-canvas{width:calc(420 * var(--k) * var(--z) * 1mm);max-width:none}.stage-row{margin-bottom:18px}.stage-row b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.stage-row img{display:block;width:calc(var(--w) * var(--k) * var(--z) * 1mm);height:auto}.stage-ruler{position:relative;height:34px;margin-top:4px;border-top:1px solid #111}.stage-tick{position:absolute;top:0;width:1px;height:5px;background:#111}.stage-tick.l{height:12px}.stage-lbl{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;color:#5a6561;white-space:nowrap}.zreset{margin-left:auto;font:inherit;font-size:13px;line-height:1;padding:7px 14px;border:1px solid #cfd8d3;border-radius:999px;background:#fff;color:#1f2d28;cursor:pointer}.zreset:hover{background:#f3f6f4}.zreset:focus-visible{outline:2px solid #2f6f55;outline-offset:2px}</style>"""
 
 
-STAGE_NAMES = {"brunrotte": "Brunrotte", "husmus": "Husmus", "skogmus": "Skogmus", "jordmaur": "Jordmaur", "veps": "Veps", "kjempetreveps": "Kjempetreveps"}
+STAGE_NAMES = {"brunrotte": "Brunrotte", "husmus": "Husmus", "skogmus": "Skogmus", "jordmaur": "Svart jordmaur", "veps": "Stikkeveps", "kjempetreveps": "Kjempetreveps",
+               "stokkmaur": "Stokkmaur", "skogsmaur": "Rød skogsmaur", "skjeggkre": "Skjeggkre", "solvkre": "Sølvkre", "veggedyr": "Veggedyr", "svaletege": "Svaletege"}
 
 
 STAGE_PAIRS = {"rotte": ["brunrotte", "husmus"], "mus": ["husmus", "skogmus"], "skogmus": ["skogmus", "husmus"],
                "kjempetreveps": ["kjempetreveps", "veps"], "veps": ["veps", "kjempetreveps"],
                "skjeggkre": ["skjeggkre", "solvkre"], "solvkre": ["solvkre", "skjeggkre"],
                "veggedyr": ["veggedyr", "svaletege"], "svaletege": ["svaletege", "veggedyr"],
-               "stokkmaur": ["stokkmaur", "skogsmaur"], "skogsmaur": ["skogsmaur", "stokkmaur"]}
+               # Maurene: alle tre i samme målestokk, så du ser at stokkmauren er størst og svart jordmaur minst.
+               "stokkmaur": ["stokkmaur", "skogsmaur", "jordmaur"], "skogsmaur": ["skogsmaur", "stokkmaur", "jordmaur"],
+               "jordmaur": ["jordmaur", "stokkmaur", "skogsmaur"]}
 
 
 def has_stage(ids):
@@ -239,7 +243,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
     return f'''{CSS}{CMP_CSS}<section class="sx"><div class="wrap"><div>
 <p class="crumb"><a href="index.html">Kjenn igjen</a> / {E(GROUP.get(s["group"], ""))}</p>
 <h1>{E(s["name"])}</h1><p class="lat">{E(s["latin"])}</p>
-<div class="badges"><span class="badge {"y" if s["pest"] else ""}">{"Skadedyr" if s["pest"] else "Ikke et skadedyr"}</span><span class="badge">{E(GROUP.get(s["group"], ""))}</span>{'<span class="badge ok">✓ Kontrollert mot FHI</span>' if s.get("checked") else ""}</div>
+<div class="badges"><span class="badge icob">{icon(s["id"], 18)}</span><span class="badge {"y" if s["pest"] else ""}">{"Skadedyr" if s["pest"] else "Ikke et skadedyr"}</span><span class="badge">{E(GROUP.get(s["group"], ""))}</span>{'<span class="badge ok">✓ Kontrollert mot FHI</span>' if s.get("checked") else ""}</div>
 <div class="ctas">{f'<a class="btn y arrow" href="../artikler/{rel[0]}.html">Hva gjør jeg nå? </a><a class="btn ghost arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>' if rel else '<a class="btn y arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>'}</div>{f'<p class="small" style="margin:14px 0 0"><a href="{shop}" style="color:inherit;font-weight:600">Se utstyret i butikken →</a></p>' if s["pest"] else ""}</div>
 <figure style="margin:0"><div class="ph" data-label="{E(s["name"])}">{image}</div>{credit(s["id"]).replace('class="cred"', 'class="cred dk"')}</figure></div></section>
 <div class="wrap lxw">{tiles_h}<div class="lxb"><div>
