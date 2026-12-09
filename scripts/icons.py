@@ -43,7 +43,8 @@ SPECIES = {"mus": "gnager", "skogmus": "gnager", "rotte": "gnager", "veggedyr": 
            "skjeggkre": "kre", "solvkre": "kre", "veps": "veps", "kjempetreveps": "veps", "stokkmaur": "maur",
            "skogsmaur": "maur", "jordmaur": "maur", "faraomaur": "maur", "melmoll": "moll", "klesmoll": "moll",
            "kakerlakk": "kakerlakk", "markkakerlakk": "kakerlakk", "flatt": "flatt", "husbukk": "bille",
-           "borebille": "bille", "pelsbille": "bille", "barkbille": "bille"}
+           "borebille": "bille", "pelsbille": "bille", "barkbille": "bille",
+           "brunpelsbille": "bille", "vand": "gnager", "rodmus": "gnager", "humle": "veps"}
 
 
 def icon(key, size=24, cls="ico", label=None):

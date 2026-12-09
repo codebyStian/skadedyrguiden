@@ -385,6 +385,373 @@
     "url": "https://fhi.no/sk/skadedyrhandboka/edderkoppdyr/skogflatt"
    },
    "checked": true
+  },
+  {
+   "id": "husbukk",
+   "name": "Husbukk",
+   "latin": "Hylotrupes bajulus",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "voksne biller 8–20 mm lange",
+    "svart eller svartbrun med lange antenner",
+    "lange hår på brystskjoldet med to blanke, hårløse flekker",
+    "ovale fluktehull på 5–8 mm i treverket",
+    "fint, lyst gult boremel",
+    "hvite larver opptil 25 mm, bredest ved hodet"
+   ],
+   "confusable": [
+    {
+     "id": "blabukk",
+     "how": "blåbukk angriper bare ved med bark og har tofarget boremel"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Husbukk",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/husbukk/"
+   },
+   "checked": true
+  },
+  {
+   "id": "borebille",
+   "name": "Stripet borebille",
+   "latin": "Anobium punctatum",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "voksne biller 2,5–4 mm lange og brune",
+    "mange langsgående striper på dekkvingene",
+    "hodet er skjult under brystskjoldet",
+    "runde fluktehull på 1–2 mm i treverket",
+    "hvite, krumme larver opptil 5–6 mm"
+   ],
+   "confusable": [
+    {
+     "id": "rateborebille",
+     "how": "råteborebille er større (5–6 mm), mørkere og lager fluktehull på 2–3 mm"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Stripet borebille",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/stripet-borebille/"
+   },
+   "checked": true
+  },
+  {
+   "id": "klesmoll",
+   "name": "Klesmøll",
+   "latin": "Tineola bisselliella",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "5–8 mm lang med vingespenn på 9–16 mm",
+    "ensfargede, gylne til lyst gulbrune forvinger",
+    "rødgule hår på hodet",
+    "vingene ligger taklagt over kroppen i hvile",
+    "hvite larver med lysebrunt hode, opptil 10 mm",
+    "uregelmessige hull, silkespinn og små runde ekskrementer i ull"
+   ],
+   "confusable": [
+    {
+     "id": "pelsmoll",
+     "how": "pelsmøll-larven bærer med seg et hylster og lager sjelden silketråder"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Klesmøll",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/moll-og-sommerfugler/klesmoll/"
+   },
+   "checked": true
+  },
+  {
+   "id": "brunpelsbille",
+   "name": "Brun pelsbille",
+   "latin": "Attagenus smirnovi",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "rund bille på 2,5–4 mm",
+    "svart forkropp og brun bakkropp",
+    "korte antenner med en kølle på tre ledd",
+    "brune, gulrotformede larver med gylne hår og lang haledusk, opptil 8 mm",
+    "små hull med frynsete kanter i ull og skinn"
+   ],
+   "confusable": [
+    {
+     "id": "pelsbille",
+     "how": "pelsbille er svart med hvite flekker, og larvene skilles bare i sterk forstørrelse"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Brun pelsbille",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/brun-pelsbille/"
+   },
+   "checked": true,
+   "sources": [
+    {
+     "title": "FHI Skadedyrhåndboka: Brun pelsbille",
+     "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/brun-pelsbille/"
+    },
+    {
+     "title": "FHI Skadedyrhåndboka: Pelsbille",
+     "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/pelsbille/"
+    }
+   ]
+  },
+  {
+   "id": "loftsflue",
+   "name": "Loftsflue",
+   "latin": "Pollenia spp.",
+   "group": "insekt",
+   "pest": false,
+   "features": [
+    "4,5–11 mm lang",
+    "mørk, grålig kropp",
+    "tett med gylne, krøllete hår på brystet",
+    "bakkroppen skifter mellom mørke og lyse felter etter lyset",
+    "vingene holdes tettere sammen i hvile enn hos andre spyfluer",
+    "samles i store mengder på kalde loft og i vinduer høst og vår"
+   ],
+   "confusable": [
+    {
+     "id": "husflue",
+     "how": "loftsfluen forveksles ofte med husflue, men har gylne, krøllete hår på brystet"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Loftsfluer",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/loftsfluer/"
+   },
+   "checked": true
+  },
+  {
+   "id": "vand",
+   "name": "Vånd",
+   "latin": "Arvicola amphibius",
+   "group": "gnager",
+   "pest": true,
+   "features": [
+    "kropp 12–20 cm og hale 5–11 cm",
+    "kraftig og rund med butt snute",
+    "små øyne og ører som er skjult i pelsen",
+    "pels fra lys grå til mørk brun eller svart",
+    "kort, hårete hale",
+    "utganger på 5–8 cm i kanten av jordhauger"
+   ],
+   "confusable": [
+    {
+     "id": "rotte",
+     "how": "vånd forveksles ofte med brunrotte, men har kort, hårete hale og ører skjult i pelsen, og den går ikke inn i hus"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Vånd",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/vand/"
+   },
+   "checked": true
+  },
+  {
+   "id": "hoggorm",
+   "name": "Hoggorm",
+   "latin": "Vipera berus",
+   "group": "krypdyr",
+   "pest": false,
+   "features": [
+    "sjelden over 65 cm lang",
+    "svart sikksakkbånd langs ryggen",
+    "grå (oftest hanner) eller brun (oftest hunner) grunnfarge, noen er helt svarte",
+    "tykk og litt stiv kropp",
+    "loddrette, spalteformede pupiller"
+   ],
+   "confusable": [
+    {
+     "id": "buorm",
+     "how": "buorm har to gulhvite flekker i nakken og runde pupiller"
+    },
+    {
+     "id": "slettsnok",
+     "how": "slettsnok har to rader med svarte prikker på ryggen og runde pupiller"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Hoggorm",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/krypdyr-reptiler/hoggorm/"
+   },
+   "checked": true,
+   "protected": "Alle slanger er fredet i Norge. Etter naturmangfoldloven kan de bare avlives når det er nødvendig for å hindre skade på folk eller eiendom. Flytt heller slangen."
+  },
+  {
+   "id": "flaggermus",
+   "name": "Flaggermus",
+   "latin": "Chiroptera",
+   "group": "pattedyr",
+   "pest": false,
+   "features": [
+    "ser ut som en liten mus med vinger",
+    "vingene er en tynn hud mellom forbeina, bakbeina og halen",
+    "aktiv om natten",
+    "ekskrementer som ligner museskitt, men smuldrer lett",
+    "flekker, urin og lukt der store kolonier holder til"
+   ],
+   "confusable": [
+    {
+     "id": "mus",
+     "how": "flaggermusskitt ligner museskitt, men smuldrer når du trykker på det og består bare av insektrester"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Flaggermus",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/pattedyr-andre/flaggermus/"
+   },
+   "checked": true,
+   "protected": "Alle flaggermus er fredet i Norge, og flere arter står på rødlista. Å fange eller avlive dem krever tillatelse fra Statsforvalteren. Tett åpninger først i september, når ungene har flyttet ut."
+  },
+  {
+   "id": "rodmus",
+   "name": "Rødmus",
+   "latin": "Myodes rutilus",
+   "group": "gnager",
+   "pest": true,
+   "features": [
+    "kropp 8–12 cm og hale 2–4 cm",
+    "rødbrun rygg, gulbrune sider og gråhvit buk",
+    "kort hale med tett pels",
+    "små ører og øyne og butt snute",
+    "sylinderformede ekskrementer på 6–7 mm med runde ender",
+    "finnes bare i Nord-Norge, ned til Salten"
+   ],
+   "confusable": [
+    {
+     "id": "klatremus",
+     "how": "klatremus ligner mye, men har lengre, tofarget hale, og de to artene lever sjelden på samme sted"
+    },
+    {
+     "id": "flaggermus",
+     "how": "flaggermusskitt smuldrer lett og består av insektrester"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Rødmus",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/rodmus/"
+   },
+   "checked": true
+  },
+  {
+   "id": "grevling",
+   "name": "Grevling",
+   "latin": "Meles meles",
+   "group": "pattedyr",
+   "pest": false,
+   "protected": "Grevling kan bare felles når det trengs for å hindre betydelig økonomisk skade, og først når andre tiltak er prøvd. Hull i plenen, bedet eller komposten er ikke nok. Felling skal meldes til kommunen.",
+   "protected_label": "Strenge regler",
+   "features": [
+    "kropp 67–90 cm og hale 11–20 cm",
+    "svart og hvitt hode",
+    "grå, raggete pels på ryggen og sidene, svart buk",
+    "korte bein med lange, kraftige klør",
+    "fotspor minst like brede som lange, med klomerker i en bue",
+    "hiinnganger med en stor jordhaug foran"
+   ],
+   "confusable": [],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Grevling",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/pattedyr-andre/grevling/"
+   },
+   "checked": true
+  },
+  {
+   "id": "skrukketroll",
+   "name": "Skrukketroll",
+   "latin": "Oniscidea",
+   "group": "smadyr",
+   "pest": false,
+   "features": [
+    "vanligvis 1–2 cm lange",
+    "flate og ovale",
+    "sju par bein og to antenner",
+    "holder til i fuktige kjellere, ofte bak ved og planker",
+    "aktive om natten"
+   ],
+   "confusable": [],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Skrukketroll",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/skrukketroll/"
+   },
+   "checked": true
+  },
+  {
+   "id": "tusenbein",
+   "name": "Tusenbein",
+   "latin": "Diplopoda",
+   "group": "smadyr",
+   "pest": false,
+   "features": [
+    "de fleste er 10–40 mm lange",
+    "lang, sylinderformet kropp med mange ledd",
+    "to par bein på hvert ledd fra den femte kroppsringen",
+    "hardt, mørkt og ensfarget skall hos de vanligste artene",
+    "kan komme i store mengder på grunnmuren om høsten"
+   ],
+   "confusable": [
+    {
+     "id": "skolopender",
+     "how": "skolopendre har bare ett beinpar per kroppsledd, tusenbein har to"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Tusenbein",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/smadyr-andre/tusenbein/"
+   },
+   "checked": true
+  },
+  {
+   "id": "humle",
+   "name": "Humler",
+   "latin": "Bombus spp.",
+   "group": "insekt",
+   "pest": false,
+   "features": [
+    "kraftig, tykk og tett behåret kropp",
+    "oftest hvite, gule eller røde bånd på brystet og bakkroppen",
+    "35 arter i Norge, blant annet hagehumle, steinhumle og jordhumle",
+    "bolet lever bare ett år og dør ut om høsten",
+    "stikker bare når de blir truet eller klemt"
+   ],
+   "confusable": [],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Humler",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/veps-og-bier/humler/"
+   },
+   "checked": true
+  },
+  {
+   "id": "husedderkopp",
+   "name": "Stor husedderkopp",
+   "latin": "Eratigena atrica",
+   "group": "edderkopp",
+   "pest": false,
+   "features": [
+    "kropp 10–18 mm, beinspenn opptil 8–10 cm",
+    "matt brun med lyse og nesten svarte flekker på sidene av bakkroppen",
+    "svært lange bein, særlig hos hannen",
+    "løper raskt, omtrent en halv meter i sekundet",
+    "hannene vandrer inn i hus fra august til oktober"
+   ],
+   "confusable": [
+    {
+     "id": "liten-husedderkopp",
+     "how": "liten husedderkopp er mindre (6–10 mm) og skilles sikkert bare med lupe"
+    },
+    {
+     "id": "kjelleredderkopp",
+     "how": "kjelleredderkopp er like stor, men mørk sjokoladebrun og blank"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Stor husedderkopp",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/edderkoppdyr/stor-husedderkopp/"
+   },
+   "checked": true
   }
  ]
 }
