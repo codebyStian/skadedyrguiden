@@ -133,6 +133,9 @@ ARTICLES = {}  # alle artikler bygges nå fra scripts/articles.py + content/arti
 # «Les også»: håndplukket etter tema, så hver artikkel får lenker fra artikler som faktisk handler om noe beslektet
 # (og ingen artikkel blir stående med bare én eller to lenker inn). Resten fylles fra samme kategori og region.
 RELATED = {
+    "manedens-skadedyr-januar": ["maur-pa-kjokkenet", "kakerlakk", "klesmoll-og-pelsbille"],
+    "fuglemating-uten-rotter": ["rotter-i-huset", "tegn-pa-mus", "tett-huset-mot-mus"],
+    "insekter-i-veden": ["husbukk", "stripet-borebille", "stokkmaur-eller-skogsmaur"],
     "husbukk": ["stripet-borebille", "stokkmaur-eller-skogsmaur", "fukt-solvkre-skjeggkre"],
     "stripet-borebille": ["husbukk", "fukt-solvkre-skjeggkre", "klesmoll-og-pelsbille"],
     "stokkmaur-eller-skogsmaur": ["maur-pa-kjokkenet", "husbukk", "vepsebol"],
@@ -336,6 +339,8 @@ PRIVACY = '''<section class="band"><div class="wrap art">
 </div></section>
 '''.replace("{COMPANY}", COMPANY)
 
+
+
 A11Y = '''<section class="band"><div class="wrap art">
 <span class="kicker">Tilgjengelighet</span><h1>Tilgjengelighetserklæring</h1>
 <p class="lead">Kryp.as skal kunne brukes av alle, også med skjermleser, tastatur, forstørrelse eller på en liten skjerm. Målet er at sidene oppfyller WCAG 2.1 på nivå AA, slik forskrift om universell utforming av IKT krever, og vi følger også WCAG 2.2 der vi kan.</p>
@@ -481,7 +486,6 @@ def regional_pages():
 <article class="band"><div class="art">{hub_link(a["slug"])}{kort}{pod}{toc}{body}
 {box}
 {kjenn(a["slug"])}
-{(f'<div class="box"><b>Vil du ha en trinn-for-trinn-guide?</b>Skadedyrbutikken har en egen guide til dette: <a href="{H.escape(a["guide"][1])}" rel="noopener">{H.escape(a["guide"][0])} →</a></div>') if a.get("guide") else ""}
 {recs("art:" + a["slug"], "art-" + a["slug"]) or (prod(*a["prod"], "art-" + a["slug"]) if a["prod"] else "")}
 {faq}
 <h2 id="kilder">Kilder</h2><ul class="small src">{"".join(f'<li><a href="{u}" rel="noopener">{H.escape(t)}</a></li>' for t, u in a["sources"])}</ul>
@@ -503,6 +507,23 @@ def regional_pages():
         f.write_text(head(title + " – Kryp.as", desc, "../") + body + r + foot("../"), encoding="utf-8")
 
 
+NOT_FOUND = """<section class="band"><div class="wrap art">
+<span class="kicker">Fant ikke siden</span><h1>Her var det tomt</h1>
+<p class="lead">Siden du lette etter, finnes ikke lenger, eller adressen er skrevet litt feil. Kanskje har den flyttet. Prøv søket, eller start et av stedene under.</p>
+<p><button class="btn y" type="button" data-search>Søk i Kryp.as</button></p>
+<h2>Mange starter her</h2>
+<ul>{POPULAR}</ul>
+<h2>Andre steder å starte</h2>
+<ul><li><a href="/leksikon/">Kjenn igjen dyret</a> – leksikon med bilder og kjennetegn</li>
+<li><a href="/#hvadet">Hva er det?</a> – last opp et bilde og få forslag til art</li>
+<li><a href="/tema/">Temaer</a> – mus og rotter, småkryp inne, hytta, hage og tomt</li>
+<li><a href="/sporsmal-og-svar.html">Spørsmål og svar</a></li>
+<li><a href="/">Til forsiden</a></li></ul>
+<p class="small mute">Fant du en lenke som ikke virker? Skriv til <a href="mailto:post@skadedyrbutikken.no?subject=D%C3%B8d%20lenke%20p%C3%A5%20Kryp.as">post@skadedyrbutikken.no</a>, så retter vi den.</p>
+</div></section>
+"""
+POPULAR_404 = ["bli-kvitt-mus", "tegn-pa-mus", "fukt-solvkre-skjeggkre", "rotter-i-huset", "veggedyr-hjemme", "musefeller"]
+
 if __name__ == "__main__":
     regional_pages()
     import extra, lexicon; lexicon.BOOK = book_card; extra.build(head, foot, prod, recs); extra.newsletter_pages(head, foot); extra.credits_page(head, foot); extra.articles_index(head, foot)
@@ -514,6 +535,9 @@ if __name__ == "__main__":
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")
     author_pages(head, foot, _ALL)
+    _T = {a["slug"]: a["title"] for a in _ALL}
+    (ROOT / "404.html").write_text(head("Fant ikke siden – Kryp.as", "Siden finnes ikke. Søk i Kryp.as eller start med de mest leste artiklene om skadedyr.", "/")
+        + NOT_FOUND.replace("{POPULAR}", "".join(f'<li><a href="/artikler/{s}.html">{H.escape(_T[s])}</a></li>' for s in POPULAR_404 if s in _T)) + foot("/"), encoding="utf-8")
     (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
     (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")

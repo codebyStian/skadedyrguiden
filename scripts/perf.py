@@ -254,6 +254,22 @@ def build_variants():
         e["a"] = avif
         e["q"] = lqip(im)
         out[name] = e
+    # Størrelsesbildene i leksikonet (assets/img/storrelse/, gjennomsiktige og opptil 1600 px): bare WebP-varianter med alfakanal.
+    # De vises i full bredde bare når noen zoomer; da bytter skriptet i lexicon.stage_block til originalen.
+    for src in sorted((IMG / "storrelse").glob("*.webp")) if (IMG / "storrelse").exists() else []:
+        name, data = "storrelse-" + src.stem, src.read_bytes()
+        sha = hashlib.sha1(data).hexdigest()[:12]
+        old = man.get(name)
+        if old and old["sha"] == sha and all((VAR / f"{name}-{w}.webp").exists() for w in old["v"]):
+            out[name] = old; continue
+        if Image is None: continue
+        im = Image.open(src); im.load(); W, Ht = im.size
+        e = {"sha": sha, "w": W, "h": Ht, "v": [], "a": False, "dir": "storrelse"}
+        for w in (240, 480, 800):
+            if w < W * 0.9:
+                im.resize((w, round(Ht * w / W)), Image.LANCZOS).save(VAR / f"{name}-{w}.webp", "WEBP", quality=Q, method=6)
+                e["v"].append(w)
+        out[name] = e
     for f in [*VAR.glob("*.webp"), *VAR.glob("*.avif")]:  # rydd bort varianter av bilder som ikke finnes lenger
         n, _, w = f.stem.rpartition("-")
         full = f.suffix == ".avif" and n in out and w.isdigit() and int(w) == out[n]["w"]
@@ -264,7 +280,8 @@ def build_variants():
 
 
 def srcset(name, e, base):
-    parts = [f"{base}assets/img/r/{name}-{w}.webp {w}w" for w in e["v"]] + [f"{base}assets/img/{name}.webp {e['w']}w"]
+    orig = f"{base}assets/img/storrelse/{name[len('storrelse-'):]}.webp" if e.get("dir") == "storrelse" else f"{base}assets/img/{name}.webp"
+    parts = [f"{base}assets/img/r/{name}-{w}.webp {w}w" for w in e["v"]] + [f"{orig} {e['w']}w"]
     return ", ".join(parts)
 
 
@@ -317,15 +334,17 @@ def responsive_images(h, base, man):
     except Exception: return h
     for start, end, a, classes, in_picture in reversed(sc.imgs):
         src = a.get("src") or ""
-        m = re.fullmatch(re.escape(base) + r"assets/img/([\w-]+)\.webp", src)
+        m = re.fullmatch(re.escape(base) + r"assets/img/(storrelse/)?([\w-]+)\.webp", src)
         if not m or "srcset" in a or "${" in src: continue
-        name = m.group(1); e = man.get(name)
+        name = ("storrelse-" if m.group(1) else "") + m.group(2); e = man.get(name)
         if not e: continue
         tag = h[start:end]
         ctx = next((c for c in reversed(classes) if c in SIZES), None)
         if ctx == "feat" and "rev" in classes: ctx = "feat-rev"
         fixed = re.search(r"(?:^|;)\s*width:\s*(\d+)px", a.get("style") or "")  # fast bredde i style: bruk den
         sizes = a.get("sizes") or (f"{fixed.group(1)}px" if fixed else sizes_for(ctx, e))
+        if e.get("dir") == "storrelse" and "sizes" not in a:
+            sizes = "auto, (max-width: 900px) 92vw, 800px"  # bredden avhenger av zoom: nettleseren bruker den faktiske bredden (lazy)
         add = []
         if e["v"]: add += [f'srcset="{srcset(name, e, base)}"'] + ([] if "sizes" in a else [f'sizes="{sizes}"'])
         if "width" not in a: add += [f'width="{e["w"]}"', f'height="{e["h"]}"']
@@ -382,6 +401,39 @@ def js_version(name, mini):
     import hashlib
     return hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
 
+# ---------- lenker til butikken ----------
+# Hver lenke til skadedyrbutikken.no får utm_content som sier hvor på siden den står (meny, bunn, produktkort med
+# produktnavn, knapp eller tekst), så butikkens statistikk viser hvilke plasseringer som gir salg, og rel="sponsored".
+SHOP_A = re.compile(r'<a\b[^>]*href="https://(?:www\.)?skadedyrbutikken\.no[^"]*"[^>]*>')
+
+
+def shop_links(h):
+    hdr = re.search(r"<header\b.*?</header>", h, re.S)
+    ftr = re.search(r"<footer\b.*?</footer>", h, re.S)
+    def one(m):
+        tag = m.group(0)
+        href = re.search(r'href="([^"]*)"', tag).group(1)
+        cls = (re.search(r'class="([^"]*)"', tag) or [None, ""])[1].split()
+        if hdr and hdr.start() <= m.start() < hdr.end(): where = "meny"
+        elif ftr and ftr.start() <= m.start() < ftr.end(): where = "bunn"
+        elif "rc" in cls: where = "produktkort-" + href.split("?")[0].rstrip("/").rsplit("/", 1)[-1][:60]
+        elif "btn" in cls: where = "knapp"
+        else: where = "tekst"
+        if "utm_content=" not in href:
+            sep = "&amp;" if "&amp;" in href else ("&" if "?" in href else "?")
+            tag = tag.replace(f'href="{href}"', f'href="{href}{sep}utm_content={where}"', 1)
+        # Alle lenker til butikken merkes som reklame (rel="sponsored"), også i meny, bunn og på knapper:
+        # kryp.as og butikken eies av samme selskap, og Google skal ikke tolke lenkene som forsøk på å påvirke rangeringen.
+        rel = re.search(r'rel="([^"]*)"', tag)
+        vals = rel.group(1).split() if rel else []
+        for v in ("sponsored", "noopener"):
+            if v not in vals: vals.append(v)
+        tag = tag.replace(rel.group(0), f'rel="{" ".join(vals)}"', 1) if rel else tag[:-1] + f' rel="{" ".join(vals)}">'
+        return tag
+    return SHOP_A.sub(one, h)
+
+
+
 def main():
     css = minify_css((SITE / "assets/site.css").read_text(encoding="utf-8"))
     man = build_variants()
@@ -399,7 +451,8 @@ def main():
         h = p.read_text(encoding="utf-8")
         if 'http-equiv="refresh"' in h or "</head>" not in h:
             continue
-        base = "../" * rel.count("/")
+        base = "/" if rel == "404.html" else "../" * rel.count("/")  # 404-siden vises på alle adresser, så den bruker absolutte stier
+        h = shop_links(h)
         # Ved ny kjøring: legg CSS-lenken tilbake der blokken stod, så rekkefølgen i <head> (og dermed CSS-kaskaden) beholdes.
         h = BLOCK.sub(lambda _: f'<link rel="stylesheet" href="{base}assets/site.css">\n', h, count=1)
         h = GOOGLE_FONTS.sub("", h)

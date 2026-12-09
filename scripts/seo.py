@@ -134,7 +134,7 @@ def main():
     og_used = set()
     for p in sorted(SITE.rglob("*.html")):
         h = p.read_text(encoding="utf-8")
-        if 'http-equiv="refresh"' in h or p.name.startswith("google") or "<title>" not in h:
+        if 'http-equiv="refresh"' in h or p.name.startswith("google") or "<title>" not in h or p.name == "404.html":
             continue
         rel = p.relative_to(SITE).as_posix()
         u = url_of(p)
