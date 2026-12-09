@@ -275,6 +275,27 @@ details p{margin:12px 0 0;color:var(--mute);max-width:62ch}
   <div><b>Fri frakt over 1 499 kr</b><span>Faktura for bedrift og kommune</span></div>
 </div></div>
 
+<section class="band dark" id="hvadet"><div class="wrap">
+  <div class="head"><div><span class="kicker">Verktøy</span><h2>Finn ut hvilket dyr det er</h2></div>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="t-foto">Last opp bilde</button><button role="tab" aria-selected="false" data-tab="t-tegn">Velg tegn i stedet</button></div></div>
+  <div id="t-foto" class="idt" role="tabpanel">
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Ta eller velg et bilde</b><p class="mute small">Skarpt og ovenfra, gjerne med en mynt ved siden av for størrelse.</p>
+        <div class="drop" id="drop" tabindex="0" role="button"><div id="prev"></div><div class="dz"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="dzText">Slipp bildet her eller trykk for å velge</b><span class="small">JPG, PNG eller WEBP. Bildet sendes til en KI-tjeneste for analyse og lagres ikke. Ikke last opp bilder av personer.</span></div></div>
+        <input type="file" id="file" accept="image/*" hidden></div></li>
+      <li><span class="n">2</span><div><b>Hvor fant du det?</b><p class="mute small">Valgfritt, men det hjelper analysen.</p>
+        <select id="hint" aria-label="Hvor fant du det?"><option value="">Vet ikke</option><option>Kjøkken</option><option>Bad</option><option>Soverom eller seng</option><option>Loft eller kjeller</option><option>Ute eller på terrassen</option><option>Hytte</option></select></div></li>
+      <li><span class="n">3</span><div><b>Få svar</b><p class="mute small">Bildet sjekkes mot kjennetegnene i FHIs skadedyrhåndbok – først av en KI-bildemodell, så av en egen kvalitetskontroll. <a href="personvern.html#bildeanalyse" style="color:inherit">Slik behandles bildet</a>.</p>
+        <button class="btn y arrow" type="button" id="analyze" disabled>Analyser bildet </button></div></li>
+    </ol>
+    <div class="res" id="aiOut" aria-live="polite"><span class="kicker">Resultat</span><div class="top1">Start med et bilde</div><p class="mute" style="max-width:36ch">Du får forslag til art, hvor sikker vurderingen er, og hvilke kjennetegn den bygger på – med lenke til kilden.</p></div>
+  </div>
+  <div id="t-tegn" class="idt" role="tabpanel" hidden>
+    <div><p class="mute" style="max-width:46ch;margin-bottom:26px">Har du ikke bilde? Velg tegnene du har lagt merke til, så rangerer vi hvilke skadedyr som passer best.</p><div class="signs" id="signs"></div></div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+</div></section>
+
 <section class="band" id="start" style="padding-bottom:0"><div class="wrap">
   <div class="head"><div><span class="kicker">Start her</span><h2>De viktigste rådene</h2></div><p class="mute">Har du nettopp oppdaget noe? Disse guidene svarer på det folk oftest lurer på.</p></div>
   <ol class="starts"><li><a href="artikler/bli-kvitt-mus.html"><b>Bli kvitt mus i huset: steg for steg</b><span>Feller, tetting og rengjøring i riktig rekkefølge.</span></a></li><li><a href="artikler/tegn-pa-mus.html"><b>Tegn på mus i huset: slik vet du det</b><span>Bæsj, gnag, lyder og lukt: slik vet du det.</span></a></li><li><a href="artikler/bitt-om-natten.html"><b>Bitt i senga? Veggedyr, lopper eller midd</b><span>Veggedyr, lopper, midd eller mygg? Se hvor bittene sitter.</span></a></li><li><a href="artikler/sma-kryp-i-huset.html"><b>Små kryp i huset? Slik finner du ut hva det er</b><span>Støvlus, brødbiller, midd og mygg: finn ut hva det er.</span></a></li><li><a href="artikler/fukt-solvkre-skjeggkre.html"><b>Skjeggkre eller sølvkre? Forskjellen, og hva som virker</b><span>Slik skiller du dem, og hvorfor åte virker best.</span></a></li><li><a href="artikler/hvem-betaler-for-skadedyr.html"><b>Hvem betaler for skadedyr? Leie, sameie og forsikring</b><span>Leie, borettslag, sameie og forsikring.</span></a></li></ol>
@@ -304,27 +325,6 @@ details p{margin:12px 0 0;color:var(--mute);max-width:62ch}
   <div class="local">
     <div class="mapbox"><div id="map" class="map"></div><div class="mapbar"><button class="btn" type="button" data-locate>Finn meg</button><button class="btn" type="button" id="mapReset">Hele landet</button></div><p class="small mute">Kartdata: Kartverket (CC BY 4.0).</p></div>
     <div class="panel" id="panel" aria-live="polite"><p class="mute">Laster kart …</p></div>
-  </div>
-</div></section>
-
-<section class="band dark" id="hvadet"><div class="wrap">
-  <div class="head"><div><span class="kicker">Verktøy</span><h2>Finn ut hvilket dyr det er</h2></div>
-    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="t-foto">Last opp bilde</button><button role="tab" aria-selected="false" data-tab="t-tegn">Velg tegn i stedet</button></div></div>
-  <div id="t-foto" class="idt" role="tabpanel">
-    <ol class="steps">
-      <li><span class="n">1</span><div><b>Ta eller velg et bilde</b><p class="mute small">Skarpt og ovenfra, gjerne med en mynt ved siden av for størrelse.</p>
-        <div class="drop" id="drop" tabindex="0" role="button"><div id="prev"></div><div class="dz"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="dzText">Slipp bildet her eller trykk for å velge</b><span class="small">JPG, PNG eller WEBP. Bildet sendes til en KI-tjeneste for analyse og lagres ikke. Ikke last opp bilder av personer.</span></div></div>
-        <input type="file" id="file" accept="image/*" hidden></div></li>
-      <li><span class="n">2</span><div><b>Hvor fant du det?</b><p class="mute small">Valgfritt, men det hjelper analysen.</p>
-        <select id="hint" aria-label="Hvor fant du det?"><option value="">Vet ikke</option><option>Kjøkken</option><option>Bad</option><option>Soverom eller seng</option><option>Loft eller kjeller</option><option>Ute eller på terrassen</option><option>Hytte</option></select></div></li>
-      <li><span class="n">3</span><div><b>Få svar</b><p class="mute small">Bildet sjekkes mot kjennetegnene i FHIs skadedyrhåndbok – først av en KI-bildemodell, så av en egen kvalitetskontroll. <a href="personvern.html#bildeanalyse" style="color:inherit">Slik behandles bildet</a>.</p>
-        <button class="btn y arrow" type="button" id="analyze" disabled>Analyser bildet </button></div></li>
-    </ol>
-    <div class="res" id="aiOut" aria-live="polite"><span class="kicker">Resultat</span><div class="top1">Start med et bilde</div><p class="mute" style="max-width:36ch">Du får forslag til art, hvor sikker vurderingen er, og hvilke kjennetegn den bygger på – med lenke til kilden.</p></div>
-  </div>
-  <div id="t-tegn" class="idt" role="tabpanel" hidden>
-    <div><p class="mute" style="max-width:46ch;margin-bottom:26px">Har du ikke bilde? Velg tegnene du har lagt merke til, så rangerer vi hvilke skadedyr som passer best.</p><div class="signs" id="signs"></div></div>
-    <div class="res" id="res" aria-live="polite"></div>
   </div>
 </div></section>
 
@@ -398,14 +398,16 @@ details p{margin:12px 0 0;color:var(--mute);max-width:62ch}
 <section class="band" id="verktoy" style="padding-top:0"><div class="wrap">
   <div class="head"><div><span class="kicker">Verktøy og maler</span><h2>Gratis å bruke</h2></div></div>
   <div class="tools">
-    <a class="tool" href="#hvadet"><span class="tag">Interaktiv</span><b>Hva er det jeg ser?</b><span class="mute">Finn skadedyret ut fra tegnene du har sett.</span><span class="go arrow">Prøv nå </span></a>
+    <a class="tool" href="verktoy/diagnose.html"><span class="tag">Interaktiv</span><b>Hva er det? Fire spørsmål</b><span class="mute">Hvor, hva, når og hvor mye: få det mest sannsynlige svaret.</span><span class="go arrow">Start diagnosen </span></a>
     <a class="tool" href="verktoy/tett-huset.html"><span class="tag">Interaktiv</span><b>Tett huset før vinteren</b><span class="mute">Gå runden og få en handleliste.</span><span class="go arrow">Start sjekken </span></a>
     <a class="tool" href="verktoy/fellekalkulator.html"><span class="tag">Kalkulator</span><b>Hvor mange feller?</b><span class="mute">Antall og plassering ut fra boligen og sporene.</span><span class="go arrow">Regn ut </span></a>
     <a class="tool" href="verktoy/hvem-betaler.html"><span class="tag">Interaktiv</span><b>Hvem betaler?</b><span class="mute">Leier, borettslag eller sameie: finn ut hvem som har ansvaret.</span><span class="go arrow">Finn svaret </span></a>
     <a class="tool" href="artikler/for-du-ringer-skadedyrfirma.html"><span class="tag">Sjekkliste</span><b>Før du ringer et skadedyrfirma</b><span class="mute">Hva du bør spørre om, og hva protokollen skal vise.</span><span class="go arrow">Les sjekklisten </span></a>
     <a class="tool" href="verktoy/skadedyrlogg.html"><span class="tag">Mal · Bedrift</span><b>Logg for skadedyrkontroll</b><span class="mute">Ukentlig sjekkliste og funnlogg til internkontrollen.</span><span class="go arrow">Skriv ut </span></a>
     <a class="tool" href="verktoy/oppslag-til-beboere.html"><span class="tag">Mal · Borettslag</span><b>Oppslag til beboerne</b><span class="mute">Ferdig tekst om mus, rotter, veggedyr og mer til oppgangen.</span><span class="go arrow">Lag oppslag </span></a>
-    <a class="tool" href="artikler/veggedyr-pa-reise.html"><span class="tag">Guide</span><b>Sjekk hotellrommet</b><span class="mute">Veggedyr-sjekken som tar to minutter.</span><span class="go arrow">Les guiden </span></a>
+    <a class="tool" href="verktoy/reisesjekk.html"><span class="tag">Sjekkliste</span><b>Veggedyr på reise</b><span class="mute">Før, under og etter turen, med avkryssing.</span><span class="go arrow">Start sjekken </span></a>
+    <a class="tool" href="verktoy/hyttesjekk.html"><span class="tag">Sjekkliste</span><b>Steng hytta for vinteren</b><span class="mute">Så musene ikke flytter inn mens du er borte.</span><span class="go arrow">Start sjekken </span></a>
+    <a class="tool" href="verktoy/handleliste.html"><span class="tag">Kalkulator</span><b>Handleliste med pris</b><span class="mute">Velg problem og bolig, få antall og sum.</span><span class="go arrow">Lag listen </span></a>
     <a class="tool" href="#nyhetsbrev"><span class="tag">Månedlig</span><b>Skadedyrbrevet</b><span class="mute">Hva som er i sesong, før det blir et problem.</span><span class="go arrow">Meld deg på </span></a>
   </div>
 </div></section>

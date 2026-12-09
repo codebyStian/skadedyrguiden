@@ -1,7 +1,7 @@
 """SEO for alle sider i site/: canonical, Open Graph/Twitter, strukturerte data (JSON-LD), sitemap.xml, robots.txt og llms.txt.
 Kjøres etter page.py. Idempotent: alt legges mellom <!--seo--> og <!--/seo--> i <head>.
 SITE_URL settes når domenet er bestemt. PREVIEW=1 (standard) beholder noindex på alle sider."""
-import datetime, html as H, json, os, pathlib, re, sys
+import datetime, html as H, json, os, pathlib, re, subprocess, sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SITE = REPO / "site"
@@ -44,6 +44,23 @@ PERSONS = {
         ["Skadedyrbekjempelse", "Gnagere", "Veggedyr", "Insekter"]),
 }
 PERSON = PERSONS["kenneth-ervik"]
+
+
+def git_dates():
+    """Siste commit-dato for hver fil i site/ (fra git-historikken, ikke byggedatoen).
+    Uten riktig lastmod lærer Google seg å overse datoene i sitemap.xml, og nye endringer blir oppdaget senere."""
+    try:
+        out = subprocess.run(["git", "-C", str(REPO), "log", "--format=%x00%cs", "--name-only", "--", "site"],
+                             capture_output=True, text=True, timeout=120, check=True).stdout
+    except Exception:
+        return {}
+    dates, cur = {}, None
+    for line in out.splitlines():
+        if line.startswith("\0"):
+            cur = line[1:]
+        elif line and cur:
+            dates.setdefault(line, cur)   # nyeste commit kommer først
+    return dates
 
 
 def url_of(p):
@@ -131,10 +148,11 @@ def main():
         for s_ in e["articles"]: EP_BY_ART[s_] = e
     pages = []
     lastmod = {}
+    GIT = git_dates()
     og_used = set()
     for p in sorted(SITE.rglob("*.html")):
         h = p.read_text(encoding="utf-8")
-        if 'http-equiv="refresh"' in h or p.name.startswith("google") or "<title>" not in h:
+        if 'http-equiv="refresh"' in h or p.name.startswith("google") or "<title>" not in h or p.name == "404.html":
             continue
         rel = p.relative_to(SITE).as_posix()
         u = url_of(p)
@@ -279,6 +297,8 @@ def main():
             block = block.replace("<!--seo-->", f'<!--seo-->\n<meta name="robots" content="{robots}">', 1)
         h = h.replace("</head>", block + "\n</head>", 1)
         p.write_text(h, encoding="utf-8")
+        if u not in lastmod and GIT.get(f"site/{rel}"):
+            lastmod[u] = GIT[f"site/{rel}"]
         pr = "1.0" if rel == "index.html" else "0.8" if rel.startswith(("artikler/", "sporsmal")) else "0.6"
         if not hidden:
             pages.append((u, pr))

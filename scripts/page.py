@@ -118,21 +118,29 @@ def recs(key, camp, title="Riktig utstyr", compact=False, base="../"):
     """Produktkort valgt av produktagenten (scripts/products_match.py). Tom streng hvis ingen tips finnes."""
     items = recs_for(key)
     if not items: return ""
-    cards = "".join(f'''<a class="rc" href="{H.escape(utm(r["url"], camp))}" rel="sponsored noopener">
-<div class="rci">{rimg(r, base)}</div>
+    cards = "".join(f'''<a class="rc{" rc1" if n == 0 else ""}" href="{H.escape(utm(r["url"], camp))}" rel="sponsored noopener">
+<div class="rci">{rimg(r, base)}{'<span class="rcs">Start her</span>' if n == 0 and len(items) > 2 else ""}</div>
 <div class="rcb"><span class="rcr">{H.escape(r.get("role", ""))}</span><b>{H.escape(r["name"])}</b><span class="rcw">{H.escape(r.get("why", ""))}</span>
-<span class="rcp">{price(r.get("price"))}<i>Se produktet →</i></span></div></a>''' for r in items)
+<span class="rcp">{price(r.get("price"))}<i>Se produktet →</i></span></div></a>''' for n, r in enumerate(items))
     return f'''<section class="recs{" cmp" if compact else ""}"><div class="rch"><h2>{title}</h2><span class="small mute ad">{AD_LABEL}</span></div><div class="rcg">{cards}</div></section>'''
 
 
 def prod(title, text, cat, camp):
     return f'''<div class="prod"><div><b>{title}</b><span>{text}</span></div><a class="btn y arrow" href="{SHOP.format(cat,camp)}">Se utvalget </a></div>'''
 
+# Markerer avsnittet du leser i innholdslisten (bare på brede skjermer, der listen står i margen).
+TOC_JS = """<script>addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.toc');if(!t||!('IntersectionObserver' in window))return;const L=new Map([...t.querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a]));
+const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.removeAttribute('aria-current'));const a=L.get(e.target.id);a&&a.setAttribute('aria-current','true')}})},{rootMargin:'0px 0px -70% 0px'});
+L.forEach((a,id)=>{const h=document.getElementById(id);h&&o.observe(h)})})</script>"""
+
 ARTICLES = {}  # alle artikler bygges nå fra scripts/articles.py + content/artikler/
 
 # «Les også»: håndplukket etter tema, så hver artikkel får lenker fra artikler som faktisk handler om noe beslektet
 # (og ingen artikkel blir stående med bare én eller to lenker inn). Resten fylles fra samme kategori og region.
 RELATED = {
+    "manedens-skadedyr-januar": ["maur-pa-kjokkenet", "kakerlakk", "klesmoll-og-pelsbille"],
+    "fuglemating-uten-rotter": ["rotter-i-huset", "tegn-pa-mus", "tett-huset-mot-mus"],
+    "insekter-i-veden": ["husbukk", "stripet-borebille", "stokkmaur-eller-skogsmaur"],
     "husbukk": ["stripet-borebille", "stokkmaur-eller-skogsmaur", "fukt-solvkre-skjeggkre"],
     "stripet-borebille": ["husbukk", "fukt-solvkre-skjeggkre", "klesmoll-og-pelsbille"],
     "stokkmaur-eller-skogsmaur": ["maur-pa-kjokkenet", "husbukk", "vepsebol"],
@@ -336,6 +344,8 @@ PRIVACY = '''<section class="band"><div class="wrap art">
 </div></section>
 '''.replace("{COMPANY}", COMPANY)
 
+
+
 A11Y = '''<section class="band"><div class="wrap art">
 <span class="kicker">Tilgjengelighet</span><h1>Tilgjengelighetserklæring</h1>
 <p class="lead">Kryp.as skal kunne brukes av alle, også med skjermleser, tastatur, forstørrelse eller på en liten skjerm. Målet er at sidene oppfyller WCAG 2.1 på nivå AA, slik forskrift om universell utforming av IKT krever, og vi følger også WCAG 2.2 der vi kan.</p>
@@ -429,6 +439,8 @@ def regional_pages():
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     from articles import ARTICLES as RA, REGION_ARTICLES, EXTRA
     from tools import TOOLS
+    from tools_extra import TOOLS_EXTRA
+    TOOLS = {**TOOLS, **{k: (t, d, f()) for k, (t, d, f) in TOOLS_EXTRA.items()}}
     RN = {"ost": "Østlandet", "sor": "Sørlandet", "vest": "Vestlandet", "midt": "Trøndelag", "nord": "Nord-Norge"}
     CHECK = {"fukt-solvkre-skjeggkre": "Sølvkre eller skjeggkre?", "stokkmaur-eller-skogsmaur": "Stokkmaur eller skogsmaur?", "vepsebol": "Veps, humle eller bie?",
              "humler-og-bier-i-veggen": "Humle, bie eller veps?", "husbukk": "Husbukk eller borebille?", "stripet-borebille": "Borebille eller husbukk?",
@@ -462,8 +474,9 @@ def regional_pages():
         body = _re.sub(r"<h2>(.*?)</h2>", _h2, a["body"])
         if cmpb: body = body.replace("</p>", "</p>" + cmpb, 1)
         body = tables_a11y(body)
-        toc = ('<nav class="toc" aria-label="Innhold"><b>I denne artikkelen</b><ol>' + "".join(f'<li><a href="#{i}">{H.escape(t)}</a></li>' for i, t in heads) +
-               ('<li><a href="#vanlige-sporsmal">Vanlige spørsmål</a></li>' if a.get("faq") else "") + '</ol></nav>') if len(heads) >= 4 else ""
+        # Innholdslisten står øverst, og på brede skjermer følger den med i margen mens du leser (CSS: .toc .tocin sticky).
+        toc = ('<nav class="toc" aria-label="Innhold"><div class="tocin"><b>I denne artikkelen</b><ol>' + "".join(f'<li><a href="#{i}">{H.escape(t)}</a></li>' for i, t in heads) +
+               ('<li><a href="#vanlige-sporsmal">Vanlige spørsmål</a></li>' if a.get("faq") else "") + '</ol></div></nav>' + TOC_JS) if len(heads) >= 4 else ""
         faq = ('<h2 id="vanlige-sporsmal">Vanlige spørsmål</h2><div class="faqs">' +
                "".join(f'<details><summary>{H.escape(qq)}</summary><p>{aa}</p></details>' for qq, aa in a["faq"]) + '</div>') if a.get("faq") else ""
         kort = ('<aside class="kort" aria-label="Kort fortalt"><b>Kort fortalt</b><ul>' + "".join(f"<li>{H.escape(k)}</li>" for k in a["kort"]) + '</ul></aside>') if a.get("kort") else ""
@@ -478,10 +491,9 @@ def regional_pages():
 <div><span class="kicker">{a["cat"]} · {a["min"]} min · {regs}</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{H.escape(a["title"])}</h1><p class="mute" style="font-size:19px;max-width:46ch">{H.escape(a["lead"])}</p><div class="meta"><span>Av <a href="../forfatter/{AUTHORS[a.get("author", "kenneth-ervik")]["slug"]}.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{AUTHORS[a.get("author", "kenneth-ervik")]["name"]}</a>, {AUTHORS[a.get("author", "kenneth-ervik")]["titles"][0].lower()}</span><span>Oppdatert <time datetime="{upd}">{d.day}. {MND[d.month - 1]} {d.year}</time></span>{reviewed(a)}</div>{chk}</div>
 <div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a["img"]}.webp" alt="{alt}" fetchpriority="high" onerror="this.parentNode.dataset.ph=1;this.remove()"></div>
 </div></section>
-<article class="band"><div class="art">{hub_link(a["slug"])}{kort}{pod}{toc}{body}
+<div class="readbar" aria-hidden="true"></div><article class="band"><div class="art">{hub_link(a["slug"])}{kort}{pod}{toc}{body}
 {box}
 {kjenn(a["slug"])}
-{(f'<div class="box"><b>Vil du ha en trinn-for-trinn-guide?</b>Skadedyrbutikken har en egen guide til dette: <a href="{H.escape(a["guide"][1])}" rel="noopener">{H.escape(a["guide"][0])} →</a></div>') if a.get("guide") else ""}
 {recs("art:" + a["slug"], "art-" + a["slug"]) or (prod(*a["prod"], "art-" + a["slug"]) if a["prod"] else "")}
 {faq}
 <h2 id="kilder">Kilder</h2><ul class="small src">{"".join(f'<li><a href="{u}" rel="noopener">{H.escape(t)}</a></li>' for t, u in a["sources"])}</ul>
@@ -503,6 +515,23 @@ def regional_pages():
         f.write_text(head(title + " – Kryp.as", desc, "../") + body + r + foot("../"), encoding="utf-8")
 
 
+NOT_FOUND = """<section class="band"><div class="wrap art">
+<span class="kicker">Fant ikke siden</span><h1>Her var det tomt</h1>
+<p class="lead">Siden du lette etter, finnes ikke lenger, eller adressen er skrevet litt feil. Kanskje har den flyttet. Prøv søket, eller start et av stedene under.</p>
+<p><button class="btn y" type="button" data-search>Søk i Kryp.as</button></p>
+<h2>Mange starter her</h2>
+<ul>{POPULAR}</ul>
+<h2>Andre steder å starte</h2>
+<ul><li><a href="/leksikon/">Kjenn igjen dyret</a> – leksikon med bilder og kjennetegn</li>
+<li><a href="/#hvadet">Hva er det?</a> – last opp et bilde og få forslag til art</li>
+<li><a href="/tema/">Temaer</a> – mus og rotter, småkryp inne, hytta, hage og tomt</li>
+<li><a href="/sporsmal-og-svar.html">Spørsmål og svar</a></li>
+<li><a href="/">Til forsiden</a></li></ul>
+<p class="small mute">Fant du en lenke som ikke virker? Skriv til <a href="mailto:post@skadedyrbutikken.no?subject=D%C3%B8d%20lenke%20p%C3%A5%20Kryp.as">post@skadedyrbutikken.no</a>, så retter vi den.</p>
+</div></section>
+"""
+POPULAR_404 = ["bli-kvitt-mus", "tegn-pa-mus", "fukt-solvkre-skjeggkre", "rotter-i-huset", "veggedyr-hjemme", "musefeller"]
+
 if __name__ == "__main__":
     regional_pages()
     import extra, lexicon; lexicon.BOOK = book_card; extra.build(head, foot, prod, recs); extra.newsletter_pages(head, foot); extra.credits_page(head, foot); extra.articles_index(head, foot)
@@ -514,6 +543,9 @@ if __name__ == "__main__":
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")
     author_pages(head, foot, _ALL)
+    _T = {a["slug"]: a["title"] for a in _ALL}
+    (ROOT / "404.html").write_text(head("Fant ikke siden – Kryp.as", "Siden finnes ikke. Søk i Kryp.as eller start med de mest leste artiklene om skadedyr.", "/")
+        + NOT_FOUND.replace("{POPULAR}", "".join(f'<li><a href="/artikler/{s}.html">{H.escape(_T[s])}</a></li>' for s in POPULAR_404 if s in _T)) + foot("/"), encoding="utf-8")
     (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
     (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")

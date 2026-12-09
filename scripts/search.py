@@ -33,7 +33,7 @@ def main():
     for p in sorted(SITE.rglob("*.html")):
         rel = p.relative_to(SITE).as_posix()
         h = p.read_text(encoding="utf-8")
-        if 'http-equiv="refresh"' in h or rel.startswith(("nyhetsbrev/", "google")) or rel.endswith(".email.html"):
+        if 'http-equiv="refresh"' in h or rel.startswith(("nyhetsbrev/", "google")) or rel.endswith(".email.html") or rel == "404.html":
             continue
         if rel.startswith("artikler/") and rel != "artikler/index.html":
             e = page_entry(rel, h, "Artikkel")

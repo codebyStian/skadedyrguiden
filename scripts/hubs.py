@@ -21,9 +21,9 @@ HUBS = [
                 ("Mus i huset", ["bli-kvitt-mus", "mus-om-hosten", "rengjoring-etter-mus", "smagnagerar", "mus-pa-garden"]),
                 ("Fange og holde dem ute", ["musefeller", "tett-huset-mot-mus", "husrad-mot-mus", "ultralyd-mot-mus"]),
                 ("Bil, bobil og båt", ["mus-i-bilen"]),
-                ("Rotter", ["rotter-i-huset", "rotter-i-byen"])],
+                ("Rotter", ["rotter-i-huset", "rotter-i-byen", "fuglemating-uten-rotter"])],
      "species": ["husmus", "skogmus", "rodmus", "brunrotte"],
-     "tools": [("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?")]},
+     "tools": [("diagnose", "Hva er det? Diagnose på fire spørsmål"), ("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?"), ("handleliste", "Handleliste med pris")]},
     {"slug": "hytta", "name": "Skadedyr på hytta",
      "h1": "Skadedyr på hytta: steng riktig, åpne trygt",
      "seo_title": "Skadedyr på hytta: mus, rengjøring og vinterstenging",
@@ -34,10 +34,10 @@ HUBS = [
      "start": ["hytta-ved-sjoen", "fjellhytta", "rengjoring-etter-mus"],
      "groups": [("Steng og åpne hytta", ["hytta-ved-sjoen", "fjellhytta", "tett-huset-mot-mus", "mus-om-hosten"]),
                 ("Etter musebesøk", ["rengjoring-etter-mus", "musebaesj", "musefeller", "smagnagerar"]),
-                ("Denne måneden", ["manedens-skadedyr-desember"]),
+                ("Denne måneden", ["manedens-skadedyr-desember", "manedens-skadedyr-januar"]),
                 ("Ute på tomta", ["hoggorm", "flatt-langs-kysten", "maker-pa-taket"])],
      "species": ["skogmus", "husmus", "skogflatt"],
-     "tools": [("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?")]},
+     "tools": [("hyttesjekk", "Sjekkliste: steng hytta for vinteren"), ("tett-huset", "Sjekkliste: tett huset mot mus"), ("fellekalkulator", "Hvor mange musefeller trenger du?")]},
     {"slug": "smakryp-inne", "name": "Småkryp inne",
      "h1": "Småkryp inne: kjøkken, bad og soverom",
      "seo_title": "Småkryp i huset: maur, møll, skjeggkre og veggedyr",
@@ -49,10 +49,10 @@ HUBS = [
      "groups": [("Kjøkkenet", ["sma-kryp-i-huset", "maur-pa-kjokkenet", "melmoll-i-kjokkenskapet", "kakerlakk"]),
                 ("Bad, kjeller og fukt", ["fukt-solvkre-skjeggkre", "tusenbein-og-skrukketroll"]),
                 ("Soverom og klær", ["bitt-om-natten", "veggedyr-hjemme", "veggedyr-pa-reise", "klesmoll-og-pelsbille"]),
-                ("Ufarlige gjester", ["edderkopper-i-huset", "fluer-om-hosten", "spissmus"]),
-                ("Denne måneden", ["manedens-skadedyr-desember"])],
+                ("Ufarlige gjester", ["edderkopper-i-huset", "fluer-om-hosten", "insekter-i-veden", "spissmus"]),
+                ("Denne måneden", ["manedens-skadedyr-desember", "manedens-skadedyr-januar"])],
      "species": ["skjeggkre", "solvkre", "svart-jordmaur", "melmoll", "tysk-kakerlakk", "klesmoll", "brun-pelsbille", "loftsflue", "stor-husedderkopp", "tusenbein", "skrukketroll", "veggedyr", "svaletege"],
-     "tools": []},
+     "tools": [("diagnose", "Hva er det? Diagnose på fire spørsmål"), ("reisesjekk", "Sjekkliste: veggedyr på reise")]},
     {"slug": "treskadedyr", "name": "Treskadedyr og huset",
      "h1": "Treskadedyr og skader på huset",
      "seo_title": "Treskadedyr: husbukk, borebille og stokkmaur i huset",
@@ -61,7 +61,7 @@ HUBS = [
      "intro": ["Insekter som lever i treverk, kan gjøre skade på bærende konstruksjoner over tid. Tidlige tegn er små hull, fint borestøv eller sagmugg – og noen ganger lyder fra takbjelkene.",
                "Her finner du artiklene om treskadedyr og om andre dyr som kan gjøre skade på selve huset, og hva du bør vite når du kjøper eller selger bolig."],
      "start": ["husbukk", "stripet-borebille", "stokkmaur-eller-skogsmaur"],
-     "groups": [("Insekter i treverket", ["husbukk", "stripet-borebille", "stokkmaur-eller-skogsmaur"]),
+     "groups": [("Insekter i treverket", ["husbukk", "stripet-borebille", "stokkmaur-eller-skogsmaur", "insekter-i-veden"]),
                 ("Dyr i vegger og på loftet", ["humler-og-bier-i-veggen", "flaggermus-pa-loftet", "mus-i-veggen"]),
                 ("Kjøp og salg", ["skadedyr-ved-boligkjop"])],
      "species": ["husbukk", "stripet-borebille", "stokkmaur", "rod-skogsmaur"],
@@ -75,7 +75,7 @@ HUBS = [
                "Her er rådene om dyr i hagen og på tomta: når et vepsebol må fjernes, hvordan du tar brunsnegl, hva du har lov til med grevling og måker, og hvordan du unngår flått- og ormebitt."],
      "start": ["vepsebol", "brunskogsnegl", "flatt-langs-kysten"],
      "groups": [("Veps, humler og bier", ["vepsebol", "humler-og-bier-i-veggen"]),
-                ("Hagen", ["vand-i-hagen", "brunskogsnegl", "grevling-pa-tomta"]),
+                ("Hagen", ["vand-i-hagen", "brunskogsnegl", "grevling-pa-tomta", "fuglemating-uten-rotter"]),
                 ("Tur og uteliv", ["flatt-langs-kysten", "hoggorm"]),
                 ("Fugler og flaggermus", ["maker-pa-taket", "flaggermus-pa-loftet"])],
      "species": ["vand", "grevling", "humler", "hoggorm", "flaggermus", "stikkeveps", "kjempetreveps", "skogflatt", "rod-skogsmaur"],
@@ -113,11 +113,14 @@ for _h in HUBS:
 
 
 def build(head, foot, root, articles, species_names):
+    from icons import icon
+    import extra
+    SPID = {v: k for k, v in extra.SLUG.items()}  # leksikonslug -> art-id, for ikonet
     """Skriver site/tema/<slug>.html og site/tema/index.html. articles: slug -> artikkel; species_names: leksikonslug -> navn."""
     out = root / "tema"; out.mkdir(exist_ok=True)
 
     def card(a, i=1):
-        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        load = 'decoding="async"' if i == 0 else 'loading="lazy"'  # teksten er det største elementet (LCP), så bildet skal ikke få høy prioritet
         return (f'<a href="../artikler/{a["slug"]}.html"><div class="ph" data-label="{H.escape(a["cat"])}"><img src="../assets/img/{a.get("img") or "hero"}.webp" alt="" {load} '
                 f'onerror="this.parentNode.dataset.ph=1;this.remove()"></div><span class="small mute">{H.escape(a["cat"])} · {a["min"]} min</span>'
                 f'<b>{H.escape(a["title"])}</b><span class="mute" style="font-size:15px">{H.escape(a.get("lead", "")[:130])}…</span></a>')
@@ -130,7 +133,7 @@ def build(head, foot, root, articles, species_names):
         groups = [(t, [articles[s] for s in g if s in articles]) for t, g in h["groups"]]
         sp = [(s, species_names[s]) for s in h["species"] if s in species_names]
         others = [x for x in HUBS if x is not h]
-        sp_li = "".join(f'<li><a href="../leksikon/{s}.html">{H.escape(n)}</a></li>' for s, n in sp)
+        sp_li = "".join(f'<li><a href="../leksikon/{s}.html">{icon(SPID.get(s, s), 22)} {H.escape(n)}</a></li>' for s, n in sp)
         sp_html = f'<div class="hubgrp"><h2>Kjenn igjen dyret</h2><ul class="hublist">{sp_li}</ul></div>' if sp else ""
         tool_li = "".join(f'<li><a href="../verktoy/{s}.html">{H.escape(t)}</a></li>' for s, t in h["tools"])
         tool_html = f'<div class="hubgrp"><h2>Verktøy</h2><ul class="hublist">{tool_li}</ul></div>' if h["tools"] else ""

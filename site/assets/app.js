@@ -229,7 +229,7 @@
     svg.setAttribute("viewBox", `0 0 ${HW} ${HH}`); svg.setAttribute("preserveAspectRatio", "xMidYMid slice"); svg.setAttribute("aria-hidden", "true");
     svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1";
     const defs = mk("defs", {});
-    const mask = (id, href) => { const m = mk("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: HW, height: HH }, defs); mk("image", { href, x: 0, y: 0, width: HW, height: HH }, m); };
+    const mask = (id, href) => { const m = mk("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: HW, height: HH }, defs); mk("image", { "data-href": href, x: 0, y: 0, width: HW, height: HH }, m); };
     mask("hmCanopy", "assets/img/hero-canopy.webp"); mask("hmGround", "assets/img/hero-ground.webp");
     const filt = (id) => { const f = mk("filter", { id, x: 0, y: 0, width: "100%", height: "100%", "color-interpolation-filters": "sRGB" }, defs); return { s: mk("feColorMatrix", { type: "saturate", values: "1", result: "s" }, f), h: mk("feColorMatrix", { type: "hueRotate", values: "0", in: "s" }, f) }; };
     const fCan = filt("hfCan"), fGr = filt("hfGr");
@@ -242,8 +242,8 @@
     mk("feMerge", {}, glow).append(...["b", "SourceGraphic"].map((i) => { const n = document.createElementNS(NS, "feMergeNode"); n.setAttribute("in", i); return n; }));
     const sunG = mk("radialGradient", { id: "hfSun" }, defs);
     mk("stop", { offset: "0", "stop-color": "#fff2c4", "stop-opacity": "1" }, sunG); mk("stop", { offset: "1", "stop-color": "#fff2c4", "stop-opacity": "0" }, sunG);
-    const canopy = mk("g", {}); mk("image", { href: "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfCan)", mask: "url(#hmCanopy)" }, canopy);
-    const ground = mk("g", {}); mk("image", { href: "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfGr)", mask: "url(#hmGround)" }, ground);
+    const canopy = mk("g", {}); mk("image", { "data-href": "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfCan)", mask: "url(#hmCanopy)" }, canopy);
+    const ground = mk("g", {}); mk("image", { "data-href": "assets/img/hero.webp", x: 0, y: 0, width: HW, height: HH, filter: "url(#hfGr)", mask: "url(#hmGround)" }, ground);
     const frostC = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#f4f9fc", opacity: 0 }, mk("g", { mask: "url(#hmCanopy)" }));
     const frostG = mk("rect", { x: 0, y: 0, width: HW, height: HH, fill: "#f4f9fc", opacity: 0 }, mk("g", { mask: "url(#hmGround)" }));
     const snow = mk("rect", { x: 0, y: 560, width: HW, height: 304, fill: "url(#hfSnow)", opacity: 0 });
@@ -262,7 +262,9 @@
     const s = season(), dayF = dayFactor(), E = heroEls;
     const cur = heroImg.currentSrc || heroImg.src || "";
     const name = heroImg.dataset.n || "hero";
-    const aligned = !/-m\.webp$/.test(cur);   // telefonutsnittet er et annet utsnitt, så der legges ingenting over
+    const aligned = !/-m\.(webp|avif)$/.test(cur);   // telefonutsnittet er et annet utsnitt, så der legges ingenting over
+    // Løvkrone og bakke trenger hele hero.webp (197 KB) og to masker: hentes først når de faktisk vises (ikke på mobil).
+    if (aligned && name === "hero") heroSvg.querySelectorAll("image[data-href]").forEach((i) => { i.setAttribute("href", i.dataset.href === "assets/img/hero.webp" && cur ? cur : i.dataset.href); i.removeAttribute("data-href"); });   // samme fil som bildet som vises: ingen ny nedlasting
     const cf = CANOPY_FX[s], gf = GROUND_FX[s];
     E.canopy.style.display = aligned && name === "hero" && cf ? "" : "none";
     E.ground.style.display = aligned && name === "hero" && gf ? "" : "none";
@@ -296,10 +298,11 @@
   }
   const SEASON_KICK = { winter: "Vintersesong: musene har funnet vinterkvarter", spring: "Vårsesong: vepsene er på vei ut", summer: "Sommersesong: insektene er ute", autumn: "Høstsesong: musene leter etter vinterkvarter" };
   if (!loc) { const hk = $("#heroKicker"); if (hk) hk.textContent = SEASON_KICK[season()]; }
-  buildHeroSvg(); heroLight();
+  // Lys- og årstidslaget bygges etter at siden er lastet, så forsidebildet (LCP) tegnes uten å vente på SVG-arbeidet.
+  afterLoad(() => { buildHeroSvg(); heroLight(); });
   setInterval(heroLight, 60000);
   setInterval(() => { if (heroWinOn.length && dayFactor() < 0.5) { const i = Math.random() * heroWinOn.length | 0; heroWinOn[i] = !heroWinOn[i]; heroLight(); } }, 40000);
-  heroImg?.addEventListener("load", heroLight);
+  heroImg?.addEventListener("load", () => { if (heroSvg) heroLight(); });
 
   /* ---------- kart ---------- */
   let svg, vb, cur = null;
