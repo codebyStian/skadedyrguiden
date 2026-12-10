@@ -1,0 +1,24 @@
+name: Sjekk bygging (pull request)
+
+# Bygger hele nettstedet uten å publisere, og stopper PR-en hvis en offentlig side mangler Markdown-versjon
+# eller ikke står i agents.md (se scripts/agent_md.py).
+on:
+  pull_request:
+    branches: [main]
+    paths: ["site/**", "scripts/**", "content/**", "kb/**", ".github/workflows/pages.yml", ".github/workflows/check.yml"]
+
+permissions: { contents: read }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow rjsmin
+      - name: Build pages + SEO + performance + Markdown for agents
+        env: { PREVIEW: "0" }
+        run: python scripts/page.py && SITE_URL=https://kryp.as python scripts/seo.py && python scripts/search.py && python scripts/perf.py && python scripts/agent_md.py
+      - name: Check Markdown for agents
+        run: python scripts/agent_md.py --check

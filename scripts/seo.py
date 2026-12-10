@@ -306,9 +306,12 @@ def main():
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{lastmod.get(u, TODAY)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in pages) + "</urlset>\n", encoding="utf-8")
     # AI-søk (GEO): søkemotorer og KI-assistenter skal få lese og sitere alt offentlig innhold.
-    bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+    # Markdown-versjonene (agent_md.py) er for KI-agenter. Googlebot og Bingbot skal ikke indeksere dem som duplikater av HTML-sidene.
+    search = ["Googlebot", "Bingbot"]
+    bots = ["Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
             "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "CCBot", "meta-externalagent", "DuckAssistBot"]
-    (SITE / "robots.txt").write_text("".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
+    (SITE / "robots.txt").write_text("".join(f"User-agent: {b}\n" for b in search) + "Allow: /\nDisallow: /*.md$\n\n"
+                                     + "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
                                      f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     plain = lambda x: re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
     allart = ARTICLES + EXTRA
@@ -317,7 +320,8 @@ def main():
              "- FHIs skadedyrstatistikk gjelder 11 utvalgte skadeinsekter. Mus og rotter er ikke med.",
              "- Fra juni 2026 er det forbudt å selge musegift til privatpersoner i Norge (FHI).",
              f"- Redaksjonelle prinsipper: {BASE}/om-kryp.html",
-             f"- Fulltekst av alle artikler: {BASE}/llms-full.txt", "",
+             f"- Fulltekst av alle artikler: {BASE}/llms-full.txt",
+             f"- Hver side finnes også som Markdown: bytt .html med .md (forsiden: {BASE}/index.md). Oversikt over alle: {BASE}/agents.md", "",
              "## Artikler"] + [f"- [{a['title']}]({BASE}/artikler/{a['slug']}.html): {a.get('desc') or a.get('lead', '')}" for a in allart] + ["", "## Oppslag",
              f"- [Spørsmål og svar]({BASE}/sporsmal-og-svar.html)", f"- [Skadedyrleksikon]({BASE}/leksikon/)", f"- [Fellekalkulator]({BASE}/verktoy/fellekalkulator.html)",
              f"- [Tett huset-sjekkliste]({BASE}/verktoy/tett-huset.html)", f"- [Hvem betaler for skadedyr?]({BASE}/verktoy/hvem-betaler.html)", f"- [Logg for skadedyrkontroll]({BASE}/verktoy/skadedyrlogg.html)", f"- [Oppslag til beboere]({BASE}/verktoy/oppslag-til-beboere.html)", f"- [Podkast]({BASE}/podkast.html)", f"- [Om Kryp.as]({BASE}/om-kryp.html)"]
