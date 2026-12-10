@@ -346,4 +346,34 @@ def main():
     print("seo:", len(pages), "pages", "PREVIEW" if PREVIEW else "LIVE", BASE)
 
 
+# Microsoft Clarity (besøksstatistikk, varmekart og opptak av økter). Legges i <head> på alle publiserte sider,
+# også 404, men ikke i PREVIEW-bygg. Samtykke settes til «denied», så Clarity kjører uten informasjonskapsler
+# for alle besøkende (det samme Microsoft gjør automatisk i EØS). Se personvern.html#statistikk.
+CLARITY_ID = "zr206bw6g4"
+CLARITY = ('<!--clarity--><script>\n'
+           '    (function(c,l,a,r,i,t,y){\n'
+           '        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n'
+           '        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";\n'
+           '        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n'
+           f'    }})(window, document, "clarity", "script", "{CLARITY_ID}");\n'
+           '    clarity("consentv2", {ad_Storage: "denied", analytics_Storage: "denied"});\n'
+           '</script><!--/clarity-->')
+
+
+def add_clarity():
+    n = 0
+    for p in sorted(SITE.rglob("*.html")):
+        h = p.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in h or p.name.startswith("google") or "</head>" not in h:
+            continue
+        h2 = re.sub(r"\n?<!--clarity-->.*?<!--/clarity-->", "", h, flags=re.S)
+        if not PREVIEW:
+            h2 = h2.replace("</head>", CLARITY + "\n</head>", 1)
+            n += 1
+        if h2 != h:
+            p.write_text(h2, encoding="utf-8")
+    print("seo: Clarity på", n, "sider")
+
+
 main()
+add_clarity()

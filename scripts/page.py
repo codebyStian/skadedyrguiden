@@ -316,15 +316,19 @@ def authors_section():
 
 PRIVACY = '''<section class="band"><div class="wrap art">
 <span class="kicker">Personvern</span><h1>Personvernerklæring</h1>
-<p class="lead">Kryp.as samler inn så lite som mulig. Vi har ingen analyseverktøy, ingen annonser og ingen sporing, og vi setter ingen informasjonskapsler (cookies). Her står det hva som skjer når du bruker sidene og verktøyene.</p>
-<p class="small mute">Sist oppdatert 28. november 2026</p>
+<p class="lead">Kryp.as samler inn så lite som mulig. Vi har ingen annonser, og vi setter ingen informasjonskapsler (cookies). For å gjøre sidene bedre bruker vi Microsoft Clarity til å se hvordan sidene brukes. Her står det hva som skjer når du bruker sidene og verktøyene.</p>
+<p class="small mute">Sist oppdatert 10. desember 2026</p>
 <h2 id="ansvarlig">Hvem er ansvarlig?</h2>
 <p>Behandlingsansvarlig er {COMPANY}. Spørsmål om personvern sender du til <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a>.</p>
 <h2 id="lese">Når du leser sidene</h2>
 <p>Kryp.as ligger på GitHub Pages (GitHub Inc., USA). Som alle nettjenester mottar GitHub IP-adressen din for å kunne sende deg siden, og kan lagre den i logger for drift og sikkerhet. Vi har ikke tilgang til disse loggene og bruker dem ikke. GitHub opplyser at overføringer til USA skjer etter EU–US Data Privacy Framework. Se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubs personvernerklæring</a>.</p>
-<p>Skrifter, bilder, lyd og skript hentes fra kryp.as selv. Siden henter ikke noe fra Google eller andre tredjeparter når du leser.</p>
+<p>Skrifter, bilder, lyd og skript hentes fra kryp.as selv, med ett unntak: statistikkskriptet fra Microsoft Clarity (se under). Ellers henter siden ikke noe fra Google eller andre tredjeparter når du leser.</p>
+<h2 id="statistikk">Besøksstatistikk med Microsoft Clarity</h2>
+<p>Vi bruker Microsoft Clarity fra Microsoft Corporation (USA) for å forstå hvordan sidene blir brukt, og hva vi bør gjøre bedre. Clarity registrerer hvordan du bruker siden: hvilke sider du ser, klikk, rulling og musebevegelser, omtrent hvor i verden du er (land), og hva slags enhet og nettleser du bruker. Ut fra dette lager Clarity varmekart og opptak av økter som vi kan spille av. Det du skriver i skjemafelt, blir skjult før noe sendes til Microsoft.</p>
+<p>Clarity setter ingen informasjonskapsler hos oss. Derfor blir besøkene dine ikke koblet sammen fra side til side eller fra gang til gang. Opptakene slettes etter 30 dager, og samlet statistikk og varmekart etter 9 måneder. Grunnlaget er vår berettigede interesse i å forbedre nettstedet (personvernforordningen artikkel 6 nr. 1 bokstav f). Microsoft opplyser at overføringer til USA skjer etter EU–US Data Privacy Framework. Se <a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener">Microsofts personvernerklæring</a>.</p>
+<p>Vil du ikke være med i statistikken, kan du blokkere clarity.ms med en innholdsblokkerer i nettleseren. Sidene virker like godt uten.</p>
 <h2 id="nettleseren">Det som lagres i nettleseren din</h2>
-<p>Vi bruker ikke informasjonskapsler. Noen verktøy lagrer et valg i nettleserens lokale lagring (localStorage), men bare når du selv gjør valget. Det sendes ikke til oss.</p>
+<p>Vi bruker ikke informasjonskapsler, heller ikke til statistikk. Noen verktøy lagrer et valg i nettleserens lokale lagring (localStorage), men bare når du selv gjør valget. Det sendes ikke til oss.</p>
 <ul><li><b>sg-loc</b> og <b>sg-hero</b>: stedet du har valgt med «Vis det som gjelder der jeg bor», og bildet som hører til. Slettes med knappen «Glem» ved siden av stedet.</li>
 <li><b>sg-fx</b>: at du har stoppet animasjonen øverst på forsiden.</li></ul>
 <p>Du kan også slette alt i nettleserens innstillinger for nettstedsdata.</p>
@@ -547,7 +551,7 @@ if __name__ == "__main__":
     (ROOT / "404.html").write_text(head("Fant ikke siden – Kryp.as", "Siden finnes ikke. Søk i Kryp.as eller start med de mest leste artiklene om skadedyr.", "/")
         + NOT_FOUND.replace("{POPULAR}", "".join(f'<li><a href="/artikler/{s}.html">{H.escape(_T[s])}</a></li>' for s in POPULAR_404 if s in _T)) + foot("/"), encoding="utf-8")
     (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr, skrevet av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
-    (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
+    (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen annonser og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")
     (ROOT / "data" / "episodes.json").write_text(json.dumps([{"n": e["n"], "title": e["title"], "articles": e["articles"]} for e in reversed(episodes()) if e["audio"]], ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "podkast.html").write_text(head("Podkast om skadedyr: Kryp & kunnskap – Kryp.as", "Podkast om skadedyr i hus, hage og hytte. Marte og Jonas tar ett skadedyr per episode, med råd fra fagartiklene på Kryp.as.", "") + PODCAST_T.replace("{PLAYER}", player()).replace("{EPISODES}", episode_list()) + foot(""), encoding="utf-8")
