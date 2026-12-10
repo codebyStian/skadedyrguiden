@@ -34,7 +34,7 @@ jobs:
         run: python scripts/shop_images.py || true
       - name: Build pages + SEO + performance
         env: { SITE_URL: "${{ vars.SITE_URL }}", PREVIEW: "${{ vars.PREVIEW || '0' }}" }
-        run: python scripts/page.py && SITE_URL="${SITE_URL:-https://kryp.as}" python scripts/seo.py && python scripts/search.py && python scripts/perf.py && python scripts/agent_md.py
+        run: python scripts/page.py && SITE_URL="${SITE_URL:-https://kryp.as}" python scripts/seo.py && python scripts/search.py && python scripts/perf.py && SITE_URL="${SITE_URL:-https://kryp.as}" python scripts/agent_md.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

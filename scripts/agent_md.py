@@ -27,7 +27,7 @@ from urllib.parse import urljoin, urlsplit
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SITE = REPO / "site"
-BASE = os.environ.get("SITE_URL", "https://kryp.as").rstrip("/")
+BASE = (os.environ.get("SITE_URL") or "https://kryp.as").rstrip("/")  # tom repo-variabel i pages.yml gir ""
 INDEX = "agents.md"
 
 # Sidetyper (rekkefølgen her er også rekkefølgen i agents.md).
