@@ -15,10 +15,20 @@ legger på Article-, FAQPage- og BreadcrumbList-data og sitemap.
 fontene hentes fra `site/assets/fonts/` (lages av `scripts/fonts.py`, ikke fra Google Fonts), `site.css` legges inline i `<head>`,
 bildene får mindre varianter i `site/assets/img/r/` (Pillow, lages på nytt når originalen endres), og Chrome forhåndslaster
 neste side når du holder over en lenke (speculation rules). Bygg lokalt slik:
-`python scripts/page.py && PREVIEW=0 python scripts/seo.py && python scripts/search.py && python scripts/perf.py`.
+`python scripts/page.py && PREVIEW=0 python scripts/seo.py && python scripts/search.py && python scripts/perf.py && python scripts/agent_md.py`.
 På forsiden lastes kart, statistikk og produkttips først når du scroller mot dem, og årstidseffekten starter etter at siden er lastet.
 Bildene får varianter i 240, 480, 640, 800 og 1200 px, både som WebP og AVIF (AVIF er ca. 40 % mindre og vises i `<picture>` der nettleseren støtter det).
 Skriptene minifiseres til `assets/*.min.js` (rjsmin), og sidene peker til dem; kildefilene redigeres som før.
+
+## Markdown for KI-agenter
+`scripts/agent_md.py` kjøres sist i byggingen (etter `perf.py`) og lager en `.md`-fil ved siden av hver offentlige side:
+`/leksikon/klatremus.html` → `/leksikon/klatremus.md`, `/leksikon/` → `/leksikon/index.md`. Hvilke sider som er offentlige, avgjøres av
+`sitemap.xml` (sider med noindex får ingen `.md`). Teksten hentes fra `<main>` i den ferdige siden, så den sier alltid det samme som HTML-siden.
+Øverst i hver fil står tittel, adresse, sidetype, beskrivelse og sist oppdatert; nederst lenker til relaterte sider. Hver HTML-side får
+`<link rel="alternate" type="text/markdown">` i `<head>`, og `/agents.md` lister alle filene (lenket fra `llms.txt`).
+HTML-siden er alltid hovedversjonen: `.md`-filene står ikke i sitemap, og `robots.txt` holder Googlebot og Bingbot unna dem.
+`python scripts/agent_md.py --check` feiler hvis en offentlig side mangler `.md`-fil, ikke står i `agents.md` eller mangler lenken i `<head>`;
+sjekken kjører i `pages.yml` og på hver pull request (`check.yml`).
 
 ## Søk
 `scripts/search.py` lager `site/assets/search.json` (artikler med mellomtitler, leksikon, hvert spørsmål i «Spørsmål og svar», verktøy og podkast).
