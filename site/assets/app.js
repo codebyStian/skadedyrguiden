@@ -518,7 +518,8 @@
   const LXS = { mus: "husmus", skogmus: "skogmus", rotte: "brunrotte", veggedyr: "veggedyr", svaletege: "svaletege", skjeggkre: "skjeggkre", solvkre: "solvkre",
     veps: "stikkeveps", kjempetreveps: "kjempetreveps", stokkmaur: "stokkmaur", skogsmaur: "rod-skogsmaur", jordmaur: "svart-jordmaur", melmoll: "melmoll", kakerlakk: "tysk-kakerlakk", flatt: "skogflatt",
     husbukk: "husbukk", borebille: "stripet-borebille", klesmoll: "klesmoll", brunpelsbille: "brun-pelsbille", loftsflue: "loftsflue", vand: "vand", hoggorm: "hoggorm", flaggermus: "flaggermus",
-    rodmus: "rodmus", grevling: "grevling", skrukketroll: "skrukketroll", tusenbein: "tusenbein", humle: "humler", husedderkopp: "stor-husedderkopp" };
+    rodmus: "rodmus", grevling: "grevling", skrukketroll: "skrukketroll", tusenbein: "tusenbein", humle: "humler", husedderkopp: "stor-husedderkopp",
+    klatremus: "klatremus", pelsmoll: "pelsmoll", spyflue: "spyfluer", husflue: "husflue", brodbille: "brodbille" };
 
   /* ---------- månedens tips (hytte/hjem) ---------- */
   function monthTip() {

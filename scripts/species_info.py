@@ -34,7 +34,8 @@ def gemini(prompt):
 
 info = json.loads(OUT.read_text()) if OUT.exists() else {}
 for s in KB:
-    if s["id"] in info and not os.environ.get("FORCE"): continue
+    # Tomme oppføringer (f.eks. når Gemini svarte med feil) prøves på nytt.
+    if any(info.get(s["id"], {}).get(k) for k in FIELDS) and not os.environ.get("FORCE"): continue
     try:
         src = page_text(s["source"]["url"])
     except Exception as e:
@@ -56,7 +57,10 @@ PUNKTER:
 
 KILDETEKST:
 {src[:12000]}""") or draft
-    info[s["id"]] = {k: [x for x in check.get(k, []) if isinstance(x, str) and x.strip()][:4] for k in FIELDS}
+    new = {k: [x for x in check.get(k, []) if isinstance(x, str) and x.strip()][:4] for k in FIELDS}
+    if not any(new.values()):  # ingen svar fra modellen: behold det vi har, prøv igjen neste gang
+        print(s["id"], "ingen fagtekst (Gemini svarte ikke)"); continue
+    info[s["id"]] = new
     info[s["id"]]["kilde"] = s["source"]
     print(s["id"], {k: len(v) for k, v in info[s["id"]].items() if k != "kilde"})
 OUT.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -10,7 +10,12 @@ UA = {"User-Agent": "Kryp.as/1.0 (https://kryp.as; species photos)"}
 TAXON = {"mus": "Mus musculus", "skogmus": "Apodemus sylvaticus", "rotte": "Rattus norvegicus", "veggedyr": "Cimex lectularius", "svaletege": "Oeciacus hirundinis",
          "skjeggkre": "Ctenolepisma longicaudatum", "solvkre": "Lepisma saccharinum", "veps": "Vespula vulgaris", "kjempetreveps": "Urocerus gigas",
          "stokkmaur": "Camponotus herculeanus", "skogsmaur": "Formica rufa", "jordmaur": "Lasius niger", "melmoll": "Plodia interpunctella",
-         "kakerlakk": "Blattella germanica", "flatt": "Ixodes ricinus"}
+         "kakerlakk": "Blattella germanica", "flatt": "Ixodes ricinus",
+         "husbukk": "Hylotrupes bajulus", "borebille": "Anobium punctatum", "klesmoll": "Tineola bisselliella", "brunpelsbille": "Attagenus smirnovi",
+         "loftsflue": "Pollenia rudis", "vand": "Arvicola amphibius", "hoggorm": "Vipera berus", "flaggermus": "Pipistrellus pygmaeus",
+         "rodmus": "Myodes rutilus", "grevling": "Meles meles", "skrukketroll": "Porcellio scaber", "tusenbein": "Ommatoiulus sabulosus",
+         "humle": "Bombus hortorum", "husedderkopp": "Eratigena atrica",
+         "klatremus": "Myodes glareolus", "pelsmoll": "Tinea pellionella", "spyflue": "Calliphora vicina", "husflue": "Musca domestica", "brodbille": "Stegobium paniceum"}
 OK = re.compile(r"^(cc0|pd|public domain|cc[- ]by(-sa)?[- ]?\d|cc[- ]by(-sa)?$)", re.I)
 
 
@@ -105,7 +110,9 @@ Svar som JSON: {{"best": <nummer eller -1 hvis ingen er gode nok>, "scores": [<0
             return keep[b] if isinstance(b, int) and 0 <= b < len(keep) else None
         except Exception as e:
             print("   ", m, str(e)[:150])
-    return keep[0] if keep else None
+    # Gemini svarte ikke: ikke velg et tilfeldig bilde uten kontroll. Arten prøves på nytt ved neste kjøring.
+    print(f"  {sid}: ingen bildevurdering (Gemini svarte ikke), hopper over")
+    return None
 
 
 import os

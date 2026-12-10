@@ -429,6 +429,10 @@
     {
      "id": "rateborebille",
      "how": "råteborebille er større (5–6 mm), mørkere og lager fluktehull på 2–3 mm"
+    },
+    {
+     "id": "brodbille",
+     "how": "brødbille lever i tørre matvarer og spiser ikke treverk"
     }
    ],
    "source": {
@@ -750,6 +754,150 @@
    "source": {
     "title": "FHI Skadedyrhåndboka: Stor husedderkopp",
     "url": "https://www.fhi.no/sk/skadedyrhandboka/edderkoppdyr/stor-husedderkopp/"
+   },
+   "checked": true
+  },
+  {
+   "id": "klatremus",
+   "name": "Klatremus",
+   "latin": "Myodes glareolus",
+   "group": "gnager",
+   "pest": true,
+   "features": [
+    "kropp 8–13 cm og hale 3–7 cm",
+    "rødbrun rygg som går over i grå sider",
+    "tydelig tofarget hale",
+    "små ører og øyne og butt snute",
+    "sylinderformede ekskrementer på 6–7 mm med runde ender"
+   ],
+   "confusable": [
+    {
+     "id": "mus",
+     "how": "klatremus har mindre ører enn husmus og skogmus og en rødbrun rygg"
+    },
+    {
+     "id": "rodmus",
+     "how": "rødmus har kortere hale og lever i Nord-Norge, der klatremus ikke finnes"
+    },
+    {
+     "id": "flaggermus",
+     "how": "flaggermusskitt smuldrer lett og består av insektrester"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Klatremus",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/klatremus/"
+   },
+   "checked": true
+  },
+  {
+   "id": "pelsmoll",
+   "name": "Pelsmøll",
+   "latin": "Tinea pellionella",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "6–8 mm lang, omtrent like stor som klesmøll",
+    "gråbrungule forvinger med 2–3 mørke flekker",
+    "askegrå bakvinger",
+    "hvite larver med blankt, mørkebrunt hode",
+    "larven bærer med seg et hylster av silke og biter av det den spiser"
+   ],
+   "confusable": [
+    {
+     "id": "klesmoll",
+     "how": "klesmøll-larven har røret festet til underlaget, mens pelsmøll-larven bærer hylsteret med seg"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Pelsmøll",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/moll-og-sommerfugler/pelsmoll/"
+   },
+   "checked": true
+  },
+  {
+   "id": "spyflue",
+   "name": "Spyfluer",
+   "latin": "Calliphoridae",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "oftest 3–18 mm lange",
+    "mørke med metallglans, oftest blå eller grønn",
+    "kraftigere og mer kompakte enn husflue",
+    "bleke larver som er brede og nesten rette bak og spisse foran",
+    "tønneformede, rødbrune til nesten svarte pupper"
+   ],
+   "confusable": [
+    {
+     "id": "husflue",
+     "how": "husflua mangler metallglansen og har fire smale, svarte striper på ryggen"
+    },
+    {
+     "id": "loftsflue",
+     "how": "loftsfluer er spyfluer uten metallglans, med gylne hår på brystet"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Spyfluer",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/spyfluer/"
+   },
+   "checked": true
+  },
+  {
+   "id": "husflue",
+   "name": "Husflue",
+   "latin": "Musca domestica",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "6–9 mm lang",
+    "fire smale, svarte striper på ryggen av brystet",
+    "svart bakkropp med et svakt gult skjær",
+    "hvite larver uten bein og brune pupper"
+   ],
+   "confusable": [
+    {
+     "id": "stikkflue",
+     "how": "stikkflue ligner, men har en tydelig stikkende munn"
+    },
+    {
+     "id": "spyflue",
+     "how": "spyfluer er kraftigere og har blå eller grønn metallglans"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Husflue i boligområder",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/husflue-i-boligomrader/"
+   },
+   "checked": true
+  },
+  {
+   "id": "brodbille",
+   "name": "Brødbille",
+   "latin": "Stegobium paniceum",
+   "group": "insekt",
+   "pest": true,
+   "features": [
+    "2–3 mm lang",
+    "rødbrun med korte, gylne, opprettstående hår",
+    "antennene har tre lange endeledd",
+    "langsgående striper på dekkvingene",
+    "gulhvite larver opptil 5 mm som ligger krummet i maten"
+   ],
+   "confusable": [
+    {
+     "id": "borebille",
+     "how": "stripet borebille er oftest mørkere og litt større, med korte hår som ligger flatt på dekkvingene"
+    },
+    {
+     "id": "tobakksbille",
+     "how": "tobakksbille har sagtakkede antenner og glatte dekkvinger"
+    }
+   ],
+   "source": {
+    "title": "FHI Skadedyrhåndboka: Brødbille",
+    "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/brodbille/"
    },
    "checked": true
   }
