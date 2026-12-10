@@ -512,7 +512,7 @@ def regional_pages():
         f = ROOT / "verktoy" / (slug + ".html"); f.parent.mkdir(exist_ok=True)
         r = recs("tool:" + slug, slug, "Utstyret du trenger")
         r = f'<section class="band" style="padding-top:0"><div class="wrap">{r}</div></section>' if r else ""
-        f.write_text(head(title + " – Kryp.as", desc, "../") + body + r + foot("../"), encoding="utf-8")
+        f.write_text(head(title + " – Kryp.as" if len(title) <= 50 else title, desc, "../") + body + r + foot("../"), encoding="utf-8")
 
 
 NOT_FOUND = """<section class="band"><div class="wrap art">
@@ -546,7 +546,7 @@ if __name__ == "__main__":
     _T = {a["slug"]: a["title"] for a in _ALL}
     (ROOT / "404.html").write_text(head("Fant ikke siden – Kryp.as", "Siden finnes ikke. Søk i Kryp.as eller start med de mest leste artiklene om skadedyr.", "/")
         + NOT_FOUND.replace("{POPULAR}", "".join(f'<li><a href="/artikler/{s}.html">{H.escape(_T[s])}</a></li>' for s in POPULAR_404 if s in _T)) + foot("/"), encoding="utf-8")
-    (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr. Artiklene skrives av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere med over 25 års erfaring. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
+    (ROOT / "om-kryp.html").write_text(head("Om Kryp.as – hvem vi er og hvordan vi skriver", "Kryp.as er en norsk fagside om skadedyr, skrevet av Kenneth Ervik og Trond Evensen, autoriserte skadedyrbekjempere. Slik velger vi kilder og produkter.", "") + ABOUT.replace("{AUTHORBOX}", authors_section()) + foot(""), encoding="utf-8")
     (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen sporing og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")
     (ROOT / "data" / "episodes.json").write_text(json.dumps([{"n": e["n"], "title": e["title"], "articles": e["articles"]} for e in reversed(episodes()) if e["audio"]], ensure_ascii=False, indent=1), encoding="utf-8")

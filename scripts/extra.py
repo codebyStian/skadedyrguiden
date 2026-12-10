@@ -167,7 +167,7 @@ Bildene er skalert, og noen er beskåret slik at dyret fyller bildet. Beskårne 
 <li>Produktbilder og -navn: <a href="https://skadedyrbutikken.no/?utm_source=kryp.as&amp;utm_medium=referral&amp;utm_campaign=kreditering" rel="noopener">Skadedyrbutikken</a>.</li>
 <li>Skrifter: Instrument Serif og Schibsted Grotesk (SIL Open Font License).</li>
 </ul></div></section>'''
-    (ROOT / "kilder-og-lisenser.html").write_text(head("Kilder, foto og lisenser – Kryp.as", "Kreditering av artsfoto, data og fagkilder brukt på Kryp.as.", "") + body + foot(""), encoding="utf-8")
+    (ROOT / "kilder-og-lisenser.html").write_text(head("Kilder, foto og lisenser – Kryp.as", "Kreditering av artsfoto, data og fagkilder brukt på Kryp.as: fotografer og lisenser for artsbildene, og hvor fakta og tall er hentet fra.", "") + body + foot(""), encoding="utf-8")
 
 
 def articles_index(head, foot):

@@ -313,8 +313,8 @@ f.addEventListener("input",draw);f.addEventListener("change",draw);draw();
 
 TOOLS = {
  "skadedyrlogg": ("Logg for skadedyrkontroll i matbedrifter (utskrivbar)", "Gratis logg for internkontroll mot skadedyr i bakeri, restaurant og kantine: ukentlig sjekkliste og tabell for funn og tiltak. Skriv ut eller lagre som PDF.", _log_body()),
- "oppslag-til-beboere": ("Oppslag til beboere om skadedyr: mal for borettslag og sameie", "Lag et oppslag til oppgangen om mus, rotter, veggedyr, kakerlakker, skjeggkre eller faraomaur, med hva beboerne skal gjøre og ikke gjøre. Skriv ut eller lagre som PDF.", _notice_body()),
- "hvem-betaler": ("Hvem betaler for skadedyr? Leie, borettslag og sameie", "Svar på tre spørsmål og få hovedregelen for hvem som må ordne og betale for skadedyr: leietaker eller utleier, andelseier eller borettslag, seksjonseier eller sameie.", _who_body()),
+ "oppslag-til-beboere": ("Oppslag til beboere om skadedyr: mal for borettslag og sameie", "Lag et oppslag til oppgangen om mus, rotter, veggedyr, kakerlakker, skjeggkre eller faraomaur, med hva beboerne skal gjøre. Skriv ut eller lagre som PDF.", _notice_body()),
+ "hvem-betaler": ("Hvem betaler for skadedyr? Leie, borettslag og sameie", "Svar på tre spørsmål og få hovedregelen for hvem som ordner og betaler for skadedyr: leietaker eller utleier, andelseier eller borettslag, eller sameie.", _who_body()),
  "tett-huset": ("Tett huset mot mus før vinteren: sjekkliste", "Interaktiv sjekkliste for å tette huset mot mus: gå runden ute og inne, kryss av for åpningene og få en handleliste før vinteren.", _check_body()),
  "fellekalkulator": ("Hvor mange musefeller trenger du? Fellekalkulator", "Regn ut hvor mange musefeller du trenger, hvor de skal stå, hvilket åte som virker og hvorfor musa noen ganger ikke går i fella.", _calc_body()),
 }
