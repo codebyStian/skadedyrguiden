@@ -14,7 +14,8 @@ TAXON = {"mus": "Mus musculus", "skogmus": "Apodemus sylvaticus", "rotte": "Ratt
          "husbukk": "Hylotrupes bajulus", "borebille": "Anobium punctatum", "klesmoll": "Tineola bisselliella", "brunpelsbille": "Attagenus smirnovi",
          "loftsflue": "Pollenia rudis", "vand": "Arvicola amphibius", "hoggorm": "Vipera berus", "flaggermus": "Pipistrellus pygmaeus",
          "rodmus": "Myodes rutilus", "grevling": "Meles meles", "skrukketroll": "Porcellio scaber", "tusenbein": "Ommatoiulus sabulosus",
-         "humle": "Bombus hortorum", "husedderkopp": "Eratigena atrica"}
+         "humle": "Bombus hortorum", "husedderkopp": "Eratigena atrica",
+         "klatremus": "Myodes glareolus", "pelsmoll": "Tinea pellionella", "spyflue": "Calliphora vicina", "husflue": "Musca domestica", "brodbille": "Stegobium paniceum"}
 OK = re.compile(r"^(cc0|pd|public domain|cc[- ]by(-sa)?[- ]?\d|cc[- ]by(-sa)?$)", re.I)
 
 

@@ -21,14 +21,17 @@ REL = {"mus": ["mus-om-hosten", "mus-i-veggen", "musebaesj", "rengjoring-etter-m
        "husbukk": ["husbukk"], "borebille": ["stripet-borebille"], "klesmoll": ["klesmoll-og-pelsbille"], "brunpelsbille": ["klesmoll-og-pelsbille"],
        "loftsflue": ["fluer-om-hosten"], "vand": ["vand-i-hagen"], "hoggorm": ["hoggorm"], "flaggermus": ["flaggermus-pa-loftet"],
        "rodmus": ["fjellhytta"], "grevling": ["grevling-pa-tomta"], "skrukketroll": ["tusenbein-og-skrukketroll"], "tusenbein": ["tusenbein-og-skrukketroll"],
-       "humle": ["humler-og-bier-i-veggen"], "husedderkopp": ["edderkopper-i-huset"]}
+       "humle": ["humler-og-bier-i-veggen"], "husedderkopp": ["edderkopper-i-huset"],
+       "klatremus": ["mus-pa-garden", "smagnagerar"], "pelsmoll": ["klesmoll-og-pelsbille"], "spyflue": ["lukt-av-dod-mus", "fluer-om-hosten"],
+       "husflue": ["fluer-om-hosten"], "brodbille": ["sma-kryp-i-huset"]}
 CAT = {"gnager": "gnagere", "insekt": "insekter", "midd": "hus-og-hage"}
 SLUG = {"mus": "husmus", "skogmus": "skogmus", "rotte": "brunrotte", "veggedyr": "veggedyr", "svaletege": "svaletege", "skjeggkre": "skjeggkre",
         "solvkre": "solvkre", "veps": "stikkeveps", "kjempetreveps": "kjempetreveps", "stokkmaur": "stokkmaur", "skogsmaur": "rod-skogsmaur",
         "jordmaur": "svart-jordmaur", "melmoll": "melmoll", "kakerlakk": "tysk-kakerlakk", "flatt": "skogflatt",
         "husbukk": "husbukk", "borebille": "stripet-borebille", "klesmoll": "klesmoll", "brunpelsbille": "brun-pelsbille", "loftsflue": "loftsflue",
         "vand": "vand", "hoggorm": "hoggorm", "flaggermus": "flaggermus",
-        "rodmus": "rodmus", "grevling": "grevling", "skrukketroll": "skrukketroll", "tusenbein": "tusenbein", "humle": "humler", "husedderkopp": "stor-husedderkopp"}
+        "rodmus": "rodmus", "grevling": "grevling", "skrukketroll": "skrukketroll", "tusenbein": "tusenbein", "humle": "humler", "husedderkopp": "stor-husedderkopp",
+        "klatremus": "klatremus", "pelsmoll": "pelsmoll", "spyflue": "spyfluer", "husflue": "husflue", "brodbille": "brodbille"}
 IMG = {"mus": "mus", "rotte": "rotte", "veggedyr": "veggedyr", "skjeggkre": "skjeggkre", "solvkre": "skjeggkre", "veps": "veps", "stokkmaur": "maur",
        "jordmaur": "maur", "melmoll": "melmoll", "skogmus": "region-midt", "flatt": "region-sor"}
 
@@ -90,11 +93,11 @@ summary{{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:f
                f'<small class="lxc">Foto: {H.escape(lexicon.who(ph))} · {H.escape(ph.get("license", ""))}</small>') if ph else '<div class="lxi"></div>'
         kj = " · ".join(s["features"][:2])
         cards.append((s["id"], f'<a class="lx" href="{slug}.html">{pic}<div class="lxt"><b>{icon(s["id"], 22)} {H.escape(s["name"])}</b><em>{H.escape(s["latin"])}</em><span class="lxk">{H.escape(kj[:1].upper() + kj[1:])}</span><span>{"Skadedyr" if s["pest"] else s.get("protected_label", "Fredet") if s.get("protected") else "Ufarlig"}</span></div></a>'))
-    LXG = [("gnagere", "Mus, rotter og vånd", ["mus", "skogmus", "rodmus", "rotte", "vand"]), ("teger", "Veggedyr og svaletege", ["veggedyr", "svaletege"]),
+    LXG = [("gnagere", "Mus, rotter og vånd", ["mus", "skogmus", "klatremus", "rodmus", "rotte", "vand"]), ("teger", "Veggedyr og svaletege", ["veggedyr", "svaletege"]),
            ("kre", "Skjeggkre og sølvkre", ["skjeggkre", "solvkre"]), ("veps", "Veps og humler", ["veps", "kjempetreveps", "humle"]),
-           ("maur", "Maur", ["stokkmaur", "skogsmaur", "jordmaur"]), ("kjokken", "I kjøkkenet og matskapet", ["melmoll", "kakerlakk"]),
-           ("tekstil", "I klær og tekstiler", ["klesmoll", "brunpelsbille"]), ("tre", "I treverket", ["husbukk", "borebille"]),
-           ("fluer", "Fluer", ["loftsflue"]), ("flatt", "Flått", ["flatt"]),
+           ("maur", "Maur", ["stokkmaur", "skogsmaur", "jordmaur"]), ("kjokken", "I kjøkkenet og matskapet", ["melmoll", "brodbille", "kakerlakk"]),
+           ("tekstil", "I klær og tekstiler", ["klesmoll", "pelsmoll", "brunpelsbille"]), ("tre", "I treverket", ["husbukk", "borebille"]),
+           ("fluer", "Fluer", ["husflue", "spyflue", "loftsflue"]), ("flatt", "Flått", ["flatt"]),
            ("smadyr", "Edderkopper, tusenbein og skrukketroll", ["husedderkopp", "tusenbein", "skrukketroll"]),
            ("ute", "Grevling, hoggorm og flaggermus", ["grevling", "hoggorm", "flaggermus"])]
     used = {i for *_, ids in LXG for i in ids}

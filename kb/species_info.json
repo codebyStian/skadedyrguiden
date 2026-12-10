@@ -1287,5 +1287,217 @@
    "title": "FHI Skadedyrhåndboka: Stor husedderkopp",
    "url": "https://www.fhi.no/sk/skadedyrhandboka/edderkoppdyr/stor-husedderkopp/"
   }
+ },
+ "klatremus": {
+  "storrelse": [
+   "Kropp 8–13 cm og hale 3–7 cm",
+   "Vekt 14–40 g"
+  ],
+  "utseende": [
+   "Rødbrun rygg som går over i grå sider",
+   "Gråhvit eller gulaktig buk og hvitgrå føtter",
+   "Tydelig tofarget hale",
+   "Unge dyr har ofte gråbrun rygg"
+  ],
+  "hvor": [
+   "Vanligst i skog, men finnes opp til omtrent 1400 meter i Sør-Norge og nordover til nordre Nordland",
+   "Flytter inn i hus om høsten og blir der vinteren over",
+   "Klatrer godt"
+  ],
+  "tegn": [
+   "Sylinderformede ekskrementer på 6–7 mm med runde ender",
+   "Fotspor i støv, mel eller talkum, ofte med slepespor etter halen mellom",
+   "Gnagemerker"
+  ],
+  "livssyklus": [
+   "Formerer seg om sommeren, med 2–4 kull i året og 3–8 unger per kull",
+   "Formerer seg ikke innendørs",
+   "Mest aktiv om natten og i skumringen"
+  ],
+  "skade": [
+   "Spiser og forurenser mat og fôr med urin og ekskrementer",
+   "Gnager på vegger, isolasjon, møbler og ledninger",
+   "Bærer hantavirus som gir musepest, smitte skjer trolig ved å puste inn støv fra inntørkede ekskrementer"
+  ],
+  "forebygg": [
+   "Tett alle åpninger større enn 5–6 mm, også høyt oppe",
+   "Hold greiner unna taket",
+   "Fjern matavfall, nedfallsfrukt og fuglemat nær huset"
+  ],
+  "tiltak": [
+   "Klappfeller langs veggene virker godt. Limfeller og druknefeller er forbudt",
+   "Private kan bare bruke ferdigfylte åtestasjoner, og bare innendørs",
+   "Vask med våt klut i stedet for å feie eller støvsuge, og bruk munnbind og hansker",
+   "Ultralyd og avskrekkende midler har ikke vist seg å virke"
+  ],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Klatremus",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/gnagere/klatremus/"
+  }
+ },
+ "pelsmoll": {
+  "storrelse": [
+   "Voksne er 6–8 mm",
+   "Larvehylsteret er 6–9 mm"
+  ],
+  "utseende": [
+   "Hode og forvinger er gråbrungule med 2–3 mørke flekker",
+   "Bakvingene er askegrå med litt mørkere kanter",
+   "Larvene er hvite med blankt, mørkebrunt hode",
+   "Larven spinner et rør av silke og biter av maten og bærer det med seg"
+  ],
+  "hvor": [
+   "Ute i fuglereir",
+   "Inne særlig i kjølige rom og bygninger",
+   "Trives ved høyere luftfuktighet enn klesmøll, 80–90 %"
+  ],
+  "tegn": [
+   "Hull i ull, pels og fjær",
+   "Larvehylstre på eller nær det angrepne materialet"
+  ],
+  "livssyklus": [
+   "Én generasjon i året ute, opptil 3–4 inne under gode forhold",
+   "Voksne lever 4–7 dager ved 22–26 °C"
+  ],
+  "skade": [
+   "Larvene spiser ull, pels, fjær, møbelstoff, pianofilt og utstoppede dyr",
+   "Er mindre vanlig enn klesmøll i oppvarmede hus i dag"
+  ],
+  "forebygg": [
+   "Oppbevar ullplagg i lufttette poser",
+   "Vask eller rens tekstiler før lagring",
+   "Møllkuler med naftalen anbefales ikke"
+  ],
+  "tiltak": [
+   "Rist, børst og støvsug bort eggene, og frys eller kast støvsugerposen",
+   "Frys ved −18 °C i to uker, −25 °C i sju dager eller −30 °C i tre dager",
+   "Varm opp til 60 °C i 3–4 timer",
+   "Feromonfeller avslører angrep i store lagre"
+  ],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Pelsmøll",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/moll-og-sommerfugler/pelsmoll/"
+  }
+ },
+ "spyflue": {
+  "storrelse": [
+   "Voksne er oftest 3–18 mm",
+   "Larvene blir opptil 22 mm"
+  ],
+  "utseende": [
+   "Mørke med metallglans, oftest blå eller grønn",
+   "Kraftigere og mer kompakte enn husflue",
+   "Larvene er bleke, brede bak og spisse foran",
+   "Puppene er tønneformede og rødbrune til nesten svarte"
+  ],
+  "hvor": [
+   "Ute i nesten alle miljøer, mest om sommeren",
+   "Overvintrer i sprekker og hulrom og samles i vinduene tidlig på våren",
+   "Inne kommer de ofte fra døde dyr i vegger eller ventiler, eller fra avfall og mat"
+  ],
+  "tegn": [
+   "Mange fluer inne kan bety et dødt dyr i veggen eller ventilasjonen"
+  ],
+  "livssyklus": [
+   "Utviklingen tar omtrent 3 uker når det er varmt, og flere måneder i kulde"
+  ],
+  "skade": [
+   "Kan bære smittestoffer fra åtsler og avføring til mat, men hvor mye det betyr er usikkert",
+   "Larvene kan ødelegge ferskt kjøtt og fisk"
+  ],
+  "forebygg": [
+   "Sett fluenetting over ventiler, kanaler og vinduer",
+   "Fjern matavfall minst én gang i uka"
+  ],
+  "tiltak": [
+   "Fjern døde dyr i eller ved huset",
+   "Støvsug opp overvintrende fluer",
+   "Elektriske feller og fluefeller kan brukes"
+  ],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Spyfluer",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/spyfluer/"
+  }
+ },
+ "husflue": {
+  "storrelse": [
+   "6–9 mm lang"
+  ],
+  "utseende": [
+   "Fire smale, svarte striper på ryggen av brystet",
+   "Svart bakkropp med et svakt gult skjær",
+   "Larvene er hvite og uten bein, puppene brune"
+  ],
+  "hvor": [
+   "Finnes der folk bor, men i Norge mest på gårder med husdyr",
+   "Larvene lever i gjødsel, råtnende plantemateriale og kjøkkenavfall",
+   "Kan spre seg fra gårder til boligområder i nærheten om sommeren"
+  ],
+  "tegn": [
+   "Flest fluer i de varmeste sommermånedene"
+  ],
+  "livssyklus": [
+   "Hunnen legger 100–120 egg per gang, opptil seks ganger",
+   "Utviklingen tar omtrent en uke ved 30 °C og tre uker ved 20 °C",
+   "Kan ikke overvintre ute i Norge"
+  ],
+  "skade": [
+   "Er mest til plage når de er mange",
+   "Kan bære bakterier, men smitterisikoen i Norge regnes som svært liten"
+  ],
+  "forebygg": [
+   "Insektnetting i vinduer og dører",
+   "Å fjerne stedene der larvene lever, er det som virker best på sikt"
+  ],
+  "tiltak": [
+   "Limfeller og fluepapir",
+   "Lysfeller ved store problemer"
+  ],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Husflue i boligområder",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/fluer-og-mygg/husflue-i-boligomrader/"
+  }
+ },
+ "brodbille": {
+  "storrelse": [
+   "Voksne er 2–3 mm",
+   "Larvene blir opptil 5 mm"
+  ],
+  "utseende": [
+   "Rødbrun med korte, gylne, opprettstående hår",
+   "Antennene har tre lange endeledd",
+   "Langsgående striper på dekkvingene",
+   "Gulhvite larver som ligger krummet i maten"
+  ],
+  "hvor": [
+   "I tørre, stivelsesrike varer som kjeks, knekkebrød, havregryn, frø, krydder og nøtter",
+   "Også i tobakk, tørket kjøtt, lær, bøker, papir og hundefôr"
+  ],
+  "tegn": [
+   "Biller som flyr mot kjøkkenvinduet",
+   "Små runde hull på 1–2 mm i emballasjen",
+   "Døde biller i vinduskarmer og lampeskjermer"
+  ],
+  "livssyklus": [
+   "Hunnen legger omtrent 100 egg over tre uker",
+   "Utviklingen tar 2–3 måneder ved 22 °C og stopper ved 4–5 °C",
+   "De voksne lever omtrent to måneder og spiser ikke"
+  ],
+  "skade": [
+   "Larvene spiser tørre plantevarer, ikke treverk",
+   "Kan også skade bøker og papir"
+  ],
+  "forebygg": [
+   "Oppbevar mat kjølig, billene er inaktive under 10 °C"
+  ],
+  "tiltak": [
+   "Finn og kast angrepne varer",
+   "Støvsug opp små larver, det virker bedre enn å vaske",
+   "Varm varene til 60 °C i 10 minutter eller frys dem ved −20 °C i noen dager"
+  ],
+  "kilde": {
+   "title": "FHI Skadedyrhåndboka: Brødbille",
+   "url": "https://www.fhi.no/sk/skadedyrhandboka/biller/brodbille/"
+  }
  }
 }
