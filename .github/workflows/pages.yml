@@ -4,7 +4,7 @@ name: Publish to GitHub Pages (kryp.as)
 on:
   push:
     branches: [main]
-    paths: ["site/**", "scripts/**", "kb/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "scripts/**", "kb/**", "content/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
     inputs:
       indexnow_all: { description: "Send alle sider til IndexNow (Bing m.fl.)", required: false, default: "false" }

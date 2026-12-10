@@ -302,6 +302,10 @@ def main():
         pr = "1.0" if rel == "index.html" else "0.8" if rel.startswith(("artikler/", "sporsmal")) else "0.6"
         if not hidden:
             pages.append((u, pr))
+            # Bing Webmaster Tools varsler om titler over 70 tegn og beskrivelser utenfor 25–160 tegn.
+            tl, dl = len(H.unescape(title)), len(H.unescape(desc or ""))
+            if tl > 70 or not 70 <= dl <= 160:
+                print(f"seo: ADVARSEL {rel}: tittel {tl} tegn (maks 70), beskrivelse {dl} tegn (70–160)")
     save_og_manifest(og_used)
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{lastmod.get(u, TODAY)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in pages) + "</urlset>\n", encoding="utf-8")
