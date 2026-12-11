@@ -136,6 +136,33 @@ def save_og_manifest(used):
     (OG_DIR / "manifest.json").write_text(json.dumps({k: v for k, v in _og_man.items() if k in used}, indent=0, sort_keys=True))
 
 
+def alt_map(arts):
+    """Alt-tekst for bilder som står med alt="" i kortene (artikkelbilder, artsfoto, forsidebildet).
+    Bing Webmaster Tools varsler om bilder uten alt-tekst, og bildesøket bruker teksten.
+    Teksten beskriver bildet, ikke lenken, så skjermlesere får ny informasjon og ikke overskriften to ganger."""
+    import lexicon
+    alts = {"hero": "Mørkegrønt trehus i blåtimen en høstkveld, med lys i vinduene og gule bjørkeblader på plenen",
+            "fluer": "Åpent kjøkkenvindu med insektnetting og en husflue på utsiden"}
+    for a in arts:
+        if a.get("img") and a.get("alt"):
+            alts.setdefault(a["img"], a["alt"])
+    for i, s in lexicon.load(REPO).items():
+        if s.get("name"):
+            alts[f"foto-{i}"] = f"Foto av {s['name'].lower()}" + (f" ({s['latin']})" if s.get("latin") else "")
+    return alts
+
+
+def fill_alt(h, alts):
+    """Fyller inn tom alt på bilder fra assets/img/ som står i alt_map. Produktbildene får alt i page.rimg()."""
+    def one(m):
+        tag = m.group(0)
+        src = re.search(r'src="(?:\.\./|/)?assets/img/([^"/]+)\.(?:webp|jpg|png|avif)"', tag)
+        if not src or src.group(1) not in alts:
+            return tag
+        return tag.replace('alt=""', f'alt="{H.escape(alts[src.group(1)])}"', 1)
+    return re.sub(r'<img\b[^>]*\balt=""[^>]*>', one, h)
+
+
 def main():
     from articles import ARTICLES, EXTRA
     from hubs import HUBS, HOME as HUB_HOME
@@ -150,6 +177,7 @@ def main():
     lastmod = {}
     GIT = git_dates()
     og_used = set()
+    ALTS = alt_map(ARTICLES + EXTRA)
     for p in sorted(SITE.rglob("*.html")):
         h = p.read_text(encoding="utf-8")
         if 'http-equiv="refresh"' in h or p.name.startswith("google") or "<title>" not in h or p.name == "404.html":
@@ -296,6 +324,7 @@ def main():
         if 'name="robots"' not in h:
             block = block.replace("<!--seo-->", f'<!--seo-->\n<meta name="robots" content="{robots}">', 1)
         h = h.replace("</head>", block + "\n</head>", 1)
+        h = fill_alt(h, ALTS)
         p.write_text(h, encoding="utf-8")
         if u not in lastmod and GIT.get(f"site/{rel}"):
             lastmod[u] = GIT[f"site/{rel}"]

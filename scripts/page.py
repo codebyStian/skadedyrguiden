@@ -106,11 +106,12 @@ AD_LABEL = "Reklame · produkter fra Skadedyrbutikken, som driver Kryp.as"
 
 def rimg(r, base="../"):
     """Produktbilde: lokal kopi med faste mål (scripts/shop_images.py) når den finnes, ellers originalen.
-    alt er tom med vilje: produktnavnet står som tekst i samme lenke, så skjermlesere skal ikke lese det to ganger."""
+    alt er produktnavnet: Bing varsler om bilder uten alt-tekst, og bildesøket bruker den."""
+    alt = H.escape(r.get("name", ""))
     if r.get("img") and (ROOT / r["img"]).exists():
-        return f'<img src="{base}{H.escape(r["img"])}" alt="" loading="lazy" decoding="async" width="{r["w"]}" height="{r["h"]}">'
+        return f'<img src="{base}{H.escape(r["img"])}" alt="{alt}" loading="lazy" decoding="async" width="{r["w"]}" height="{r["h"]}">'
     if r.get("image"):
-        return f'<img src="{H.escape(r["image"])}" alt="" loading="lazy" decoding="async" width="400" height="400" onerror="this.remove()">'
+        return f'<img src="{H.escape(r["image"])}" alt="{alt}" loading="lazy" decoding="async" width="400" height="400" onerror="this.remove()">'
     return ""
 
 
