@@ -154,11 +154,25 @@ def with_fallbacks(s):
     return s
 
 
+# Trusted Types (des. 2026): CSP i <meta> med require-trusted-types-for 'script'. Nettleseren nekter da å sette
+# skript-URL-er og HTML fra tekst uten å gå via en «policy». Standardpolicyen under slipper bare gjennom skript fra
+# kryp.as selv og fra *.clarity.ms (statistikken, se seo.py); andre skript-URL-er avvises. Clarity laster bare skript
+# fra clarity.ms (sjekket i kildekoden, microsoft/clarity, core/dynamic.ts). HTML slippes gjennom uendret: all
+# innerHTML i skriptene våre bygges av egne data med esc(), så policyen gjør ingen forskjell der. Fjerner PageSpeed-
+# merknaden «Mitigate DOM-based XSS with Trusted Types». Må ligge før alle andre skript i <head>.
+TRUSTED_TYPES = ('<meta http-equiv="Content-Security-Policy" content="require-trusted-types-for \'script\'">'
+                 '<script>if(window.trustedTypes&&trustedTypes.createPolicy)trustedTypes.createPolicy("default",{'
+                 'createHTML:function(s){return s},'
+                 'createScriptURL:function(u){var x=new URL(u,location.href);'
+                 'if(x.origin===location.origin||/(^|\\.)clarity\\.ms$/.test(x.hostname))return u;'
+                 'throw new TypeError("Trusted Types: skript fra "+x.hostname+" er ikke tillatt")}})</script>')
+
+
 def head_block(base, css):
     pre = "".join(f'<link rel="preload" href="{base}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for *_, f, _, p in FONTS if p)
     icons = f'<link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="icon" href="{base}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{base}apple-touch-icon.png">'
     web, fb = font_css(base)
-    return (f"<!--perf-->\n{pre}{icons}\n<style>{fb}{css}</style>\n<style id=\"wf\" media=\"print\">{web}</style>{FONT_SWITCH}"
+    return (f"<!--perf-->\n{TRUSTED_TYPES}{pre}{icons}\n<style>{fb}{css}</style>\n<style id=\"wf\" media=\"print\">{web}</style>{FONT_SWITCH}"
             f"<noscript><style>{web}</style></noscript>\n{SPECULATION}\n<!--/perf-->\n")
 
 
