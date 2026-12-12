@@ -377,6 +377,34 @@ def hero_avif(h, base, man):
     return re.sub(r'<source (?!data-p)[^>]*>', src, h)
 
 
+LCP_PIC = re.compile(r'<picture\b[^>]*>((?:<source [^>]*>)+)<img [^>]*fetchpriority="high"[^>]*></picture>')
+
+
+def lcp_preload(h):
+    """Forhåndslaster hovedbildet (LCP) fra <head>, så nettleseren finner det før den har lest den innebygde CSS-en.
+    Bare AVIF-kildene (type="image/avif"): nettlesere uten AVIF hopper over lenken og bruker <img> som før.
+    media på lenkene følger <source> i samme rekkefølge, så nettleseren henter nøyaktig den filen <picture> velger."""
+    m = LCP_PIC.search(h)
+    if not m: return h
+    links, before = [], []
+    for tag in re.findall(r"<source [^>]*>", m.group(1)):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+        media = a.get("media")
+        if a.get("type") == "image/avif" and a.get("srcset"):
+            if media: q = media if not before else None
+            elif len(before) == 1: q = f"not all and {before[0]}"
+            elif not before: q = ""
+            else: q = None
+            if q is not None:
+                one = "," not in a["srcset"] and " " not in a["srcset"].strip()
+                links.append('<link rel="preload" as="image" type="image/avif" fetchpriority="high" '
+                             + (f'href="{a["srcset"]}"' if one else f'imagesrcset="{a["srcset"]}" imagesizes="{a.get("sizes", "100vw")}"')
+                             + (f' media="{q}"' if q else "") + ">")
+        if media and media not in before: before.append(media)
+    if not links: return h
+    return h.replace("\n<!--/perf-->", "\n" + "".join(links) + "\n<!--/perf-->", 1)
+
+
 def image_widths_js(man):
     """Liten oversikt over hvilke bredder som finnes, så forsidens skript kan bruke srcset på bilder det lager selv."""
     return json.dumps({n: e["v"] + [e["w"]] for n, e in sorted(man.items()) if e["v"]}, separators=(",", ":"))  # alle har også AVIF i samme bredder
@@ -467,6 +495,7 @@ def main():
         else:
             h = h.replace("</head>", block + "</head>", 1)
         h = responsive_images(h, base, man)
+        h = lcp_preload(h)
         h = with_fallbacks(h)
         h = link_species(h, base, rel)
         h = clean_links(h)

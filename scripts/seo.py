@@ -378,12 +378,18 @@ def main():
 # Microsoft Clarity (besøksstatistikk, varmekart og opptak av økter). Legges i <head> på alle publiserte sider,
 # også 404, men ikke i PREVIEW-bygg. Samtykke settes til «denied», så Clarity kjører uten informasjonskapsler
 # for alle besøkende (det samme Microsoft gjør automatisk i EØS). Se personvern.html#statistikk.
+# Skriptet hentes først når siden er ferdig lastet og brukeren gjør noe (blar, trykker, taster), eller senest
+# 3 sekunder etter load (des. 2026). Da kjører ikke Clarity (ca. 100 ms på hovedtråden, PageSpeed: «Avoid long
+# main-thread tasks») mens siden tegnes. Køen clarity(...) finnes fra start, så samtykke-kallet går ikke tapt.
 CLARITY_ID = "zr206bw6g4"
 CLARITY = ('<!--clarity--><script>\n'
            '    (function(c,l,a,r,i,t,y){\n'
            '        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n'
-           '        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";\n'
-           '        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n'
+           '        var go=function(){if(t)return;t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";\n'
+           '        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);};\n'
+           '        var ev=["scroll","pointerdown","keydown","touchstart"];\n'
+           '        var start=function(){ev.forEach(function(e){c.addEventListener(e,go,{once:true,passive:true})});setTimeout(go,3000)};\n'
+           '        l.readyState=="complete"?start():c.addEventListener("load",start);\n'
            f'    }})(window, document, "clarity", "script", "{CLARITY_ID}");\n'
            '    clarity("consentv2", {ad_Storage: "denied", analytics_Storage: "denied"});\n'
            '</script><!--/clarity-->')
