@@ -381,6 +381,8 @@ def main():
 # Skriptet hentes først når siden er ferdig lastet og brukeren gjør noe (blar, trykker, taster), eller senest
 # 3 sekunder etter load (des. 2026). Da kjører ikke Clarity (ca. 100 ms på hovedtråden, PageSpeed: «Avoid long
 # main-thread tasks») mens siden tegnes. Køen clarity(...) finnes fra start, så samtykke-kallet går ikke tapt.
+# Sider som Chrome forhåndsviser (speculation rules, prerender når du holder over en lenke) laster ikke Clarity før
+# siden faktisk vises (prerenderingchange). Ellers kunne en side du bare holdt musa over, bli telt som besøk.
 CLARITY_ID = "zr206bw6g4"
 CLARITY = ('<!--clarity--><script>\n'
            '    (function(c,l,a,r,i,t,y){\n'
@@ -389,7 +391,8 @@ CLARITY = ('<!--clarity--><script>\n'
            '        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);};\n'
            '        var ev=["scroll","pointerdown","keydown","touchstart"];\n'
            '        var start=function(){ev.forEach(function(e){c.addEventListener(e,go,{once:true,passive:true})});setTimeout(go,3000)};\n'
-           '        l.readyState=="complete"?start():c.addEventListener("load",start);\n'
+           '        var boot=function(){l.readyState=="complete"?start():c.addEventListener("load",start)};\n'
+           '        l.prerendering?l.addEventListener("prerenderingchange",boot,{once:true}):boot();\n'
            f'    }})(window, document, "clarity", "script", "{CLARITY_ID}");\n'
            '    clarity("consentv2", {ad_Storage: "denied", analytics_Storage: "denied"});\n'
            '</script><!--/clarity-->')
