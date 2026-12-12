@@ -118,7 +118,7 @@ def purge_css(css, corpus):
 #   Preload + optional holdt igjen første opptegning til skriftene var lastet (WebPageTest, 4G: 1,3 s), og
 #   uten preload regnet PageSpeed skriftene som blokkerende (simulert FCP 0,8 → 1,4 s).
 # - Senere sider: samme vei. (Tidligere satte vi et flagg «wf» i localStorage og brukte swap fra hurtigbufferen;
-#   det er fjernet av personvernhensyn, se FONT_SWITCH.)
+#   det er fjernet av personvernhensyn, se font_switch.)
 # Reserveskriftene er målt til samme størrelse og linjehøyde som webskriftene (Georgia/Arial og tilsvarende),
 # og hero-bredder står i em, ikke ch, så første side ser nesten lik ut med reserveskriftene.
 # Reserveskriftene er målt mot Instrument Serif/Schibsted Grotesk (Georgia ≈ Gelasio, Arial ≈ Liberation Sans),
@@ -138,13 +138,32 @@ def font_css(base):
     return web, fb
 
 
-# Slår på webskriftene rett etter første opptegning.
+# Slår på webskriftene etter første opptegning.
 # Ingen flagg i localStorage lenger: ekomloven § 3-15 krever samtykke for lagring i brukerens nettleser som ikke er
 # strengt nødvendig, og et ytelsesflagg er ikke det. Senere sider bruker derfor samme vei som første besøk; skriftene
 # ligger da i hurtigbufferen og rekker som regel å bli brukt med font-display:optional.
-FONT_SWITCH = ('<script>(function(){var s=document.getElementById("wf"),on=function(){s.media="all"};'
-               'try{localStorage.removeItem("wf")}catch(e){}'
-               'addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){setTimeout(on,0)})})})()</script>')
+# Des. 2026: skriftene slås på etter load + to bilderuter (sikkert etter første opptegning), og rett før legger
+# skriptet inn <link rel="preload"> for de latinske skriftene siden faktisk bruker. PageSpeed regner forhåndslastede
+# skrifter som ikke-kritiske, så «Network dependency tree» (HTML → skrift-kjeden) forsvinner. Lokalt målt (Lighthouse
+# 13.8, 3 kjøringer): mobil uendret/litt bedre, desktop simulert LCP +0,04 s. Preload-lenker inn allerede ved
+# DOMContentLoaded ga +0,17 s simulert LCP på mobil. Statisk preload i <head> holdt igjen første opptegning (se over),
+# også med fetchpriority=low (+0,1 s FCP).
+FONT_PRELOAD = [  # (fil, CSS-velger som betyr at skriften brukes på siden; følger site.css)
+    ("schibsted-grotesk", "body"),
+    ("instrument-serif", "h1,h2,.book b,.locclock,.aav"),
+    ("instrument-serif-italic", "h1 em,h2 em"),
+]
+
+
+def font_switch(base):
+    fonts = ",".join(f'["{f}","{sel}"]' for f, sel in FONT_PRELOAD)
+    return ('<script>(function(){var d=document,s=d.getElementById("wf"),on=function(){'
+            f'[{fonts}].forEach(function(f){{if(!d.querySelector(f[1]))return;var l=d.createElement("link");'
+            f'l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="{base}assets/fonts/"+f[0]+".woff2";d.head.appendChild(l)}});'
+            's.media="all"};'
+            'try{localStorage.removeItem("wf")}catch(e){}'
+            'var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(on,0)})})};'
+            'd.readyState=="complete"?go():addEventListener("load",go)})()</script>')
 
 
 def with_fallbacks(s):
@@ -158,7 +177,7 @@ def head_block(base, css):
     pre = "".join(f'<link rel="preload" href="{base}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for *_, f, _, p in FONTS if p)
     icons = f'<link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="icon" href="{base}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{base}apple-touch-icon.png">'
     web, fb = font_css(base)
-    return (f"<!--perf-->\n{pre}{icons}\n<style>{fb}{css}</style>\n<style id=\"wf\" media=\"print\">{web}</style>{FONT_SWITCH}"
+    return (f"<!--perf-->\n{pre}{icons}\n<style>{fb}{css}</style>\n<style id=\"wf\" media=\"print\">{web}</style>{font_switch(base)}"
             f"<noscript><style>{web}</style></noscript>\n{SPECULATION}\n<!--/perf-->\n")
 
 
