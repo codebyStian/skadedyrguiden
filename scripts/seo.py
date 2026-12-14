@@ -26,7 +26,8 @@ def _person(slug, name, job, desc, creds, knows):
          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "credentialCategory": "certification",
                             "recognizedBy": {"@type": "Organization", "name": o}} for n, o in creds],
          "sameAs": ["https://skadedyrbutikken.no/kundeservice/vaare-ansatte"], "knowsAbout": knows,
-         "worksFor": {"@type": "Organization", "name": NAME, "url": BASE + "/"}}
+         # Forfattersiden sier «Ansatt i Skadedyrbutikken»; Kryp.as er nettstedet, ikke arbeidsgiveren.
+         "worksFor": {"@type": "Organization", "name": "Skadedyrbutikken", "url": "https://skadedyrbutikken.no/"}}
     if (SITE / f"assets/img/{slug}.webp").exists():
         p["image"] = f"{BASE}/assets/img/{slug}-400.webp"
     return p
