@@ -8,7 +8,8 @@ SEEDS = ["mus i huset", "mus på loftet", "mus i hytta", "musefelle", "bli kvitt
          "veggedyr", "veggedyr bitt", "skjeggkre", "sølvkre", "maur i huset", "stokkmaur", "sukkermaur", "vepsebol", "veps",
          "grevling", "grevling under huset", "flått", "flått i hagen", "flaggermus på loftet", "hoggorm", "brunsnegl", "brunskogsnegl",
          "måker", "klesmøll", "pelsbille", "melmøll", "fruktfluer", "fluer på loftet", "husbukk", "borebille", "kakerlakk",
-         "skadedyr", "skadedyrkontroll", "skadedyrbekjemper", "skadedyr i huset", "insekter i huset", "smågnagerår", "lemen"]
+         "skadedyr", "skadedyrkontroll", "skadedyrbekjemper", "skadedyr i huset", "insekter i huset", "smågnagerår", "lemen",
+         "fuglelopper", "bananfluer", "rotter under terrassen", "skrukketroll", "skadedyr forsikring"]
 ALPHA = "abcdefghijklmnoprstuvøå"
 
 
