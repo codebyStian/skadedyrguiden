@@ -248,11 +248,12 @@ def main():
                                for i, (sl, n) in enumerate(spp)]}})
             else:
                 # Artssiden: artsfotoet øverst blir delingsbilde, og siden beskrives som en artikkel om arten (Taxon).
+                # headline = h1 (artsnavnet), slik den står synlig på siden.
                 m = re.search(r'<section class="sx">.*?<img[^>]+src="\.\./(assets/img/[^"]+)"[^>]*?(?:alt="([^"]*)")?', h, re.S)
                 if m: img = f"{BASE}/{m.group(1)}"
                 lat = re.search(r'<p class="lat">(.*?)</p>', h, re.S)
                 taxon = {"@type": "Taxon", "name": H.unescape(lat.group(1)) if lat else name, "alternateName": name}
-                ld.append({"@context": "https://schema.org", "@type": "Article", "headline": title.split(" – ")[0][:110], "description": desc,
+                ld.append({"@context": "https://schema.org", "@type": "Article", "headline": H.unescape(name).strip()[:110], "description": desc,
                            "image": img, "inLanguage": "nb-NO", "author": ORG, "publisher": ORG, "mainEntityOfPage": u, "about": taxon,
                            "isPartOf": {"@type": "CollectionPage", "name": "Skadedyrleksikon", "url": BASE + "/leksikon/"}})
                 extra_meta = [f'<meta property="og:image:alt" content="{H.escape(name)}">']

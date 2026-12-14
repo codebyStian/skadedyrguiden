@@ -246,7 +246,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
                  if s["pest"] else f'<div class="card sf"><h3>{E(s.get("protected_label", "Fredet art"))}</h3><p>{E(s["protected"])}</p></div>' if s.get("protected")
                  else '<div class="card sf"><h3>Ikke et skadedyr</h3><p>Denne arten gjør normalt ingen skade og trenger ikke bekjempes.</p></div>')
     return f'''{CSS}{CMP_CSS}<section class="sx"><div class="wrap"><div>
-<p class="crumb"><a href="index.html">Kjenn igjen</a> / {E(GROUP.get(s["group"], ""))}</p>
+<p class="crumb"><a href="index.html">Skadedyrleksikon</a> / {E(GROUP.get(s["group"], ""))}</p>
 <h1>{E(s["name"])}</h1><p class="lat">{E(s["latin"])}</p>
 <div class="badges"><span class="badge icob">{icon(s["id"], 18)}</span><span class="badge {"y" if s["pest"] else ""}">{"Skadedyr" if s["pest"] else s.get("protected_label", "Fredet") if s.get("protected") else "Ikke et skadedyr"}</span><span class="badge">{E(GROUP.get(s["group"], ""))}</span>{'<span class="badge ok">✓ Kontrollert mot FHI</span>' if s.get("checked") else ""}</div>
 <div class="ctas">{f'<a class="btn y arrow" href="../artikler/{rel[0]}.html">Hva gjør jeg nå? </a><a class="btn ghost arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>' if rel else '<a class="btn y arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>'}</div>{f'<p class="small" style="margin:14px 0 0"><a href="{shop}" style="color:inherit;font-weight:600">Se utstyret i butikken →</a></p>' if s["pest"] else ""}</div>
