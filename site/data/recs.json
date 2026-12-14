@@ -309,14 +309,6 @@
  ],
  "art:hytta-ved-sjoen": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-elektrisk-multikill-victor",
-   "name": "Musefelle elektrisk `multikill` - Victor",
-   "price": "1378.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/victor-multikill-elektrisk-musefelle-anbefalt.png",
-   "role": "Bekjemp",
-   "why": "Elektrisk flerfangstfelle som håndterer flere mus mens hytta står tom over vinteren."
-  },
-  {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/musefelle-pakke-i-metall-5-feller-lokkemiddel",
    "name": "Musefelle-pakke i metall – 5 feller + lokkemiddel",
    "price": "310.00",
@@ -334,14 +326,6 @@
   }
  ],
  "art:fjellhytta": [
-  {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/musefeller/innvendig-musefeller/musefelle-elektrisk-multikill-victor",
-   "name": "Musefelle elektrisk `multikill` - Victor",
-   "price": "1378.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/victor-multikill-elektrisk-musefelle-anbefalt.png",
-   "role": "Bekjemp",
-   "why": "Elektrisk felle med flerfangst, velegnet når hytta står tom i lengre perioder."
-  },
   {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/rustfritt-sikringsnett-mesh-mot-skadedyr-5-meter-lengde",
    "name": "Rustfritt sikringsnett Mesh mot skadedyr - 5 meter lengde",
@@ -1264,14 +1248,6 @@
    "why": "Ekspanderende tetningsskum med gnageravvisende tilsetninger for utfylling av hull og sprekker."
   },
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagerlist-raxit-1m-x-40mm-klar-til-bruk",
-   "name": "Gnagerlist Raxit 1M x 40mm Klar-til-bruk",
-   "price": "849.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxit-gnagerlist-klar-til-bruk-40-mm.webp",
-   "role": "Tett",
-   "why": "Gummilist med aluminiumsprofil for tetting mot mus og rotter under dører."
-  },
-  {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/rotter/tetningsprodukter/tetningsplate-for-gnagere-245mm-x-95mm",
    "name": "Tetningsplate for gnagere 245mm x 95mm",
    "price": "329.00",
@@ -2158,14 +2134,6 @@
  ],
  "art:spissmus": [
   {
-   "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagerlist-raxit-1m-x-40mm-klar-til-bruk",
-   "name": "Gnagerlist Raxit 1M x 40mm Klar-til-bruk",
-   "price": "849.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/raxit-gnagerlist-klar-til-bruk-40-mm.webp",
-   "role": "Tett",
-   "why": "Tetter gliper under dører så spissmus og andre smådyr ikke kommer inn."
-  },
-  {
    "url": "https://skadedyrbutikken.no/produkter/gnagere/mus/tetningsprodukter/gnagertett-xcluder-mus-og-rottestopper-startkit-10-x-100-cm",
    "name": "Gnagertett -Xcluder mus- og rottestopper startkit 10 x 100 cm",
    "price": "439.00",
@@ -2413,5 +2381,27 @@
    "role": "Tett",
    "why": "Giftfri tetningsmasse for å tette sprekker og hindre nye mus i å trenge inn."
   }
- ]
+ ],
+ "art:manedens-skadedyr-januar": [],
+ "art:fuglemating-uten-rotter": [],
+ "art:insekter-i-veden": [],
+ "sp:husbukk": [],
+ "sp:borebille": [],
+ "sp:klesmoll": [],
+ "sp:brunpelsbille": [],
+ "sp:loftsflue": [],
+ "sp:vand": [],
+ "sp:hoggorm": [],
+ "sp:flaggermus": [],
+ "sp:rodmus": [],
+ "sp:grevling": [],
+ "sp:skrukketroll": [],
+ "sp:tusenbein": [],
+ "sp:humle": [],
+ "sp:husedderkopp": [],
+ "sp:klatremus": [],
+ "sp:pelsmoll": [],
+ "sp:spyflue": [],
+ "sp:husflue": [],
+ "sp:brodbille": []
 }
