@@ -339,5 +339,15 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "A ceramic fruit bowl with overripe spotted bananas and grapes on a light Scandinavian kitchen counter, a few tiny fruit flies hovering above, a small glass with vinegar trap beside it, soft daylight from a window. No people, no text."
+ },
+ "forsikring": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Printed insurance documents and a pen next to a cup of coffee on a light wooden Scandinavian kitchen table, soft daylight from a window, calm and tidy. No readable text, no logos, no people."
+ },
+ "lupe": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A magnifying glass resting on a white bed sheet in a bright Scandinavian bedroom, a tiny brown beetle visible under the lens, soft morning light, shallow depth of field. No people, no text."
  }
 }
