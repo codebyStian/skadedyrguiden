@@ -51,7 +51,7 @@ def git_dates():
     """Siste commit-dato for hver fil i site/ (fra git-historikken, ikke byggedatoen).
     Uten riktig lastmod lærer Google seg å overse datoene i sitemap.xml, og nye endringer blir oppdaget senere."""
     try:
-        out = subprocess.run(["git", "-C", str(REPO), "log", "--format=%x00%cs", "--name-only", "--", "site"],
+        out = subprocess.run(["git", "-C", str(REPO), "log", "--format=%x00%cs", "--name-only", "--", "site", "podcast"],
                              capture_output=True, text=True, timeout=120, check=True).stdout
     except Exception:
         return {}
@@ -275,11 +275,23 @@ def main():
         elif rel == "podkast.html":
             ld += [{"@context": "https://schema.org", "@type": "PodcastSeries", "name": "Kryp & kunnskap", "url": u, "inLanguage": "nb-NO", "publisher": ORG,
                     "description": "Podkast om skadedyr i hus, hage og hytte. Marte og Jonas tar ett skadedyr per episode, med råd fra fagartiklene på Kryp.as.",
-                    "episode": [{"@type": "PodcastEpisode", "episodeNumber": e["n"], "name": e["title"], "description": e["desc"], "url": f"{u}#ep-{e['n']}",
+                    "episode": [{"@type": "PodcastEpisode", "episodeNumber": e["n"], "name": e["title"], "description": e["desc"], "url": f"{BASE}/podkast/{e['page']}.html",
                                  "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{BASE}/assets/podcast/{e['slug']}.mp3"},
                                  **({"about": {"@type": "Article", "url": f"{BASE}/artikler/{e['articles'][0]}.html"}} if e["articles"] else {})} for e in EPS]},
                    {"@context": "https://schema.org", **crumbs([home, ("Podkast", u)])}]
             img = BASE + "/assets/img/studio.webp"; otype = "website"
+        elif rel.startswith("podkast/"):
+            e = next((x for x in EPS if x["page"] == rel[8:-5]), None)
+            if e:
+                ld += [{"@context": "https://schema.org", "@type": "PodcastEpisode", "episodeNumber": e["n"], "name": e["title"], "description": e["desc"], "url": u,
+                        "inLanguage": "nb-NO", "publisher": ORG,
+                        "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{BASE}/assets/podcast/{e['slug']}.mp3", "encodingFormat": "audio/mpeg"},
+                        "partOfSeries": {"@type": "PodcastSeries", "name": "Kryp & kunnskap", "url": BASE + "/podkast.html"},
+                        **({"about": [{"@type": "Article", "url": f"{BASE}/artikler/{s}.html"} for s in e["articles"]]} if e["articles"] else {})},
+                       {"@context": "https://schema.org", **crumbs([home, ("Podkast", BASE + "/podkast.html"), (e["title"], u)])}]
+                d = [x for x in (GIT.get(f"podcast/{e['slug']}.txt"), GIT.get(f"site/assets/podcast/{e['slug']}.mp3")) if x]
+                if d: lastmod[u] = max(d)
+            img = BASE + "/assets/img/studio.webp"; otype = "article"
         elif rel.startswith("tema/"):
             hslug = rel[5:-5]
             hb = next((x for x in HUBS if x["slug"] == hslug), None)

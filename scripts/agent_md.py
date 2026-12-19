@@ -47,7 +47,7 @@ def page_type(rel):
     if rel == "index.html": return "forside"
     if rel.endswith("index.html") and "/" in rel: return "nyhetsbrev" if rel.startswith("nyhetsbrev/") else "oversikt"
     for prefix, t in (("artikler/", "artikkel"), ("leksikon/", "leksikon"), ("tema/", "tema"), ("verktoy/", "verktoy"),
-                      ("forfatter/", "forfatter"), ("nyhetsbrev/", "nyhetsbrev")):
+                      ("forfatter/", "forfatter"), ("nyhetsbrev/", "nyhetsbrev"), ("podkast/", "podkast")):
         if rel.startswith(prefix): return t
     return {"sporsmal-og-svar.html": "faq", "podkast.html": "podkast"}.get(rel, "info")
 
