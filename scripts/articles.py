@@ -696,6 +696,12 @@ ARTICLES += [
   "prod": ('Finn ut hva som biter', 'Feller og lupe for å fange og se på dyret før du behandler.', 'insekter'), "sources": []},
  {"slug": "fruktfluer", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [7, 8, 9, 10, 11, 12], "cat": "Insekter", "min": 4, "img": "fruktfluer", "title": "", "lead": "", "body": "",
   "prod": ('Feller mot fluer', 'Limfeller og fluefeller til kjøkkenet.', 'insekter'), "sources": []},
+ {"slug": "hund-katt-og-skadedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "hund", "title": "", "lead": "", "body": "",
+  "prod": ('Trygt rundt hund og katt', 'Musefeller i lukket fellekasse og flåttfjernere.', 'gnagere'), "sources": []},
+ {"slug": "mus-i-baten", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3, 4, 5], "cat": "Gnagere", "min": 5, "img": "naust", "title": "", "lead": "", "body": "",
+  "prod": ('Feller til naustet', 'Klappfeller i fellekasse og tettemateriell til naust og båthus.', 'gnagere'), "sources": []},
+ {"slug": "mus-i-boden", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3, 4], "cat": "Gnagere", "min": 5, "img": "bod", "title": "", "lead": "", "body": "",
+  "prod": ('Feller til boden', 'Klappfeller, fellekasser og tettemateriell til bod og garasje.', 'gnagere'), "sources": []},
  {"slug": "skadedyr-og-forsikring", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "forsikring", "title": "", "lead": "", "body": "",
   "prod": ('Det du kan gjøre selv', 'Feller og tettemateriell mens du venter på svar fra forsikringen.', 'gnagere'), "sources": []},
  {"slug": "insekter-som-ligner-veggedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Insekter", "min": 4, "img": "lupe", "title": "", "lead": "", "body": "",
@@ -747,7 +753,8 @@ _WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregu
          "bitt": ("veggedyr-seng", None), "smakryp": ("melmoll", None), "vand": ("region-ost", None), "lukt-mus": ("musevegg", None),
          "rotte-hage": ("rotte", None), "fuglelopper": ("bitt", None), "fruktfluer": ("fluer", None),
          "forsikring": ("ansvar", None), "lupe": ("veggedyr-seng", None),
-         "mar": ("hytte", None), "sukkermaur": ("maur", None), "flatt-hage": ("flatt", None)}
+         "mar": ("hytte", None), "sukkermaur": ("maur", None), "flatt-hage": ("flatt", None),
+         "hund": ("barn", None), "naust": ("bil", None), "bod": ("kjeller", None)}
 for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
         _old, _alt = _WAIT[_a["img"]]
@@ -760,7 +767,7 @@ TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol",
          "brunskogsnegl", "maker-pa-taket", "humler-og-bier-i-veggen", "veggedyr-pa-reise", "veggedyr-hjemme", "kakerlakk", "rotter-i-huset",
          "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset", "insekter-i-veden",
          "mus-i-bilen", "spissmus", "bitt-om-natten", "vand-i-hagen", "rotter-i-hagen", "fuglelopper-i-senga", "skadedyr-og-forsikring", "insekter-som-ligner-veggedyr",
-         "mar-pa-loftet", "flatt-i-hagen"}
+         "mar-pa-loftet", "flatt-i-hagen", "hund-katt-og-skadedyr"}
 for _a in ARTICLES:
     _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"
 
