@@ -355,6 +355,31 @@
   "w": 1200,
   "prompt": "A tidy wooden storage shed in Norway in winter, cross-country skis and poles hanging on a wall rack, closed plastic storage boxes on shelves, a metal bin for birdseed, a mouse trap box along the floor by the wall. No people, no text."
  },
+ "lopper": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A tabby cat scratching behind its ear while lying on a wool blanket on a light Scandinavian sofa, a flea comb on the blanket, soft daylight. No people, no text."
+ },
+ "honsehus": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A small white wooden hen house on short legs in a Norwegian garden, a wire-mesh run around it, brown hens pecking in the grass, a closed metal feed bin beside it, overcast light. No people, no text."
+ },
+ "stall": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A clean wooden horse stable in Norway in summer, a brown horse looking out of its stall, fresh straw on the floor, a sticky fly ribbon hanging from the ceiling, sunlight through a small window. No people, no text."
+ },
+ "bruktmobler": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A second-hand grey fabric sofa standing in a garage, a hand holding a flashlight checking the seams of the cushions, cardboard moving boxes in the background. No faces, no text."
+ },
+ "brodbille": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Macro photo of a few tiny reddish-brown beetles on an opened paper bag of dried herbs on a light kitchen counter, small round holes in the paper, soft window light. No people, no text."
+ },
  "forsikring": {
   "ar": "4:3",
   "w": 1200,

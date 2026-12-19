@@ -396,7 +396,11 @@ def episodes():
                     "articles": [x.strip() for x in meta.get("article", "").split(",") if x.strip()],
                     "audio": (ROOT / "assets/podcast" / (f.stem + ".mp3")).exists(),
                     "tr": "".join(f'<p><b>{html.escape(n)}</b> {html.escape(t.strip())}</p>' for n, t in rows)})
-    return eps
+    # En episode om en artikkel som er planlagt publisert senere, venter til artikkelen er ute (se SCHEDULED i articles.py).
+    import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from articles import SCHEDULED
+    later = {a["slug"] for a in SCHEDULED}
+    return [e for e in eps if not (e["articles"] and e["articles"][0] in later)]
 
 
 def episode_list():

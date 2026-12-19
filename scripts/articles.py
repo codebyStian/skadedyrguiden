@@ -702,6 +702,26 @@ ARTICLES += [
   "prod": ('Feller til naustet', 'Klappfeller i fellekasse og tettemateriell til naust og båthus.', 'gnagere'), "sources": []},
  {"slug": "mus-i-boden", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [9, 10, 11, 12, 1, 2, 3, 4], "cat": "Gnagere", "min": 5, "img": "bod", "title": "", "lead": "", "body": "",
   "prod": ('Feller til boden', 'Klappfeller, fellekasser og tettemateriell til bod og garasje.', 'gnagere'), "sources": []},
+ {"slug": "lopper-pa-katt-og-hund", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [4, 5, 6, 7, 8, 9, 10, 11], "cat": "Insekter", "min": 5, "img": "lopper", "title": "", "lead": "", "body": "",
+  "prod": ('Mot lopper i huset', 'Limfeller og utstyr til å overvåke og bli kvitt lopper.', 'insekter'), "sources": []},
+ {"slug": "rotter-i-honsehuset", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Gnagere", "min": 5, "img": "honsehus", "title": "", "lead": "", "body": "",
+  "prod": ('Rottefeller til hønsehuset', 'Rottefeller i lukket fellekasse og netting.', 'gnagere'), "sources": []},
+ {"slug": "fluer-og-rotter-i-stallen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [4, 5, 6, 7, 8, 9], "cat": "Insekter", "min": 5, "img": "stall", "title": "", "lead": "", "body": "",
+  "prod": ('Fluefeller til stallen', 'Limbånd, fluefeller og lysfeller.', 'insekter'), "sources": []},
+ {"slug": "rotte-eller-mus", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Gnagere", "min": 5, "img": "husmus-skogmus-brunrotte-storrelse", "title": "", "lead": "", "body": "",
+  "prod": ('Riktig felle', 'Musefeller og rottefeller, og fellekasser til begge.', 'gnagere'), "sources": []},
+ {"slug": "husbukk-eller-borebille", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [5, 6, 7, 8], "cat": "Treskadedyr", "min": 5, "img": "borebille", "title": "", "lead": "", "body": "",
+  "prod": ('Finn ut hva det er', 'Lupe og limfeller for å se om angrepet er aktivt.', 'insekter'), "sources": []},
+ {"slug": "skjeggkre-ate", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Insekter", "min": 5, "img": "skjeggkre", "title": "", "lead": "", "body": "",
+  "prod": ('Åte mot skjeggkre', 'Åte og limfeller til kartlegging og bekjempelse.', 'insekter'), "sources": []},
+ {"slug": "veps-om-hosten", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [7, 8, 9, 10], "cat": "Veps", "min": 5, "img": "veps", "title": "", "lead": "", "body": "",
+  "prod": ('Mot veps', 'Vepsefeller og utstyr til uteplassen.', 'insekter'), "sources": []},
+ {"slug": "bruktkjop-uten-skadedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "bruktmobler", "title": "", "lead": "", "body": "",
+  "prod": ('Sjekk før du tar det inn', 'Lupe, limfeller og poser til frysing.', 'insekter'), "sources": []},
+ {"slug": "smabiller-i-kjokkenet", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Insekter", "min": 5, "img": "brodbille", "title": "", "lead": "", "body": "",
+  "prod": ('Hold matskapet rent', 'Feromonfeller og limfeller til kjøkkenet.', 'insekter'), "sources": []},
+ {"slug": "rodmus-og-musepest", "regions": ["nord"], "months": [9, 10, 11, 12, 1, 2, 3, 4], "cat": "Gnagere", "min": 5, "img": "region-nord", "title": "", "lead": "", "body": "",
+  "prod": ('Feller for hytta', 'Fleremusfeller, klappfeller og tettemateriell.', 'gnagere'), "sources": []},
  {"slug": "skadedyr-og-forsikring", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "forsikring", "title": "", "lead": "", "body": "",
   "prod": ('Det du kan gjøre selv', 'Feller og tettemateriell mens du venter på svar fra forsikringen.', 'gnagere'), "sources": []},
  {"slug": "insekter-som-ligner-veggedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Insekter", "min": 4, "img": "lupe", "title": "", "lead": "", "body": "",
@@ -754,7 +774,8 @@ _WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregu
          "rotte-hage": ("rotte", None), "fuglelopper": ("bitt", None), "fruktfluer": ("fluer", None),
          "forsikring": ("ansvar", None), "lupe": ("veggedyr-seng", None),
          "mar": ("hytte", None), "sukkermaur": ("maur", None), "flatt-hage": ("flatt", None),
-         "hund": ("barn", None), "naust": ("bil", None), "bod": ("kjeller", None)}
+         "hund": ("barn", None), "naust": ("bil", None), "bod": ("kjeller", None),
+         "lopper": ("bitt", None), "honsehus": ("rotte-hage", None), "stall": ("fluer", None), "bruktmobler": ("veggedyr-seng", None), "brodbille": ("melmoll", None)}
 for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
         _old, _alt = _WAIT[_a["img"]]
@@ -767,8 +788,22 @@ TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol",
          "brunskogsnegl", "maker-pa-taket", "humler-og-bier-i-veggen", "veggedyr-pa-reise", "veggedyr-hjemme", "kakerlakk", "rotter-i-huset",
          "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset", "insekter-i-veden",
          "mus-i-bilen", "spissmus", "bitt-om-natten", "vand-i-hagen", "rotter-i-hagen", "fuglelopper-i-senga", "skadedyr-og-forsikring", "insekter-som-ligner-veggedyr",
-         "mar-pa-loftet", "flatt-i-hagen", "hund-katt-og-skadedyr"}
+         "mar-pa-loftet", "flatt-i-hagen", "hund-katt-og-skadedyr",
+         "lopper-pa-katt-og-hund", "rotter-i-honsehuset", "fluer-og-rotter-i-stallen", "veps-om-hosten"}
 for _a in ARTICLES:
     _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"
+
+# Planlagt publisering: en artikkel med "published" fram i tid holdes helt utenfor bygget (sider, sitemap, temasider, søk)
+# til datoen kommer. pages.yml bygger hver morgen, så artikkelen dukker opp av seg selv. Lenker til en artikkel som ikke er
+# publisert ennå, blir vanlig tekst til den er ute. BUILD_DATE=YYYY-MM-DD bygger siden slik den vil se ut den dagen.
+import datetime as _dt, os as _os
+TODAY = _os.environ.get("BUILD_DATE") or _dt.date.today().isoformat()
+SCHEDULED = sorted((a for a in ARTICLES if a.get("published", "") > TODAY), key=lambda a: a["published"])
+_HIDE = {a["slug"] for a in SCHEDULED}
+ARTICLES[:] = [a for a in ARTICLES if a["slug"] not in _HIDE]
+if _HIDE:
+    _LINK = _re.compile(r'<a href="(?:\.\./artikler/)?(' + "|".join(map(_re.escape, _HIDE)) + r')\.html">(.*?)</a>', _re.S)
+    for _a in ARTICLES:
+        _a["body"] = _LINK.sub(lambda m: m.group(2), _a["body"])
 
 REGION_ARTICLES = {r: [a for a in ARTICLES if r in a["regions"]] for r in ["ost", "sor", "vest", "midt", "nord"]}
