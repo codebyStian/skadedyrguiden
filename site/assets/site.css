@@ -224,3 +224,47 @@ footer .legal{margin:10px 0 0;line-height:1.7}
 .rci{position:relative}
 .rcs{position:absolute;top:10px;left:10px;background:var(--pine);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
 .rc1{border-color:var(--pine);box-shadow:0 0 0 1px var(--pine)}
+/* Myte eller fakta: kortet på forsiden (scripts/myths.py, assets/myte.js) og sidene under /myter/ */
+.myte{padding-block:clamp(40px,5vw,72px);background:var(--soft)}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.mintro p{max-width:40ch}
+.mscore:empty{display:none}
+.mdeck{position:relative;padding:0 0 14px 0}
+.mdeck::before,.mdeck::after{content:"";position:absolute;inset:10px 14px 0;border-radius:22px;background:#163a32;transform:rotate(2.2deg);z-index:0}
+.mdeck::after{inset:4px 6px 6px;background:#1d4a3f;transform:rotate(-1.4deg)}
+.mcard{position:relative;z-index:1;background:var(--pine);color:var(--onDark);border-radius:22px;padding:clamp(24px,3.4vw,40px);min-height:300px;display:flex;flex-direction:column;gap:14px;box-shadow:0 26px 50px -28px rgba(0,0,0,.6);border:2px solid transparent;transition:border-color .25s}
+.mcard.ok{border-color:#7fd19b}.mcard.no{border-color:#f08a6c}
+.mcard.in{animation:mIn .35s ease-out}
+@keyframes mIn{from{opacity:0;transform:translateX(28px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.mnum{color:var(--muteDark);font-weight:600}
+.mq{font:400 clamp(28px,3.4vw,42px)/1.08 "Instrument Serif","Instrument Serif Fallback",Georgia,serif;margin:0;letter-spacing:-.01em}
+.mq::before{content:"«"}.mq::after{content:"»"}
+.mbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.mbtns .btn{flex:1 1 120px;justify-content:center;min-height:52px;font-size:17px;color:var(--onDark)}
+.mbtns .btn:hover{background:var(--onDark);color:var(--pine);border-color:var(--onDark)}
+.mbtns .btn.pick{background:var(--y);border-color:var(--y);color:#111715}
+.mbtns .btn:disabled{cursor:default}
+.mans{display:grid;gap:10px}
+.mans[hidden]{display:none}
+.mans p{margin:0}
+.mres{font-weight:700;font-size:18px}
+.mres.ok{color:#9be3b0}.mres.no{color:#ffab92}
+.mverd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.mv{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 11px;flex:none}
+.mv-myte{background:#f08a6c;color:#2a0f06}.mv-fakta{background:#7fd19b;color:#062a12}
+.mexp{color:#d6e0dc}
+.mcard a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--y)}
+.mshare{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.mshare b{flex-basis:100%;font-size:15px}
+.msh{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 14px "Schibsted Grotesk","Schibsted Grotesk Fallback",sans-serif;text-decoration:none;cursor:pointer}
+.msh:hover{background:var(--y);border-color:var(--y);color:#111715}
+.msh[hidden]{display:none}
+.mans #mnext{justify-self:start;margin-top:4px}
+.mpage .mh1{font-size:clamp(38px,5.4vw,64px);margin-top:.2em}
+.mpage .mverd{font-size:19px;margin:0 0 1em}
+.mpage .mshare{border-top:1px solid var(--line);margin:1.6em 0}
+.mlist{list-style:none;padding:0;display:grid;gap:2px;margin:1.6em 0}
+.mrow{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow .mv{min-width:64px;text-align:center}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}.mcard{min-height:0}}
+@media(prefers-reduced-motion:reduce){.mcard.in{animation:none}}

@@ -33,3 +33,9 @@ sjekken kjører i `pages.yml` og på hver pull request (`check.yml`).
 ## Søk
 `scripts/search.py` lager `site/assets/search.json` (artikler med mellomtitler, leksikon, hvert spørsmål i «Spørsmål og svar», verktøy og podkast).
 `site/assets/search.js` legger søkeknappen i toppmenyen til live (også tasten `/`), markerer siden du er på i menyen og åpner svaret når noen lenker til et spørsmål.
+
+## Myte eller fakta
+`scripts/myths.py` (kjøres fra `page.py`) har påstandene om skadedyr. Hver påstand bygger på en fagartikkel og sier ikke mer enn den.
+Skriptet lager kortet på forsiden (mellom `<!--myte-->` og `<!--/myte-->` i `site/index.html`, dagens kort først), én delbar side per påstand
+under `/myter/` og `site/data/myter.json`, som `site/assets/myte.js` bruker til «Nytt kort». Delingsknappene (Facebook, X, LinkedIn, WhatsApp,
+kopier lenke og telefonens egen deling) deler sidens adresse; `seo.py` gir sidene tittelen «Visste du dette?! …» og bildet fra artikkelen.
