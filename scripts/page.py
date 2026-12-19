@@ -38,7 +38,7 @@ def foot(base):
   <div class="cols">
     <div><a class="logo" href="{base}index.html">Kryp.as<i></i></a><p>Kunnskap om skadedyr i hus, hage og bedrift. Drives av Skadedyrbutikken AS, en del av Rentokil-konsernet.</p></div>
     <div><h2>Les</h2><ul><li><a href="{base}leksikon/index.html">Kjenn igjen (leksikon)</a></li><li><a href="{base}artikler/index.html">Råd og løsninger</a></li><li><a href="{base}tema/index.html">Temaer</a></li><li><a href="{base}podkast.html">Podkast</a></li></ul></div>
-    <div><h2>Verktøy</h2><ul><li><a href="{base}index.html#hvadet">Hva er det?</a></li><li><a href="{base}index.html#kalender">Sesongkalender</a></li><li><a href="{base}om-kryp.html">Om Kryp.as</a></li></ul></div>
+    <div><h2>Verktøy</h2><ul><li><a href="{base}index.html#hvadet">Hva er det?</a></li><li><a href="{base}index.html#kalender">Sesongkalender</a></li><li><a href="{base}myter/">Myte eller fakta</a></li><li><a href="{base}om-kryp.html">Om Kryp.as</a></li></ul></div>
     <div><h2>Handle</h2><ul><li><a href="{SHOP.format('gnagere','footer')}">Gnagere</a></li><li><a href="{SHOP.format('insekter','footer')}">Insekter</a></li><li><a href="https://skadedyrbutikken.no/kundeservice/frakt-og-levering?utm_source=kryp.as&utm_medium=referral&utm_campaign=footer">Frakt og levering</a></li></ul></div>
   </div>
   <div class="base"><p>© 2026 Skadedyrbutikken AS. Tekst og redaksjonelt innhold er vårt med mindre annet er oppgitt. Illustrasjonsbildene er KI-genererte. Artsfoto er ekte fotografier med fri lisens (CC BY eller CC BY-SA) og er kreditert under «Kilder, foto og lisenser». Kopiering av tekst eller bilder krever skriftlig tillatelse, med unntak av korte sitater med kildehenvisning.</p><a href="{base}kilder-og-lisenser.html" style="color:inherit">Kilder, foto og lisenser</a><p class="legal">Kryp.as drives av Skadedyrbutikken AS, en del av Rentokil-konsernet · org.nr. 896 736 302 · Rambergveien 1, 3115 Tønsberg · <a href="mailto:post@skadedyrbutikken.no">post@skadedyrbutikken.no</a> · <a href="{base}personvern.html">Personvern</a> · <a href="{base}tilgjengelighet.html">Tilgjengelighet</a></p></div>
@@ -548,6 +548,7 @@ if __name__ == "__main__":
         f = ROOT / path; f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(head(title, desc, "../") + body + foot("../"), encoding="utf-8")
     author_pages(head, foot, _ALL)
+    import myths; myths.build(head, foot)
     _T = {a["slug"]: a["title"] for a in _ALL}
     (ROOT / "404.html").write_text(head("Fant ikke siden – Kryp.as", "Siden finnes ikke. Søk i Kryp.as eller start med de mest leste artiklene om skadedyr.", "/")
         + NOT_FOUND.replace("{POPULAR}", "".join(f'<li><a href="/artikler/{s}.html">{H.escape(_T[s])}</a></li>' for s in POPULAR_404 if s in _T)) + foot("/"), encoding="utf-8")

@@ -178,6 +178,7 @@ def main():
     lastmod = {}
     GIT = git_dates()
     og_used = set()
+    import myths; MYTHS = {m["s"]: m for m in myths.items()}
     ALTS = alt_map(ARTICLES + EXTRA)
     for p in sorted(SITE.rglob("*.html")):
         h = p.read_text(encoding="utf-8")
@@ -191,6 +192,7 @@ def main():
         ld = []
         extra_meta = []
         home = (NAME, BASE + "/")
+        og_title = title.split(" – ")[0]
         if rel == "index.html":
             ld += [{**ORG, "@context": "https://schema.org"}, {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": BASE + "/", "inLanguage": "nb-NO"}]
             otype = "website"
@@ -291,6 +293,19 @@ def main():
                 ld += [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Temaer", "description": desc, "url": u, "inLanguage": "nb-NO", "publisher": ORG},
                        {"@context": "https://schema.org", **crumbs([home, ("Temaer", u)])}]
             otype = "website"
+        elif rel.startswith("myter/"):
+            # Myte eller fakta (scripts/myths.py): delingen viser «Visste du dette?!» og bildet fra artikkelen svaret bygger på.
+            ms = rel[6:-5]; mm = MYTHS.get(ms)
+            if mm:
+                ma = arts.get(mm["art"], {})
+                if ma.get("img") and (SITE / f"assets/img/{ma['img']}.webp").exists():
+                    img = f"{BASE}/assets/img/{ma['img']}.webp"
+                if ma.get("alt"): extra_meta.append(f'<meta property="og:image:alt" content="{H.escape(ma["alt"])}">')
+                og_title = f"Visste du dette?! {mm['f']}"
+                ld += [{"@context": "https://schema.org", **crumbs([home, ("Myte eller fakta", BASE + "/myter/"), (mm["q"], u)])}]
+            else:
+                ld += [{"@context": "https://schema.org", **crumbs([home, ("Myte eller fakta", u)])}]
+            otype = "website"
         else:
             ld += [{"@context": "https://schema.org", **crumbs([home, (title.split(" – ")[0], u)])}]
             otype = "website"
@@ -313,10 +328,10 @@ def main():
             "<!--seo-->",
             f'<link rel="canonical" href="{u}">',
             f'<meta property="og:type" content="{otype}">', f'<meta property="og:site_name" content="{NAME}">', '<meta property="og:locale" content="nb_NO">',
-            f'<meta property="og:title" content="{H.escape(title.split(" – ")[0])}">', f'<meta property="og:description" content="{H.escape(desc)}">',
+            f'<meta property="og:title" content="{H.escape(og_title)}">', f'<meta property="og:description" content="{H.escape(desc)}">',
             f'<meta property="og:url" content="{u}">',
             *og_meta, *extra_meta,
-            '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{H.escape(title.split(" – ")[0])}">',
+            '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{H.escape(og_title)}">',
             f'<meta name="twitter:description" content="{H.escape(desc)}">', f'<meta name="twitter:image" content="{simg}">',
             f'<meta name="twitter:image:alt" content="{H.escape(alt)}">', '<meta name="theme-color" content="#0f2a24">',
             *[f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld],
