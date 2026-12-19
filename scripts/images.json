@@ -340,6 +340,21 @@
   "w": 1200,
   "prompt": "A ceramic fruit bowl with overripe spotted bananas and grapes on a light Scandinavian kitchen counter, a few tiny fruit flies hovering above, a small glass with vinegar trap beside it, soft daylight from a window. No people, no text."
  },
+ "hund": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A friendly medium-sized dog sniffing in heather and tall grass at the edge of a Norwegian pine forest in spring, a tabby cat sitting on a nearby stone wall, soft natural light. No people, no text."
+ },
+ "naust": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A small sailing boat in winter storage on wooden trestles inside a traditional red Norwegian boathouse (naust), tarp partly over the deck, a small window facing the sea, a mouse trap in a closed bait box along the wall. No people, no text."
+ },
+ "bod": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A tidy wooden storage shed in Norway in winter, cross-country skis and poles hanging on a wall rack, closed plastic storage boxes on shelves, a metal bin for birdseed, a mouse trap box along the floor by the wall. No people, no text."
+ },
  "forsikring": {
   "ar": "4:3",
   "w": 1200,
