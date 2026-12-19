@@ -55,8 +55,8 @@ def main():
         elif rel.startswith("verktoy/"):
             out.append(page_entry(rel, h, "Verktøy"))
         elif rel == "podkast.html":
-            for n, t, d in re.findall(r'id="ep-(\d+)"[^>]*>(?:(?!id="ep-).)*?<b>(.*?)</b><br><span class="small mute">(.*?)</span>', h, re.S):
-                out.append({"t": text(t), "u": f"{rel}#ep-{n}", "k": "Podkast", "d": f"Episode {n}: {text(d)}"})
+            for n, href, t, d in re.findall(r'id="ep-(\d+)"[^>]*>(?:(?!id="ep-).)*?<b><a href="([^"]+)">(.*?)</a></b><br><span class="small mute">(.*?)</span>', h, re.S):
+                out.append({"t": text(t), "u": href, "k": "Podkast", "d": f"Episode {n}: {text(d)}"})
         elif rel in ("om-kryp.html", "artikler/index.html", "leksikon/index.html", "kilder-og-lisenser.html"):
             out.append(page_entry(rel, h, "Side"))
     (SITE / "assets/search.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

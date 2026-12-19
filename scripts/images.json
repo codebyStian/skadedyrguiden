@@ -340,6 +340,46 @@
   "w": 1200,
   "prompt": "A ceramic fruit bowl with overripe spotted bananas and grapes on a light Scandinavian kitchen counter, a few tiny fruit flies hovering above, a small glass with vinegar trap beside it, soft daylight from a window. No people, no text."
  },
+ "hund": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A friendly medium-sized dog sniffing in heather and tall grass at the edge of a Norwegian pine forest in spring, a tabby cat sitting on a nearby stone wall, soft natural light. No people, no text."
+ },
+ "naust": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A small sailing boat in winter storage on wooden trestles inside a traditional red Norwegian boathouse (naust), tarp partly over the deck, a small window facing the sea, a mouse trap in a closed bait box along the wall. No people, no text."
+ },
+ "bod": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A tidy wooden storage shed in Norway in winter, cross-country skis and poles hanging on a wall rack, closed plastic storage boxes on shelves, a metal bin for birdseed, a mouse trap box along the floor by the wall. No people, no text."
+ },
+ "lopper": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A tabby cat scratching behind its ear while lying on a wool blanket on a light Scandinavian sofa, a flea comb on the blanket, soft daylight. No people, no text."
+ },
+ "honsehus": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A small white wooden hen house on short legs in a Norwegian garden, a wire-mesh run around it, brown hens pecking in the grass, a closed metal feed bin beside it, overcast light. No people, no text."
+ },
+ "stall": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A clean wooden horse stable in Norway in summer, a brown horse looking out of its stall, fresh straw on the floor, a sticky fly ribbon hanging from the ceiling, sunlight through a small window. No people, no text."
+ },
+ "bruktmobler": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A second-hand grey fabric sofa standing in a garage, a hand holding a flashlight checking the seams of the cushions, cardboard moving boxes in the background. No faces, no text."
+ },
+ "brodbille": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Macro photo of a few tiny reddish-brown beetles on an opened paper bag of dried herbs on a light kitchen counter, small round holes in the paper, soft window light. No people, no text."
+ },
  "forsikring": {
   "ar": "4:3",
   "w": 1200,
@@ -349,5 +389,20 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "A magnifying glass resting on a white bed sheet in a bright Scandinavian bedroom, a tiny brown beetle visible under the lens, soft morning light, shallow depth of field. No people, no text."
+ },
+ "mar": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A European pine marten with brown fur and a pale yellowish throat patch peeking out from a gap under the eaves of a dark wooden Norwegian cabin, spruce forest behind, dusk light. No people, no text."
+ },
+ "sukkermaur": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Macro photo of a line of small black garden ants walking along a light wooden kitchen counter towards a small drop of honey, soft spring daylight from a window. No people, no text."
+ },
+ "flatt-hage": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A neatly mown lawn in a Norwegian coastal garden with a narrow strip of tall grass, heather and scrub along the forest edge at the back, a white painted wooden house partly visible, overcast spring light. No people, no animals, no text."
  }
 }
