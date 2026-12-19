@@ -392,7 +392,8 @@ def episodes():
         lines = f.read_text().splitlines()
         meta = {l[2:].split(":", 1)[0].strip(): l.split(":", 1)[1].strip() for l in lines if l.startswith("# ") and ":" in l and l[2:].split(":", 1)[0].strip() in ("title", "desc", "article")}
         rows = [l.split(":", 1) for l in lines if l.strip() and not l.startswith("#")]
-        eps.append({"n": int(f.stem[:2]), "slug": f.stem, "title": meta.get("title", f.stem), "desc": meta.get("desc", ""),
+        eps.append({"n": int(f.stem[:2]), "slug": f.stem, "page": f.stem[3:] if f.stem[2:3] == "-" else f.stem,
+                    "title": meta.get("title", f.stem), "desc": meta.get("desc", ""),
                     "articles": [x.strip() for x in meta.get("article", "").split(",") if x.strip()],
                     "audio": (ROOT / "assets/podcast" / (f.stem + ".mp3")).exists(),
                     "tr": "".join(f'<p><b>{html.escape(n)}</b> {html.escape(t.strip())}</p>' for n, t in rows)})
@@ -405,9 +406,40 @@ def episode_list():
     from articles import ARTICLES as _A
     T = {a["slug"]: a["title"] for a in _A}
     rel = lambda e: "".join(f'<a class="small" href="artikler/{s}.html">Les artikkelen: {html.escape(T[s])} →</a><br>' for s in e["articles"] if s in T)
-    return '<div style="display:grid;gap:14px">' + "".join(f'''<div id="ep-{e["n"]}" style="border-bottom:1px solid var(--line);padding:20px 0;scroll-margin-top:90px"><span class="small mute">Episode {e["n"]}</span><br><b>{html.escape(e["title"])}</b><br><span class="small mute">{html.escape(e["desc"])}</span><br>{rel(e)}
+    return '<div style="display:grid;gap:14px">' + "".join(f'''<div id="ep-{e["n"]}" style="border-bottom:1px solid var(--line);padding:20px 0;scroll-margin-top:90px"><span class="small mute">Episode {e["n"]}</span><br><b><a href="podkast/{e["page"]}.html">{html.escape(e["title"])}</a></b><br><span class="small mute">{html.escape(e["desc"])}</span><br>{rel(e)}
 <audio controls preload="none" src="assets/podcast/{e["slug"]}.mp3" style="width:100%;margin-top:10px"></audio>
 <details class="trans"><summary>Les hele samtalen</summary>{e["tr"]}</details></div>''' for e in reversed(episodes()) if e["audio"]) + '</div>'
+
+
+def episode_pages():
+    """Én side per episode (podkast/<slug>.html) med lyd, hele samtalen og lenker til artiklene, så hver episode kan finnes i søk."""
+    import html, sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from articles import ARTICLES as _A
+    T = {a["slug"]: a["title"] for a in _A}
+    eps = [e for e in episodes() if e["audio"]]
+    (ROOT / "podkast").mkdir(exist_ok=True)
+    for i, e in enumerate(eps):
+        rel = "".join(f'<li><a href="../artikler/{s}.html">{html.escape(T[s])}</a></li>' for s in e["articles"] if s in T)
+        prv = eps[i - 1] if i else None
+        nxt = eps[i + 1] if i + 1 < len(eps) else None
+        nav = ((f'<a href="{prv["page"]}.html">← Episode {prv["n"]}: {html.escape(prv["title"])}</a>' if prv else "") +
+               (f'<a href="{nxt["page"]}.html" style="margin-left:auto">Episode {nxt["n"]}: {html.escape(nxt["title"])} →</a>' if nxt else ""))
+        body = f'''<section class="band"><div class="wrap" style="max-width:900px">
+<p class="small"><a href="../podkast.html">Kryp &amp; kunnskap</a> · Episode {e["n"]}</p>
+<h1 style="font-size:clamp(32px,4.4vw,52px)">{html.escape(e["title"])}</h1>
+<p class="mute" style="font-size:19px;max-width:52ch">{html.escape(e["desc"])}</p>
+<audio controls preload="none" src="../assets/podcast/{e["slug"]}.mp3" style="width:100%;margin:18px 0"></audio>
+{('<h2 style="font-size:24px">Les artikkelen</h2><ul>' + rel + '</ul>') if rel else ""}
+<h2 style="font-size:24px">Hele samtalen</h2>
+<div class="trans">{e["tr"]}</div>
+<nav class="small" aria-label="Andre episoder" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--line);padding-top:16px">{nav}</nav>
+<p class="small mute" style="margin-top:18px">Stemmene er laget med kunstig intelligens (Gemini). Manus er skrevet fra fagartiklene på Kryp.as. <a href="../podkast.html">Alle episoder</a></p>
+</div></section>
+'''
+        title = f'{e["title"]} – Kryp & kunnskap #{e["n"]}'
+        if len(title) > 70: title = e["title"][:70]
+        (ROOT / "podkast" / f'{e["page"]}.html').write_text(head(html.escape(title), html.escape(e["desc"]), "../") + body + foot("../"), encoding="utf-8")
 
 
 def player():
@@ -489,7 +521,7 @@ def regional_pages():
         a["episode"] = ep
         pod = (f'''<aside class="podbox" aria-label="Podkast"><div class="pbh"><span class="pbi" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><div><span class="kicker">Hør episoden · Kryp &amp; kunnskap #{ep["n"]}</span><b>{H.escape(ep["title"])}</b></div></div>
 <p class="small mute">{H.escape(ep["desc"])}</p><audio controls preload="none" src="../assets/podcast/{ep["slug"]}.mp3"></audio>
-<a class="small" href="../podkast.html#ep-{ep["n"]}">Les hele samtalen og hør flere episoder →</a></aside>''') if ep else ""
+<a class="small" href="../podkast/{ep["page"]}.html">Les hele samtalen →</a> · <a class="small" href="../podkast.html">Flere episoder</a></aside>''') if ep else ""
         upd = a.get("updated", "2026-11-24"); d = _dt.date.fromisoformat(upd)
         alt = H.escape(a.get("alt", ""))
         body = f'''<section class="band" style="padding-bottom:0"><div class="wrap ahero">
@@ -555,5 +587,6 @@ if __name__ == "__main__":
     (ROOT / "personvern.html").write_text(head("Personvernerklæring – Kryp.as", "Hva Kryp.as samler inn, og hva som skjer med bildet, posisjonen og e-postadressen din når du bruker verktøyene. Ingen annonser og ingen informasjonskapsler.", "") + PRIVACY + foot(""), encoding="utf-8")
     (ROOT / "tilgjengelighet.html").write_text(head("Tilgjengelighetserklæring – Kryp.as", "Slik arbeider Kryp.as med universell utforming (WCAG 2.1 AA), hvordan sidene er testet, og hvordan du gir beskjed om noe ikke fungerer.", "") + A11Y + foot(""), encoding="utf-8")
     (ROOT / "data" / "episodes.json").write_text(json.dumps([{"n": e["n"], "title": e["title"], "articles": e["articles"]} for e in reversed(episodes()) if e["audio"]], ensure_ascii=False, indent=1), encoding="utf-8")
+    episode_pages()
     (ROOT / "podkast.html").write_text(head("Podkast om skadedyr: Kryp & kunnskap – Kryp.as", "Podkast om skadedyr i hus, hage og hytte. Marte og Jonas tar ett skadedyr per episode, med råd fra fagartiklene på Kryp.as.", "") + PODCAST_T.replace("{PLAYER}", player()).replace("{EPISODES}", episode_list()) + foot(""), encoding="utf-8")
     print("ok")
