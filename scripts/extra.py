@@ -56,7 +56,7 @@ summary{{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:f
 .qsearch{{width:100%;max-width:560px;min-height:52px;border-radius:999px;border:1.5px solid var(--line);padding:0 22px;font:17px "Schibsted Grotesk",sans-serif;background:var(--bg);color:var(--ink);margin-top:10px}}</style>
 <section class="band" style="padding-bottom:0"><div class="wrap" style="max-width:900px"><span class="kicker">Spørsmål og svar</span>
 <h1 style="font-size:clamp(40px,5.4vw,72px)">{n} svar om <em>skadedyr</em></h1>
-<p class="mute" style="font-size:19px;max-width:52ch">Korte svar på det folk lurer mest på – med lenke til artikkelen som forklarer mer. Bygger på Folkehelseinstituttet og andre offentlige kilder.</p>
+<p class="mute" style="font-size:19px;max-width:52ch">Korte svar på det folk lurer mest på, med lenke til artikkelen som forklarer mer. Bygger på Folkehelseinstituttet og andre offentlige kilder.</p>
 <input class="qsearch" id="qs" type="search" placeholder="Søk i spørsmålene, f.eks. «grevling»" aria-label="Søk i spørsmålene"></div></section>
 <section class="band" style="padding-top:10px"><div class="wrap" style="max-width:900px">{groups}
 <p class="small mute" style="margin-top:30px">Finner du ikke svaret? Folkehelseinstituttet har skadedyrtelefon på 21 07 77 00 hverdager kl. 13–14.</p></div></section>
