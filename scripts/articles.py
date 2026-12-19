@@ -700,6 +700,12 @@ ARTICLES += [
   "prod": ('Det du kan gjøre selv', 'Feller og tettemateriell mens du venter på svar fra forsikringen.', 'gnagere'), "sources": []},
  {"slug": "insekter-som-ligner-veggedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Insekter", "min": 4, "img": "lupe", "title": "", "lead": "", "body": "",
   "prod": ('Finn ut hva det er', 'Lupe og limfeller for å fange og se på dyret.', 'insekter'), "sources": []},
+ {"slug": "mar-pa-loftet", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Vilt i huset", "min": 5, "img": "mar", "title": "", "lead": "", "body": "",
+  "prod": ('Tett huset', 'Netting og tettemateriell til åpninger under tak og gulv.', 'gnagere'), "sources": []},
+ {"slug": "sukkermaur", "regions": ["ost", "sor", "vest", "midt"], "months": [3, 4, 5, 6, 7, 8], "cat": "Maur", "min": 4, "img": "sukkermaur", "title": "", "lead": "", "body": "",
+  "prod": ('Maurmidler og åte', 'Åtestasjoner og tettemidler mot maur.', 'insekter'), "sources": []},
+ {"slug": "flatt-i-hagen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 7, 8, 9, 10], "cat": "Flått", "min": 4, "img": "flatt-hage", "title": "", "lead": "", "body": "",
+  "prod": ('Utstyr mot flått', 'Flåttfjernere og verneutstyr til tur og hage.', 'hus-og-hage'), "sources": []},
 ]
 
 # --- Innhold fra content/artikler/<slug>.html ---------------------------------------------
@@ -740,7 +746,8 @@ _WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregu
          "tegn-mus": ("musebaesj", None), "husrad": ("ultralyd", None),
          "bitt": ("veggedyr-seng", None), "smakryp": ("melmoll", None), "vand": ("region-ost", None), "lukt-mus": ("musevegg", None),
          "rotte-hage": ("rotte", None), "fuglelopper": ("bitt", None), "fruktfluer": ("fluer", None),
-         "forsikring": ("ansvar", None), "lupe": ("veggedyr-seng", None)}
+         "forsikring": ("ansvar", None), "lupe": ("veggedyr-seng", None),
+         "mar": ("hytte", None), "sukkermaur": ("maur", None), "flatt-hage": ("flatt", None)}
 for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
         _old, _alt = _WAIT[_a["img"]]
@@ -752,7 +759,8 @@ for _a in ARTICLES:
 TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol", "flaggermus-pa-loftet", "hoggorm", "fluer-om-hosten",
          "brunskogsnegl", "maker-pa-taket", "humler-og-bier-i-veggen", "veggedyr-pa-reise", "veggedyr-hjemme", "kakerlakk", "rotter-i-huset",
          "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset", "insekter-i-veden",
-         "mus-i-bilen", "spissmus", "bitt-om-natten", "vand-i-hagen", "rotter-i-hagen", "fuglelopper-i-senga", "skadedyr-og-forsikring", "insekter-som-ligner-veggedyr"}
+         "mus-i-bilen", "spissmus", "bitt-om-natten", "vand-i-hagen", "rotter-i-hagen", "fuglelopper-i-senga", "skadedyr-og-forsikring", "insekter-som-ligner-veggedyr",
+         "mar-pa-loftet", "flatt-i-hagen"}
 for _a in ARTICLES:
     _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"
 
