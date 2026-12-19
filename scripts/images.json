@@ -349,5 +349,20 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "A magnifying glass resting on a white bed sheet in a bright Scandinavian bedroom, a tiny brown beetle visible under the lens, soft morning light, shallow depth of field. No people, no text."
+ },
+ "mar": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A European pine marten with brown fur and a pale yellowish throat patch peeking out from a gap under the eaves of a dark wooden Norwegian cabin, spruce forest behind, dusk light. No people, no text."
+ },
+ "sukkermaur": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Macro photo of a line of small black garden ants walking along a light wooden kitchen counter towards a small drop of honey, soft spring daylight from a window. No people, no text."
+ },
+ "flatt-hage": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A neatly mown lawn in a Norwegian coastal garden with a narrow strip of tall grass, heather and scrub along the forest edge at the back, a white painted wooden house partly visible, overcast spring light. No people, no animals, no text."
  }
 }
