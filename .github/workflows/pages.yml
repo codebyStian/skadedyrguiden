@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "scripts/**", "kb/**", "content/**", ".github/workflows/pages.yml"]
+  # Hver morgen (07:00 norsk vintertid): publiserer artikler som har nådd datoen sin i "published".
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       indexnow_all: { description: "Send alle sider til IndexNow (Bing m.fl.)", required: false, default: "false" }
