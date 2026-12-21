@@ -341,14 +341,6 @@
    "image": "https://skadedyrbutikken.no/Files/Images/Rentokil muse-og-rottetetningsmiddel.png",
    "role": "Tett",
    "why": "Giftfri fugemasse for å tette sprekker og rørgjennomføringer mot mus."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/rentokil-produkter/gnagere-rentokil/rentokil-luktfjerner-og-hygiene-luktpose-50-antibac-wipes",
-   "name": "Rentokil Luktfjerner og Hygiene – luktpose + 50 antibac wipes",
-   "price": "355.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rentokil-luktfjerner-og-hygiene-pakke.png",
-   "role": "Beskytt",
-   "why": "Antibakterielle våtservietter og luktpose for trygg rengjøring etter gnagerbesøk på hytta."
   }
  ],
  "art:flaggermus-pa-loftet": [
@@ -2182,14 +2174,6 @@
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/mus-og-rotte-stopp-tetningsmasse.jpg",
    "role": "Tett",
    "why": "Giftfri og elastisk tetningsmasse som tetter små hull og hindrer inngang."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/rentokil-produkter/gnagere-rentokil/rentokil-luktfjerner-og-hygiene-luktpose-50-antibac-wipes",
-   "name": "Rentokil Luktfjerner og Hygiene – luktpose + 50 antibac wipes",
-   "price": "355.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rentokil-luktfjerner-og-hygiene-pakke.png",
-   "role": "Beskytt",
-   "why": "Antibakterielle våtservietter og luktpose for trygg rengjøring etter musefangst."
   }
  ],
  "art:tett-huset-mot-mus": [
@@ -2234,14 +2218,6 @@
    "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/xcluder-gnagersikringssett-tetting-mus-rotter.png",
    "role": "Tett",
    "why": "Tetningsull av rustfritt stål som hindrer mus i rørgjennomføringer og sprekker."
-  },
-  {
-   "url": "https://skadedyrbutikken.no/produkter/rentokil-produkter/gnagere-rentokil/rentokil-luktfjerner-og-hygiene-luktpose-50-antibac-wipes",
-   "name": "Rentokil Luktfjerner og Hygiene – luktpose + 50 antibac wipes",
-   "price": "355.00",
-   "image": "https://skadedyrbutikken.no/Files/Images/Produktbilder/rentokil-luktfjerner-og-hygiene-pakke.png",
-   "role": "Beskytt",
-   "why": "Fjerner vond lukt og gir trygg desinfisering ved rengjøring etter gnagere."
   }
  ],
  "art:husrad-mot-mus": [
@@ -2403,5 +2379,11 @@
  "sp:pelsmoll": [],
  "sp:spyflue": [],
  "sp:husflue": [],
- "sp:brodbille": []
+ "sp:brodbille": [],
+ "art:rotter-i-hagen": [],
+ "art:fuglelopper-i-senga": [],
+ "art:fruktfluer": [],
+ "art:skadedyr-og-forsikring": [],
+ "art:insekter-som-ligner-veggedyr": [],
+ "art:mar-pa-loftet": []
 }
