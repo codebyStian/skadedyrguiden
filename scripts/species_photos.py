@@ -9,7 +9,7 @@ IMG = REPO / "site/assets/img"; OUT = REPO / "site/data/photos.json"
 UA = {"User-Agent": "Kryp.as/1.0 (https://kryp.as; species photos)"}
 TAXON = {"mus": "Mus musculus", "skogmus": "Apodemus sylvaticus", "rotte": "Rattus norvegicus", "veggedyr": "Cimex lectularius", "svaletege": "Oeciacus hirundinis",
          "skjeggkre": "Ctenolepisma longicaudatum", "solvkre": "Lepisma saccharinum", "veps": "Vespula vulgaris", "kjempetreveps": "Urocerus gigas",
-         "stokkmaur": "Camponotus herculeanus", "skogsmaur": "Formica rufa", "jordmaur": "Lasius niger", "melmoll": "Plodia interpunctella",
+         "stokkmaur": "Camponotus herculeanus", "skogsmaur": "Formica rufa", "jordmaur": "Lasius niger", "melmoll": "Ephestia kuehniella",
          "kakerlakk": "Blattella germanica", "flatt": "Ixodes ricinus",
          "husbukk": "Hylotrupes bajulus", "borebille": "Anobium punctatum", "klesmoll": "Tineola bisselliella", "brunpelsbille": "Attagenus smirnovi",
          "loftsflue": "Pollenia rudis", "vand": "Arvicola amphibius", "hoggorm": "Vipera berus", "flaggermus": "Pipistrellus pygmaeus",

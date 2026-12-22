@@ -5,7 +5,7 @@ FAQ = [
  ("Mus og rotter", [
   ("Hvor små hull kan en mus komme gjennom?", "For å sikre et hus mot husmus må alle åpninger større enn 6 millimeter stenges, ifølge Folkehelseinstituttet.", "mus-om-hosten"),
   ("Hvorfor kommer musene inn om høsten?", "Når nettene blir kalde og maten ute blir knappere, søker musene mot varme og ly i bygninger. Kjellere, loft, garasjer og tomme hytter er de første stedene de prøver.", "mus-om-hosten"),
-  ("Hvordan ser museekskrementer ut?", "Ekskrementer fra mus er små og mørke, omtrent på størrelse med riskorn. Ekskrementer på én til to centimeter tyder på rotter.", "mus-om-hosten"),
+  ("Hvordan ser museekskrementer ut?", "Ekskrementer fra mus er små og mørke, omtrent på størrelse med riskorn. Ekskrementer på 1,2–2,5 centimeter tyder på rotter.", "mus-om-hosten"),
   ("Hvor skal musefellene stå?", "Langs veggene der musene ferdes, med utløseren inn mot veggen. Sett gjerne to feller ved siden av hverandre, og sett dem tett, fordi mus ofte bare beveger seg noen meter fra bolet.", "mus-pa-garden"),
   ("Hvor mange musefeller trenger jeg?", "Det avhenger av hvor du har sett spor og hvor mye. Bruk fellekalkulatoren vår for et forslag til antall og plassering.", None),
   ("Virker ultralydapparater mot mus?", "Ifølge Folkehelseinstituttet er det ikke dokumentert at apparater med ultralyd eller vibrasjoner virker.", "hytta-ved-sjoen"),
@@ -79,8 +79,8 @@ FAQ = [
   ("Virker vibrasjonsstaver mot vånd?", "Det er ikke vist at ultralyd, lavfrekvent lyd eller vibrasjon skremmer bort vånd. Å fylle gangene med vann virker heller ikke, for vånden er en god svømmer.", "vand-i-hagen"),
  ]),
  ("Flått og hytte", [
-  ("Hvor i Norge finnes flått?", "Skogflått finnes langs kysten fra svenskegrensen i Østfold og nord til Bodø i Nordland, særlig i kyst- og dalområder med løvskog og kratt.", "flatt-langs-kysten"),
-  ("Når er flåtten aktiv?", "Flått i Norge er aktiv fra april til november, når lufttemperaturen er over sju–åtte grader.", "flatt-langs-kysten"),
+  ("Hvor i Norge finnes flått?", "Skogflått er vanlig langs kysten fra Østfold til Brønnøysund, særlig der det er løvskog, kratt og høyt gress. Enkelte flått finnes også langt inn i landet og nord for polarsirkelen.", "flatt-langs-kysten"),
+  ("Når er flåtten aktiv?", "Når det er varmegrader i lufta, bakken er tint og snøen har gått. I milde strøk kan det skje både tidlig på våren og sent på høsten, så sjekk deg også utenom sommeren. Ofte er det flest flått om våren.", "flatt-langs-kysten"),
   ("Hvordan sikrer jeg fjellhytta mot mus gjennom vinteren?", "Tett åpninger over seks millimeter før skisesongen, ikke la mat bli igjen, og sjekk fellene ved hvert besøk.", "fjellhytta"),
   ("Hva bør jeg gjøre før jeg stenger hytta ved sjøen?", "Tett under dører og rundt rør, ta med all mat og sett fleremusfeller langs veggene.", "hytta-ved-sjoen"),
  ]),
