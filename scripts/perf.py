@@ -52,8 +52,9 @@ SIZES = {
     "sx": (4 / 3, [(900, "92vw")], 600),                      # leksikon: artsbilde øverst
     "ahero": (4 / 3, [(860, "92vw")], 620),                   # artikkel, verktøy, podkast: bilde øverst
     "also": (4 / 3, [(640, "46vw")], 230),                    # «Les også»
-    "lxi": (4 / 3, [(600, "92vw"), (1000, "46vw")], 300),     # leksikonoversikten
+    "lxi": (4 / 3, [(600, "155px"), (1000, "46vw")], 300),    # leksikonoversikten (kompakt liste på mobil)
     "agrid": (4 / 3, [(660, "92vw"), (1000, "46vw")], 300),   # artikkeloversikten
+    "alist": (4 / 3, [(600, "140px"), (1000, "46vw")], 300),  # alle artikler (kompakt liste på mobil)
     "rel": (16 / 10, [(600, "92vw")], 280),                   # leksikon: artikler
     "pic": (4 / 3, [(900, "46vw")], 360),                     # forvekslingsarter side om side
     "sp": (3 / 4, [(600, "45vw"), (980, "45vw")], 300),       # forsiden: leksikonkort

@@ -12,7 +12,7 @@ CSS = """<style>
 .sx{background:#0f2a24;color:#fff;padding:64px max(5vw,18px) 90px}.lxw{box-sizing:content-box;padding-inline:max(5vw,18px)}.sx .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 .sx h1{font-size:clamp(48px,6.4vw,92px);margin:.15em 0 .05em;color:#fff}.sx .lat{font-style:italic;color:#b9c6c1;font-size:20px;margin:0 0 22px}
 .sx .crumb{font-size:14px;color:#b9c6c1;margin:0}.sx .crumb a{color:#fff}.badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:0 0 26px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.badge{display:inline-flex;align-items:center;gap:7px}.badge+.badge::before{content:"·";margin:0 10px;color:rgba(255,255,255,.4)}.badge.y{color:#fff;font-weight:700}.badge.y::after{content:"";order:-1;width:8px;height:8px;border-radius:50%;background:#f2c230}.badge.ok{color:rgba(255,255,255,.72)}
+.badge{display:inline-flex;align-items:center;gap:7px}.badge.icob{margin-right:12px;border-radius:8px}.badge.icob+.badge::before{display:none}.badge+.badge::before{content:"·";margin:0 10px;color:rgba(255,255,255,.4)}.badge.y{color:#fff;font-weight:700}.badge.ok{color:rgba(255,255,255,.72)}
 .sx .ph{aspect-ratio:4/3;border-radius:22px;overflow:hidden}.sx .ph img{width:100%;height:100%;object-fit:cover}.sx .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .sx .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:-46px 0 0;position:relative;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
@@ -39,6 +39,7 @@ CSS = """<style>
 .card h3{margin:0 0 6px;font-size:20px}.card p{margin:0 0 16px;font-size:15px}.card .btn{width:100%;justify-content:center;box-sizing:border-box}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}.rel a{text-decoration:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block}.rel a:hover{background:var(--soft)}.rel .ph{aspect-ratio:16/10;border-radius:0}.rel .ph img{width:100%;height:100%;object-fit:cover}.rel b{display:block;padding:14px 16px 16px;font-size:16px;line-height:1.35}
 .more{display:flex;flex-wrap:wrap;gap:8px}.more a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;text-decoration:none;font-size:15px}.more a:hover{background:var(--soft)}
+@media(max-width:600px){.badge.ok{flex-basis:100%}.badge.ok::before{display:none!important}}
 @media(max-width:900px){.sx .wrap,.lxb{grid-template-columns:1fr}.tiles,.tiles.n3{grid-template-columns:repeat(2,1fr)}.tiles.n3 .tile:last-child{grid-column:span 2}.feat,.icg,.trio,.fx.id,.fx.sign ol{grid-template-columns:1fr}.aside{position:static}.vs{grid-template-columns:1fr}.vs .mid{padding:6px}}
 .lxb .sub{color:var(--mute);margin:-8px 0 20px;font-size:16px}
 .feat.where li{align-items:flex-start;line-height:1.45}.feat.where li i svg{width:15px;height:15px}
@@ -64,11 +65,13 @@ def who(p):
     return "iNaturalist-bruker" if not a or a.lower().startswith("no rights") else a
 
 
-def credit(sid):
+def credit(sid, latin=""):
     p = PHOTOS.get(sid)
     if not p: return ""
     lic = f'<a href="{E(p["license_url"])}" rel="license noopener">{E(p["license"])}</a>' if p.get("license_url") else E(p["license"])
-    return f'<figcaption class="cred">Foto: {E(who(p))}{" (beskåret)" if p.get("cropped") else ""} · {lic} · <a href="{E(p["page"])}" rel="noopener">Wikimedia Commons</a></figcaption>'
+    # Oppslag om en hel gruppe (f.eks. humler eller tusenbein) viser én art: si hvilken.
+    art = f'{E(p["taxon"])}. ' if p.get("taxon") and latin and p["taxon"] != latin else ""
+    return f'<figcaption class="cred">{f"<em>{art}</em>" if art else ""}Foto: {E(who(p))}{" (beskåret)" if p.get("cropped") else ""} · {lic} · <a href="{E(p["page"])}" rel="noopener">{E(p.get("source") or "Wikimedia Commons")}</a></figcaption>'
 
 
 def thumb(sid, fallback, name):
@@ -250,7 +253,7 @@ def page(s, *, kb, byid, slugs, img, imgs=None, rel, titles, artimg, stats, shop
 <h1>{E(s["name"])}</h1><p class="lat">{E(s["latin"])}</p>
 <div class="badges"><span class="badge icob">{icon(s["id"], 18)}</span><span class="badge {"y" if s["pest"] else ""}">{"Skadedyr" if s["pest"] else s.get("protected_label", "Fredet") if s.get("protected") else "Ikke et skadedyr"}</span><span class="badge">{E(GROUP.get(s["group"], ""))}</span>{'<span class="badge ok">✓ Kontrollert mot FHI</span>' if s.get("checked") else ""}</div>
 <div class="ctas">{f'<a class="btn y arrow" href="../artikler/{rel[0]}.html">Hva gjør jeg nå? </a><a class="btn ghost arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>' if rel else '<a class="btn y arrow" href="../index.html#hvadet">Usikker? Last opp et bilde </a>'}</div>{f'<p class="small" style="margin:14px 0 0"><a href="{shop}" style="color:inherit;font-weight:600">Se utstyret i butikken →</a></p>' if s["pest"] else ""}</div>
-<figure style="margin:0"><div class="ph" data-label="{E(s["name"])}">{image}</div>{credit(s["id"]).replace('class="cred"', 'class="cred dk"')}</figure></div></section>
+<figure style="margin:0"><div class="ph" data-label="{E(s["name"])}">{image}</div>{credit(s["id"], s["latin"]).replace('class="cred"', 'class="cred dk"')}</figure></div></section>
 <div class="wrap lxw">{tiles_h}<div class="lxb"><div>
 <section><h2>Slik kjenner du den igjen</h2><ul class="feat">{feats}</ul></section>
 {infoh}

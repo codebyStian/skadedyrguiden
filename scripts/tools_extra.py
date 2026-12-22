@@ -63,7 +63,7 @@ AMOUNT = [("1", "Litt, nettopp oppdaget"), ("2", "En del"), ("3", "Mye, eller de
 CANDS = {
  "mus": ("Mus", "gnager", "bli-kvitt-mus", "husmus", "art:bli-kvitt-mus", "Sett feller langs veggene der du ser spor, to og to, og tett åpninger større enn 6 mm.", False,
          {"kjeller": 3, "kjokken": 2, "hytte": 3, "ute": 1, "gnager": 6, "host": 2, "vinter": 2}),
- "rotte": ("Rotte", "gnager", "rotter-i-huset", "brunrotte", "art:rotter-i-huset", "Rotteekskrementer er 1–2 cm lange, museekskrementer 3–6 mm. Rotter bør du som regel ha hjelp mot.", True,
+ "rotte": ("Rotte", "gnager", "rotter-i-huset", "brunrotte", "art:rotter-i-huset", "Rotteekskrementer er 1,2–2,5 cm lange, museekskrementer 3–6 mm. Rotter bør du som regel ha hjelp mot.", True,
          {"ute": 3, "kjeller": 2, "kjokken": 1, "gnager": 4, "host": 1, "vinter": 1}),
  "veggedyr": ("Veggedyr", "tege", "veggedyr-hjemme", "veggedyr", "art:veggedyr-hjemme", "Se langs madrassens sømmer etter små svarte prikker. Ikke flytt madrasser mellom rom, og ikke bruk vanlig insektspray.", True,
          {"soverom": 4, "hytte": 1, "bitt": 6, "smakryp": 1}),

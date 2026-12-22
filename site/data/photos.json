@@ -90,14 +90,14 @@
   "cropped": false
  },
  "melmoll": {
-  "file": "iNaturalist foto 655494534",
-  "page": "https://www.inaturalist.org/photos/655494534",
+  "file": "iNaturalist foto 343790755",
+  "page": "https://www.inaturalist.org/photos/343790755",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "source": "iNaturalist",
-  "author": "Rosario Douglas",
-  "taxon": "Plodia interpunctella",
-  "cropped": false
+  "author": "dr_robert",
+  "taxon": "Ephestia kuehniella",
+  "cropped": true
  },
  "flatt": {
   "file": "Ixodes ricinus on dry grass.jpg",
@@ -147,6 +147,196 @@
   "source": "iNaturalist",
   "author": "no rights reserved",
   "taxon": "Blattella germanica",
+  "cropped": true
+ },
+ "husbukk": {
+  "file": "iNaturalist foto 224458298",
+  "page": "https://www.inaturalist.org/photos/224458298",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Johannes Schlagbauer",
+  "taxon": "Hylotrupes bajulus",
+  "cropped": true
+ },
+ "borebille": {
+  "file": "iNaturalist foto 603446235",
+  "page": "https://www.inaturalist.org/photos/603446235",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Tom",
+  "taxon": "Anobium punctatum",
+  "cropped": true
+ },
+ "klesmoll": {
+  "file": "iNaturalist foto 136774745",
+  "page": "https://www.inaturalist.org/photos/136774745",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Борис Георги",
+  "taxon": "Tineola bisselliella",
+  "cropped": true
+ },
+ "brunpelsbille": {
+  "file": "iNaturalist foto 150623825",
+  "page": "https://www.inaturalist.org/photos/150623825",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Pavel Borodin",
+  "taxon": "Attagenus smirnovi",
+  "cropped": true
+ },
+ "loftsflue": {
+  "file": "Graugelbe Polsterfliege pollenia rudis diagonalview Richard Bartz.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Graugelbe_Polsterfliege_pollenia_rudis_diagonalview_Richard_Bartz.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "Richard Bartz, Munich aka Makro Freak",
+  "source": "Wikimedia Commons",
+  "taxon": "Pollenia rudis",
+  "cropped": true
+ },
+ "vand": {
+  "file": "iNaturalist foto 186457451",
+  "page": "https://www.inaturalist.org/photos/186457451",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Paul Lewis",
+  "taxon": "Arvicola amphibius",
+  "cropped": true
+ },
+ "hoggorm": {
+  "file": "iNaturalist foto 71599307",
+  "page": "https://www.inaturalist.org/photos/71599307",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Josip Skejo",
+  "taxon": "Vipera berus",
+  "cropped": true
+ },
+ "flaggermus": {
+  "file": "iNaturalist foto 304562535",
+  "page": "https://www.inaturalist.org/photos/304562535",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Josep Fracés Balaguer",
+  "taxon": "Pipistrellus pygmaeus",
+  "cropped": true
+ },
+ "rodmus": {
+  "file": "Red backed vole.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_backed_vole.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Colin Canterbury/USFWS",
+  "source": "Wikimedia Commons",
+  "taxon": "Myodes rutilus",
+  "cropped": true
+ },
+ "grevling": {
+  "file": "European badger (Meles meles taxus) Drenthe.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:European_badger_(Meles_meles_taxus)_Drenthe.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Charles J. Sharp",
+  "source": "Wikimedia Commons",
+  "taxon": "Meles meles",
+  "cropped": true
+ },
+ "skrukketroll": {
+  "file": "iNaturalist foto 512388318",
+  "page": "https://www.inaturalist.org/photos/512388318",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Saryu Mae 前 朝琉",
+  "taxon": "Porcellio scaber",
+  "cropped": true
+ },
+ "tusenbein": {
+  "file": "Ommatoiulus sabulosus 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ommatoiulus_sabulosus_1.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Mick E. Talbot",
+  "source": "Wikimedia Commons",
+  "taxon": "Ommatoiulus sabulosus",
+  "cropped": true
+ },
+ "humle": {
+  "file": "iNaturalist foto 528291124",
+  "page": "https://www.inaturalist.org/photos/528291124",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Pierre Chevillard",
+  "taxon": "Bombus hortorum",
+  "cropped": true
+ },
+ "husedderkopp": {
+  "file": "iNaturalist foto 58420158",
+  "page": "https://www.inaturalist.org/photos/58420158",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Bin Aden",
+  "taxon": "Eratigena atrica",
+  "cropped": true
+ },
+ "klatremus": {
+  "file": "BankVole.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BankVole.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Evan James Shymko",
+  "source": "Wikimedia Commons",
+  "taxon": "Myodes glareolus",
+  "cropped": true
+ },
+ "pelsmoll": {
+  "file": "iNaturalist foto 128171720",
+  "page": "https://www.inaturalist.org/photos/128171720",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Drepanostoma",
+  "taxon": "Tinea pellionella",
+  "cropped": true
+ },
+ "spyflue": {
+  "file": "iNaturalist foto 371172894",
+  "page": "https://www.inaturalist.org/photos/371172894",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "author": "Marcel_Pepin",
+  "taxon": "Calliphora vicina",
+  "cropped": true
+ },
+ "husflue": {
+  "file": "iNaturalist foto 53960448",
+  "page": "https://www.inaturalist.org/photos/53960448",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "iNaturalist",
+  "author": "no rights reserved",
+  "taxon": "Musca domestica",
+  "cropped": true
+ },
+ "brodbille": {
+  "file": "iNaturalist foto 288093100",
+  "page": "https://www.inaturalist.org/photos/288093100",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "iNaturalist",
+  "author": "no rights reserved",
+  "taxon": "Stegobium paniceum",
   "cropped": true
  }
 }
