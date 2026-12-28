@@ -1,0 +1,90 @@
+{
+ "subject": "Skadedyrbrevet januar: Forbud mot musegift og vintersikring",
+ "preheader": "Totalforbud mot musegift gjelder fra nå. Slik sikrer du huset og hytta mot gnagere.",
+ "intro": "Januar er preget av kulde utendørs, og gnagere søker inn mot varme og mat i hus, boder og hytter. Samtidig trer et nasjonalt forbud mot musegift for privatpersoner i kraft denne måneden. Her er de viktigste faglige rådene for å håndtere vinterens skadedyr trygt og effektivt.",
+ "items": [
+  {
+   "title": "Totalforbud mot musegift for privatpersoner trer i kraft",
+   "text": "Fra 1. januar 2027 er privat bruk av musegift forbudt i Norge etter vedtak fra Miljødirektoratet. Forbudet innføres for å stanse sekundærforgiftning av rovfugler, rovvilt og kjæledyr. Har du rester av musegift liggende i boden eller på hytta, skal disse ikke brukes opp, men leveres som farlig avfall på gjenvinningsstasjonen. Boligeiere og hytteeiere må heretter bruke mekaniske klappfeller, fjerne tilgjengelig mat og tette åpninger ned til 6 millimeter.",
+   "link": "https://kryp.as/artikler/skadedyr-barn-og-kjaeledyr.html",
+   "link_label": "Les om trygge metoder uten musegift",
+   "source_urls": [
+    "https://inneklimaeksperten.no/musegift-forbudt-fra-2027/",
+    "https://kryp.as/artikler/skadedyr-barn-og-kjaeledyr.html"
+   ]
+  },
+  {
+   "title": "Matfett i avløpet tiltrekker rotter til rørnettet",
+   "text": "En fersk undersøkelse fra YouGov viser at 19 prosent skyller matfett rett i vasken. Både NITO og Tryg Forsikring advarer mot at fettet stivner i kalde rør om vinteren, forårsaker tette avløp og fungerer som en betydelig næringskilde som lokker rotter til eiendommen. Brunrotta trives godt i avløpsnettet. Avkjøl derfor stekefett, skrap det ut og kast det i matavfallet for å unngå rottepress rundt husets rør og gjennomføringer.",
+   "link": "https://kryp.as/artikler/rotter-i-huset.html",
+   "link_label": "Les om forebygging og tegn på rotter",
+   "source_urls": [
+    "https://kommunikasjon.ntb.no/pressemelding/en-av-fem-skyller-julefettet-ned-i-vasken?publisherId=17849174",
+    "https://kommunikasjon.ntb.no/pressemelding/vann-og-avlop-ingenior-advarer-matfett-blir-hardt-som-stein?publisherId=17847700",
+    "https://kryp.as/artikler/rotter-i-huset.html"
+   ]
+  },
+  {
+   "title": "Tilsyn på fjellhytta i skisesongen",
+   "text": "Fjellhytter står ofte kalde og ubevoktede i januar mellom helgeturer. Klatremus i Sør-Norge og rødmus i nord trekker inn i bygningene for å søke ly mot snøen. Sjekk og tøm fellene ved hvert besøk, og sett dem ut igjen på samme sted. Oppdager du ekskrementer, må du aldri bruke tørr kost eller støvsuger på grunn av smittefare for musepest. Bruk hansker og fukt området med rengjøringsmiddel før du tørker opp.",
+   "link": "https://kryp.as/artikler/fjellhytta.html",
+   "link_label": "Les om vintersikring av fjellhytta",
+   "source_urls": [
+    "https://kryp.as/artikler/fjellhytta.html",
+    "https://kryp.as/artikler/rodmus-og-musepest.html"
+   ]
+  }
+ ],
+ "checklist": [
+  {
+   "text": "Lever rester av gammel musegift som farlig avfall på gjenvinningsstasjonen.",
+   "source_urls": [
+    "https://inneklimaeksperten.no/musegift-forbudt-fra-2027/"
+   ]
+  },
+  {
+   "text": "Oppbevar bunader og festklær i tette plastbokser i stedet for tøyposer.",
+   "source_urls": [
+    "https://kommunikasjon.ntb.no/pressemelding/40-prosent-okning-i-skader-pa-festklaer-i-desember?publisherId=17849174"
+   ]
+  },
+  {
+   "text": "Skrap stivnet stekefett over i matavfallet i stedet for i avløpet.",
+   "source_urls": [
+    "https://kommunikasjon.ntb.no/pressemelding/en-av-fem-skyller-julefettet-ned-i-vasken?publisherId=17849174"
+   ]
+  },
+  {
+   "text": "Tett åpninger over 6 millimeter med metallnetting eller stålull og fugemasse.",
+   "source_urls": [
+    "https://kryp.as/artikler/tett-huset-mot-mus.html",
+    "https://www.nesthood.no/mus-og-rotter-om-vinteren/"
+   ]
+  },
+  {
+   "text": "Fukt og tørk opp musebæsj med klut, aldri bruk støvsuger.",
+   "source_urls": [
+    "https://kryp.as/artikler/fjellhytta.html",
+    "https://kryp.as/artikler/musebaesj.html"
+   ]
+  }
+ ],
+ "slug": "2027-01",
+ "month": "januar",
+ "year": 2027,
+ "sources": [
+  "https://inneklimaeksperten.no/musegift-forbudt-fra-2027/",
+  "https://kommunikasjon.ntb.no/pressemelding/40-prosent-okning-i-skader-pa-festklaer-i-desember?publisherId=17849174",
+  "https://kommunikasjon.ntb.no/pressemelding/en-av-fem-skyller-julefettet-ned-i-vasken?publisherId=17849174",
+  "https://kommunikasjon.ntb.no/pressemelding/vann-og-avlop-ingenior-advarer-matfett-blir-hardt-som-stein?publisherId=17847700",
+  "https://kryp.as/artikler/fjellhytta.html",
+  "https://kryp.as/artikler/musebaesj.html",
+  "https://kryp.as/artikler/rodmus-og-musepest.html",
+  "https://kryp.as/artikler/rotter-i-huset.html",
+  "https://kryp.as/artikler/skadedyr-barn-og-kjaeledyr.html",
+  "https://kryp.as/artikler/tett-huset-mot-mus.html",
+  "https://www.nesthood.no/mus-og-rotter-om-vinteren/"
+ ],
+ "model": "gemini-3.8-flash",
+ "generated": "2026-12-28"
+}
