@@ -31,6 +31,6 @@ jobs:
           if [ -n "$(git status --porcelain site/assets/podcast)" ]; then
             git config user.name "skadedyrguiden-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add site/assets/podcast && git commit -m "Add podcast audio [skip ci]" && git push
+            git add site/assets/podcast && git commit -m "Add podcast audio [skip ci]" && git pull --rebase -q && git push
             gh workflow run pages.yml --ref main
           fi
