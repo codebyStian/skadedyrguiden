@@ -44,6 +44,14 @@ jobs:
           G: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$G" ]; then printf '%s' "$G" | npx --yes wrangler@4 secret put GEMINI_API_KEY; else echo "GEMINI_API_KEY missing - Cloudflare only"; fi
+      - name: Set key for Kenneth's change requests
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.acct.outputs.id }}
+          K: ${{ secrets.INNSPILL_KEY }}
+        run: |
+          if [ -n "$K" ]; then printf '%s' "$K" | npx --yes wrangler@4 secret put INNSPILL_KEY; else echo "INNSPILL_KEY missing - change requests stay off"; fi
       - name: Newsletter (Brevo) - list + secrets
         working-directory: worker
         env:

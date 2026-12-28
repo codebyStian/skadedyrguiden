@@ -1,5 +1,5 @@
 /* Innspill fra fagpersonen: marker noe på siden, skriv hva som skal endres, send.
-   Lastes bare av search.js når nettleseren har den private lenken (kryp.as/#innspill=<nøkkel>). Vanlige lesere får ikke filen.
+   Lastes bare av search.js når nettleseren har den private lenken (kryp.as/#innspill=<kode>, virker én gang). Vanlige lesere får ikke filen.
    Innspillet går til worker/src/innspill.js, og videre til GitHub med .github/workflows/innspill.yml. */
 (() => {
   if (window.KrypInnspill) return;
@@ -27,11 +27,12 @@
 .ki-form textarea{width:100%;box-sizing:border-box;font:16px/1.45 inherit;font-family:inherit;padding:10px;border:1px solid #6b7772;border-radius:10px;background:#fff;color:#13201c;resize:vertical}
 .ki-form small{display:block;margin:6px 0 0;color:#4d5a55;font-size:13px}
 .ki-form p{margin:8px 0 0}.ki-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.ki-list p{margin:0 0 12px}.ki-list button{margin-right:8px}
 .ki-list{right:12px;bottom:72px;max-height:min(60vh,480px);overflow:auto}
 .ki-list h2{font-size:18px;margin:0 0 8px}.ki-list ul{list-style:none;margin:0 0 12px;padding:0}.ki-list li{padding:8px 0;border-top:1px solid #dfe4e2}
 .ki-list li b{display:block;font-size:13px;color:#4d5a55}
 .ki-bar :focus-visible,.ki-form :focus-visible,.ki-list :focus-visible{outline:3px solid #1f6f5c;outline-offset:2px}
-.ki-bar[hidden],.ki-layer[hidden],.ki-box[hidden],.ki-form[hidden],.ki-list[hidden]{display:none}
+.ki-bar[hidden],.ki-layer[hidden],.ki-box[hidden],.ki-form[hidden],.ki-list[hidden],.ki-list [hidden]{display:none}
 @media print{.ki-bar,.ki-list{display:none}}`));
 
   const mark = el("button", { type: "button", class: "ki-main" }, "Meld endring");
@@ -50,6 +51,29 @@
     msg, el("div", { class: "ki-row" }, cancel, send));
   const list = el("section", { class: "ki-list", hidden: "", "aria-label": "Mine innspill" });
   document.body.append(bar, layer, form, list);
+
+  // Første gang: bytt engangskoden mot en nøkkel som bare denne nettleseren har. Knappen vises først når det har gått bra.
+  if (window.KrypKode) {
+    const had = !!localStorage.getItem("innspill");
+    bar.hidden = !had;
+    const info = el("p", { role: "status" }, "Slår på «Meld endring» …"), again = el("button", { type: "button" }, "Prøv igjen"), shut = el("button", { type: "button" }, "Lukk");
+    const card = el("section", { class: "ki-list", style: `bottom:${had ? 72 : 16}px` }, info, again, shut);
+    document.body.append(card);
+    shut.addEventListener("click", () => card.remove());
+    const activate = async () => {
+      again.hidden = true;
+      try {
+        const r = await fetch(api + "/innspill/aktiver", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: window.KrypKode }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.key) {
+          localStorage.setItem("innspill", d.key); bar.hidden = false; card.style.bottom = "72px";
+          info.textContent = "«Meld endring» er slått på i denne nettleseren. Trykk på den gule knappen når du ser noe som bør endres.";
+        } else { info.textContent = (r.status === 403 && had && "«Meld endring» er alt slått på i denne nettleseren.") || d.error || "Noe gikk galt. Prøv igjen om litt."; again.hidden = r.status === 403; }
+      } catch { info.textContent = "Fikk ikke kontakt. Prøv igjen om litt."; again.hidden = false; }
+    };
+    again.addEventListener("click", activate);
+    activate();
+  }
 
   let start = null, marked = null, busy = false;
   const rectOf = (a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) });

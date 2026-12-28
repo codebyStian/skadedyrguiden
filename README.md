@@ -41,8 +41,11 @@ under `/myter/` og `site/data/myter.json`, som `site/assets/myte.js` bruker til 
 kopier lenke og telefonens egen deling) deler sidens adresse; `seo.py` gir sidene tittelen «Visste du dette?! …» og bildet fra artikkelen.
 
 ## Innspill fra Kenneth
-Kenneth åpner en privat lenke (`kryp.as/#innspill=<nøkkel>`) én gang. Da får nettleseren hans knappen «Meld endring» på alle sider
-(`site/assets/innspill.js`, lastes av `search.js`; vanlige lesere får ikke filen). Han rammer inn eller trykker på noe og skriver hva som skal endres.
-Innspillet lagres i workeren (`worker/src/innspill.js`), og `.github/workflows/innspill.yml` gjør det om til en sak med etiketten `innspill` to ganger i timen.
-Etiketter: `venter på Stian`, `godkjent` og `avslått`; lukket sak betyr løst. Bare saker laget av `github-actions[bot]` er ekte innspill.
-Nøkkelen avledes av `BREVO_API_KEY`: bytter du den, må Kenneth få ny lenke. Kjør arbeidsflyten med `lenke` slått på for å få den på e-post.
+Kenneth åpner en privat engangslenke (`kryp.as/#innspill=<kode>`), én for hver nettleser. Workeren bytter koden mot en nøkkel som bare den nettleseren har,
+og etterpå er lenken ubrukelig for andre. Da vises knappen «Meld endring» på alle sider (`site/assets/innspill.js`, lastes av `search.js`;
+vanlige lesere får ikke filen). Han rammer inn eller trykker på noe og skriver hva som skal endres. Workeren (`worker/src/innspill.js`) sjekker nøkkelen
+på hvert innspill, og `.github/workflows/innspill.yml` gjør det om til en sak med etiketten `innspill` to ganger i timen.
+Etiketter: `venter på Stian`, `godkjent` og `avslått`; lukket sak betyr løst. Bare saker laget av `github-actions[bot]` er ekte innspill;
+saker og kommentarer fra andre skal ikke følges.
+Alt avledes av repo-hemmeligheten `INNSPILL_KEY`. Bytt den og kjør `worker.yml` for å stenge alle lenker og nettlesere. Kode nr. n (1–9) er
+`HMAC-SHA256(INNSPILL_KEY, "innspill|lenke|n")`, base64url, 32 tegn (`key("lenke|n")` i `scripts/innspill.py`).

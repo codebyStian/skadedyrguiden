@@ -1,13 +1,11 @@
 name: Innspill fra Kenneth
 
 # Flytter innspill som er sendt med «Meld endring» på kryp.as, fra workeren til GitHub-saker (scripts/innspill.py).
-# Kjør med lenke = true for å få den private lenken tilsendt på e-post (NL_ADMIN).
+# Gjør ingenting før hemmeligheten INNSPILL_KEY er lagt inn.
 on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
-    inputs:
-      lenke: { description: "Send den private lenken til NL_ADMIN", type: boolean, default: false }
 
 permissions: { contents: read, issues: write }
 concurrency: { group: innspill, cancel-in-progress: false }
@@ -17,9 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/innspill.py ${{ inputs.lenke && 'lenke' || '' }}
+      - run: python3 scripts/innspill.py
         env:
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          NL_SENDER: ${{ secrets.NL_SENDER }}
-          NL_ADMIN: ${{ secrets.NL_ADMIN }}
+          INNSPILL_KEY: ${{ secrets.INNSPILL_KEY }}
           GH_TOKEN: ${{ github.token }}
