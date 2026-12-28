@@ -70,6 +70,7 @@ export function limits(env) {
     gemini: { day: num(env.GEMINI_DAILY_CALLS, 1200), month: num(env.GEMINI_MONTHLY_CALLS, 15000) },
     workersai: { day: num(env.WORKERS_AI_DAILY_CALLS, 1200), month: num(env.WORKERS_AI_MONTHLY_CALLS, 15000) },
     subscribe: { day: num(env.NL_DAILY_SIGNUPS, 200), month: num(env.NL_MONTHLY_SIGNUPS, 3000), ipDay: num(env.NL_PER_USER_DAY, 3), ipMinute: 1 },
+    innspill: { day: num(env.INNSPILL_DAILY, 100), month: 1500, ipDay: 100, ipMinute: 6 },
   };
 }
 
@@ -83,7 +84,7 @@ const stub = (env) => env.BUDGET.get(env.BUDGET.idFromName("budget"));
 
 // Kaster en feil med kode «budget» hvis grensen er nådd eller telleren ikke svarer.
 export async function spend(env, kind, who = null) {
-  if (env.AI_DISABLED === "1" && kind !== "subscribe") throw Object.assign(new Error("ai disabled"), { code: "budget", reason: "off" });
+  if (env.AI_DISABLED === "1" && !["subscribe", "innspill"].includes(kind)) throw Object.assign(new Error("ai disabled"), { code: "budget", reason: "off" });
   if (!env.BUDGET) throw Object.assign(new Error("no budget binding"), { code: "budget", reason: "off" });
   let r;
   try { r = await stub(env).take(kind, who, limits(env)[kind]); }

@@ -32,3 +32,12 @@ class_name = "Budget"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Budget"]
+
+# Innspill fra fagpersonen ligger her til .github/workflows/innspill.yml har lagt dem på GitHub (se src/innspill.js).
+[[durable_objects.bindings]]
+name = "INNSPILL"
+class_name = "Innspill"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Innspill"]

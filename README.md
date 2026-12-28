@@ -39,3 +39,10 @@ sjekken kjører i `pages.yml` og på hver pull request (`check.yml`).
 Skriptet lager kortet på forsiden (mellom `<!--myte-->` og `<!--/myte-->` i `site/index.html`, dagens kort først), én delbar side per påstand
 under `/myter/` og `site/data/myter.json`, som `site/assets/myte.js` bruker til «Nytt kort». Delingsknappene (Facebook, X, LinkedIn, WhatsApp,
 kopier lenke og telefonens egen deling) deler sidens adresse; `seo.py` gir sidene tittelen «Visste du dette?! …» og bildet fra artikkelen.
+
+## Innspill fra Kenneth
+Kenneth åpner en privat lenke (`kryp.as/#innspill=<nøkkel>`) én gang. Da får nettleseren hans knappen «Meld endring» på alle sider
+(`site/assets/innspill.js`, lastes av `search.js`; vanlige lesere får ikke filen). Han rammer inn eller trykker på noe og skriver hva som skal endres.
+Innspillet lagres i workeren (`worker/src/innspill.js`), og `.github/workflows/innspill.yml` gjør det om til en sak med etiketten `innspill` to ganger i timen.
+Etiketter: `venter på Stian`, `godkjent` og `avslått`; lukket sak betyr løst. Bare saker laget av `github-actions[bot]` er ekte innspill.
+Nøkkelen avledes av `BREVO_API_KEY`: bytter du den, må Kenneth få ny lenke. Kjør arbeidsflyten med `lenke` slått på for å få den på e-post.
