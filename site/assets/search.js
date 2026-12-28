@@ -101,4 +101,15 @@
   // Lenke til et spørsmål: åpne svaret
   const openHash = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d && d.tagName === "DETAILS") d.open = true; };
   addEventListener("hashchange", openHash); openHash();
+
+  // Innspill fra fagpersonen (assets/innspill.js): lastes bare i nettlesere som har åpnet den private lenken #innspill=<nøkkel>.
+  // Nøkkelen fjernes fra adressen med en gang, så den ikke havner i delte lenker eller i statistikken. «#innspill=av» slår av.
+  try {
+    const m = location.hash.match(/^#innspill=([\w-]+)$/);
+    if (m) {
+      if (m[1] === "av") localStorage.removeItem("innspill"); else localStorage.setItem("innspill", m[1]);
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    if (localStorage.getItem("innspill")) document.head.append(Object.assign(document.createElement("script"), { src: ROOT + "assets/innspill.js" }));
+  } catch { /* lokal lagring er slått av */ }
 })();
