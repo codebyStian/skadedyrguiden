@@ -732,6 +732,26 @@ ARTICLES += [
   "prod": ('Maurmidler og åte', 'Åtestasjoner og tettemidler mot maur.', 'insekter'), "sources": []},
  {"slug": "flatt-i-hagen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [3, 4, 5, 6, 7, 8, 9, 10], "cat": "Flått", "min": 4, "img": "flatt-hage", "title": "", "lead": "", "body": "",
   "prod": ('Utstyr mot flått', 'Flåttfjernere og verneutstyr til tur og hage.', 'hus-og-hage'), "sources": []},
+ {"slug": "musegift-forbudt", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "gammel-gift", "title": "", "lead": "", "body": "",
+  "prod": ('Feller i stedet for gift', 'Klappfeller, fellekasser og tettemateriell mot mus og rotter.', 'gnagere'), "sources": []},
+ {"slug": "maur-om-vinteren", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [11, 12, 1, 2, 3], "cat": "Maur", "min": 5, "img": "maur-vinter", "title": "", "lead": "", "body": "",
+  "prod": ('Mot maur innendørs', 'Åte, limfeller og tettemidler mot maur.', 'insekter'), "sources": []},
+ {"slug": "rotter-i-toalettet", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Gnagere", "min": 5, "img": "toalett", "title": "", "lead": "", "body": "",
+  "prod": ('Feller og sikring mot rotter', 'Rottefeller, fellekasser og netting til ventiler og rør.', 'gnagere'), "sources": []},
+ {"slug": "skadedyr-i-borettslag", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "boligblokk", "title": "", "lead": "", "body": "",
+  "prod": ('Overvåking i fellesarealer', 'Limfeller og fellekasser til kjeller, boder og søppelrom.', 'insekter'), "sources": []},
+ {"slug": "harepest", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Helse", "min": 5, "img": "hyttebronn", "title": "", "lead": "", "body": "",
+  "prod": ('Færre mus på hytta', 'Fleremusfeller, fellekasser og netting til hytte og vedskjul.', 'gnagere'), "sources": []},
+ {"slug": "sma-fluer-i-potteplanter", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": [10, 11, 12, 1, 2, 3, 4], "cat": "Insekter", "min": 5, "img": "potteplante", "title": "", "lead": "", "body": "",
+  "prod": ('Limfeller mot små fluer', 'Gule limfeller og fluefeller til vinduskarm og bad.', 'insekter'), "sources": []},
+ {"slug": "flattvaksine", "regions": ["ost", "sor"], "months": [1, 2, 3, 4, 5], "cat": "Flått", "min": 5, "img": "flattvaksine", "title": "", "lead": "", "body": "",
+  "prod": ('Utstyr mot flått', 'Flåttfjernere og verneutstyr til tur og hage.', 'hus-og-hage'), "sources": []},
+ {"slug": "rotter-hos-naboen", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "nabohage", "title": "", "lead": "", "body": "",
+  "prod": ('Beskytt din egen tomt', 'Rottefeller i lukket kasse og netting til ventiler.', 'gnagere'), "sources": []},
+ {"slug": "skabb-eller-veggedyr", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Helse", "min": 5, "img": "seng-morgen", "title": "", "lead": "", "body": "",
+  "prod": ('Finn ut hva som er i senga', 'Lupe og feller for å avsløre veggedyr.', 'insekter'), "sources": []},
+ {"slug": "skadedyr-i-barnehage-og-skole", "regions": ["ost", "sor", "vest", "midt", "nord"], "months": list(range(1, 13)), "cat": "Bolig og ansvar", "min": 5, "img": "barnehage", "title": "", "lead": "", "body": "",
+  "prod": ('Trygg skadedyrkontroll', 'Låsbare fellekasser og limfeller til overvåking.', 'gnagere'), "sources": []},
 ]
 
 # --- Innhold fra content/artikler/<slug>.html ---------------------------------------------
@@ -775,7 +795,10 @@ _WAIT = {"musevegg": ("mus", "Grå husmus ved en hvit gulvlist på et lyst tregu
          "forsikring": ("ansvar", None), "lupe": ("veggedyr-seng", None),
          "mar": ("hytte", None), "sukkermaur": ("maur", None), "flatt-hage": ("flatt", None),
          "hund": ("barn", None), "naust": ("bil", None), "bod": ("kjeller", None),
-         "lopper": ("bitt", None), "honsehus": ("rotte-hage", None), "stall": ("fluer", None), "bruktmobler": ("veggedyr-seng", None), "brodbille": ("melmoll", None)}
+         "lopper": ("bitt", None), "honsehus": ("rotte-hage", None), "stall": ("fluer", None), "bruktmobler": ("veggedyr-seng", None), "brodbille": ("melmoll", None),
+         "gammel-gift": ("musefelle", None), "maur-vinter": ("maur", None), "toalett": ("rotte", None), "boligblokk": ("ansvar", None),
+         "hyttebronn": ("hytte", None), "potteplante": ("fluer", None), "flattvaksine": ("flatt", None), "nabohage": ("rotte-hage", None),
+         "seng-morgen": ("bitt", None), "barnehage": ("barn", None)}
 for _a in ARTICLES:
     if _a.get("img") in _WAIT and not (_IMG / f"{_a['img']}.webp").exists():
         _old, _alt = _WAIT[_a["img"]]
@@ -789,7 +812,8 @@ TROND = {"grevling-pa-tomta", "rotter-i-byen", "flatt-langs-kysten", "vepsebol",
          "hvem-betaler-for-skadedyr", "for-du-ringer-skadedyrfirma", "skadedyr-barn-og-kjaeledyr", "manedens-skadedyr-desember", "edderkopper-i-huset", "insekter-i-veden",
          "mus-i-bilen", "spissmus", "bitt-om-natten", "vand-i-hagen", "rotter-i-hagen", "fuglelopper-i-senga", "skadedyr-og-forsikring", "insekter-som-ligner-veggedyr",
          "mar-pa-loftet", "flatt-i-hagen", "hund-katt-og-skadedyr",
-         "lopper-pa-katt-og-hund", "rotter-i-honsehuset", "fluer-og-rotter-i-stallen", "veps-om-hosten"}
+         "lopper-pa-katt-og-hund", "rotter-i-honsehuset", "fluer-og-rotter-i-stallen", "veps-om-hosten",
+         "rotter-i-toalettet", "harepest", "sma-fluer-i-potteplanter", "flattvaksine", "rotter-hos-naboen", "skabb-eller-veggedyr"}
 for _a in ARTICLES:
     _a["author"] = "trond-evensen" if _a["slug"] in TROND else "kenneth-ervik"
 

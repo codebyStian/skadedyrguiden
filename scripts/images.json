@@ -404,5 +404,55 @@
   "ar": "4:3",
   "w": 1200,
   "prompt": "A neatly mown lawn in a Norwegian coastal garden with a narrow strip of tall grass, heather and scrub along the forest edge at the back, a white painted wooden house partly visible, overcast spring light. No people, no animals, no text."
+ },
+ "gammel-gift": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A wooden shelf in a Norwegian storage shed with a plain unmarked cardboard box, a pair of work gloves and a classic wooden snap mousetrap, soft daylight from a small window. No people, no text, no labels."
+ },
+ "maur-vinter": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Macro photo of one large black carpenter ant walking on a light pine floorboard indoors, a window with snow outside blurred in the background, soft winter light. No people, no text."
+ },
+ "toalett": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A clean white toilet with the lid closed in a light tiled Scandinavian bathroom, a small floor drain with a metal grate visible on the floor, soft daylight. No people, no animals, no text."
+ },
+ "boligblokk": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A Norwegian red brick apartment building from the 1950s with balconies, a bicycle rack in front of the entrance and birch trees, overcast light. No people, no text, no signs."
+ },
+ "hyttebronn": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "An old stone-lined well with a tight wooden lid next to a dark timber cabin in the snow in Norway, a brown and white dog standing beside it, low winter sun. No people, no text."
+ },
+ "potteplante": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A yellow sticky insect trap stuck into the soil of a green potted plant on a white window sill, a few tiny dark gnats caught on it, soft winter daylight. No people, no text."
+ },
+ "flattvaksine": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A pair of worn hiking boots and a blank wall calendar on a wooden bench in a light Scandinavian hallway, winter light from the door. No people, no readable text, no numbers."
+ },
+ "nabohage": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "Two neighbouring Norwegian gardens separated by a low wooden fence, on one side an overfilled rubbish bin and spilled bird seed on the ground, on the other a tidy lawn, autumn light. No people, no animals, no text."
+ },
+ "seng-morgen": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "A tidy bed with white linen in a bright Scandinavian bedroom, the duvet folded to one side showing the mattress edge, soft morning light. No people, no text."
+ },
+ "barnehage": {
+  "ar": "4:3",
+  "w": 1200,
+  "prompt": "An empty Norwegian kindergarten cloakroom with small rubber boots in a row under colourful hooks and a wooden bench, soft daylight. No people, no text."
  }
 }

@@ -1,0 +1,30 @@
+# Kryp & kunnskap, episode 17. Format: Navn: replikk
+# title: Harepest: hunden, musa og brønnen på hytta
+# desc: Marte og Jonas om harepest: hvorfor drikkevannet er den vanligste smitteveien, hva du gjør når hunden har tatt en mus, og hvordan du sjekker hyttebrønnen.
+# article: harepest, rengjoring-etter-mus
+Marte: Hei, og velkommen til Kryp og kunnskap. Jeg heter Marte.
+Jonas: Og jeg er Jonas. I dag skal vi på hytta, og vi tar med hunden.
+Marte: Det høres hyggelig ut. Men vi skal snakke om harepest?
+Jonas: Ja. Den har navn etter haren, men på hytta er det mus og lemen du skal tenke på.
+Marte: Hvor vanlig er det?
+Jonas: I 2025 ble det meldt 181 tilfeller i Norge. Det svinger mye, og det er flest når det er mye smågnagere.
+Marte: Og hvordan blir man smittet?
+Jonas: Oftest av vann. En mus detter ned i brønnen, og så drikker du av den. Derfor er rådet å ikke drikke rett fra bekk eller usikret brønn. Kok vannet først.
+Marte: Men det klare, kalde fjellvannet, da?
+Jonas: Du kan ikke se bakterier. Og det skal veldig lite til før du blir syk.
+Marte: Hva med hunden? Den tar jo mus hele tiden.
+Jonas: Hunder og katter blir sjelden syke av det. Men de kan ha bakterien i munnen en stund etterpå.
+Marte: Så ingen slikking i ansiktet.
+Jonas: Nei, ikke etter en musefangst. Bytt til deg musa med en godbit, bruk hansker eller en pose, og vask hendene etterpå.
+Marte: Hva sjekker jeg på brønnen?
+Jonas: Lokket skal være tett. Det skal ikke være hull der rørene går inn. Og lys ned i vannet med en lommelykt.
+Marte: Og hvis det ligger noe der?
+Jonas: Da bruker du ikke vannet før brønnen er rengjort og vannet er vurdert som trygt. Er dere flere som deler brønnen, må alle få beskjed.
+Marte: Kan man bli smittet av å rydde også?
+Jonas: Ja, av støvet. Så fukt muselorten, bruk hansker, og tørk opp med våt klut. La kosten stå.
+Marte: Hvordan merker jeg at jeg er smittet?
+Jonas: Du får ofte brått feber, frysninger og hodepine, som regel etter tre til fem dager. Fra vann er det typisk med vond hals og hovne kjertler. Fra et dyr får du gjerne sår på hendene.
+Marte: Er det farlig?
+Jonas: Typen vi har i Europa regnes ikke som dødelig, og antibiotika virker godt. Men gå til legen, og fortell om hytta, brønnen og hunden.
+Marte: For det er ikke sikkert legen spør om musa.
+Jonas: Akkurat. Takk for at du hørte på.
